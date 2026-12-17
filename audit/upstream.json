@@ -1,12 +1,12 @@
 {
   "about": "Single source of truth for the versions the converter was last checked against on a device, for the upstream files the quarterly watch (audit/upstream/) compares, and for the upstream issues it tracks (`issues`, with the state last read in `seen`). After a device re-check, update `checked` here first, then docs/environment.md, docs/results.md, the \"Checked with\" list in README.md and the devDependencies.",
   "checked": {
-    "date": "2026-10-21",
-    "appium": "3.8.0",
-    "driver": "8.7.0",
-    "server": "10.6.6",
-    "uiautomator": "2.3.0",
-    "android": "16 (API 36) and 17 (API 37), emulators"
+    "date": "2026-12-17",
+    "appium": "4.0.1",
+    "driver": "10.1.0",
+    "server": "11.5.0",
+    "uiautomator": "2.4.1",
+    "android": "16 (API 36), emulator"
   },
   "saucelabs": {
     "docs": "https://docs.saucelabs.com/mobile-apps/automated-testing/appium/appium-versions/",
@@ -18,7 +18,7 @@
       "repo": "appium/appium-uiautomator2-driver",
       "number": 812,
       "why": "Google plans to remove UiSelector from UiAutomator; Appium's answer (a BySelector parser or a new strategy) decides the converter's future target",
-      "seen": { "date": "2026-10-22", "state": "open", "comments": 7 }
+      "seen": { "date": "2026-12-17", "state": "closed", "comments": 8 }
     }
   ],
   "watch": {
@@ -32,7 +32,7 @@
         "lib/commands/find.*",
         { "path": "lib/driver.*", "match": "locatorStrateg" },
         { "path": "package.json", "match": "appium-uiautomator2-server" },
-        { "path": "README.md", "match": "enforceXPath1|allowInvisibleElements|ignoreUnimportantViews|enableMultiWindows|snapshotMaxDepth|normalizeTagNames|limitXPathContextScope|enableNotificationListener" }
+        { "path": "docs/reference/settings.md", "match": "enforceXPath1|allowInvisibleElements|ignoreUnimportantViews|enableMultiWindows|snapshotMaxDepth|normalizeTagNames|limitXPathContextScope|enableNotificationListener" }
       ]
     },
     "server": {
@@ -50,22 +50,14 @@
         "app/src/main/java/io/appium/uiautomator2/model/internal/CustomUiDevice.java",
         "app/src/main/java/io/appium/uiautomator2/model/settings/*.java",
         "app/src/main/java/io/appium/uiautomator2/utils/Attribute.java",
+        "app/src/main/java/io/appium/uiautomator2/utils/AXWindowHelpers.java",
         "app/src/main/java/io/appium/uiautomator2/utils/ByUiAutomatorFinder.java",
         "app/src/main/java/io/appium/uiautomator2/utils/ElementLocationHelpers.java",
         "app/src/main/java/io/appium/uiautomator2/utils/UiAutomatorParser.java",
         "app/src/main/java/io/appium/uiautomator2/utils/UiExpressionParser.java",
         "app/src/main/java/io/appium/uiautomator2/utils/UiSelectorParser.java",
-        { "path": "gradle/libs.versions.toml", "match": "uiautomator" },
-        "vendor/SOURCE_COMMIT",
-        "vendor/org.eclipse.wst.xml.xpath2.processor/src/org/eclipse/wst/xml/xpath2/processor/function/FnFunctionLibrary.java",
-        "vendor/org.eclipse.wst.xml.xpath2.processor/src/org/eclipse/wst/xml/xpath2/processor/internal/function/AbstractRegExFunction.java",
-        "vendor/org.eclipse.wst.xml.xpath2.processor/src/org/eclipse/wst/xml/xpath2/processor/internal/function/FnContains.java",
-        "vendor/org.eclipse.wst.xml.xpath2.processor/src/org/eclipse/wst/xml/xpath2/processor/internal/function/FnStartsWith.java",
-        "vendor/org.eclipse.wst.xml.xpath2.processor/src/org/eclipse/wst/xml/xpath2/processor/internal/function/FnEndsWith.java",
-        "vendor/org.eclipse.wst.xml.xpath2.processor/src/org/eclipse/wst/xml/xpath2/processor/internal/function/FnMatches.java",
-        "vendor/org.eclipse.wst.xml.xpath2.processor/src/org/eclipse/wst/xml/xpath2/processor/internal/function/FnLowerCase.java",
-        "vendor/org.eclipse.wst.xml.xpath2.processor/src/org/eclipse/wst/xml/xpath2/processor/internal/function/FnUpperCase.java",
-        "vendor/org.eclipse.wst.xml.xpath2.processor/src/org/eclipse/wst/xml/xpath2/processor/internal/function/FnTranslate.java"
+        "app/src/main/java/io/appium/uiautomator2/utils/XMLHelpers.java",
+        { "path": "gradle/libs.versions.toml", "match": "uiautomator|xpath2Processor" }
       ]
     }
   }

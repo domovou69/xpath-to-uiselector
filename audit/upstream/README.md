@@ -27,12 +27,14 @@ every change to a watched file is reported, with the reference rows that cite it
 - `watch`: per component, the repository, the tag format and the watched files (`*` matches within one path
   segment; `match` keeps a file only when its patch matches the regex).
   - **Driver** (`appium-uiautomator2-driver`, the version in the newest Sauce Labs image; `"saucelabs": true`): `lib/commands/find.*`, the locator strategy list in
-    `lib/driver.*`, the server pin in `package.json`, the settings section of `README.md`.
+    `lib/driver.*`, the server pin in `package.json`, the settings in `docs/reference/settings.md`.
   - **Server** (`appium-uiautomator2-server`, the version **that driver pins**, since users get the server
     through the driver; Sauce Labs does not list it): every server file cited in
     [`reference/uia2-server.md`](../../reference/uia2-server.md), the settings classes behind
-    [`docs/settings.md`](../../docs/settings.md), the androidx `uiautomator` version in `gradle/libs.versions.toml`,
-    the vendored PsychoPath commit and the PsychoPath functions cited in [`reference/xpath.md`](../../reference/xpath.md).
+    [`docs/settings.md`](../../docs/settings.md), the classes that choose the windows and clean the values of the page
+    source, and the androidx `uiautomator` and `xpath2-processor` versions in `gradle/libs.versions.toml`. The XPath
+    engine (PsychoPath, cited in [`reference/xpath.md`](../../reference/xpath.md)) is a separate package since server
+    11: a change to it shows up as a new `xpath2-processor` version.
 
 androidx `UiSelector` itself has no tags on GitHub; a new version shows up as a change to `libs.versions.toml`.
 

@@ -7,6 +7,10 @@ emulator `AOSP_API_36` (Android 16; the edge cases and the matrix slice of the f
 (S, R, C, DRIFT, VACUOUS, …); [docs/how-it-works.md](../docs/how-it-works.md#terms) gives their plain names, which
 this report uses.
 
+Re-checked on 2026-12-17 with Appium 4.0.1, driver 10.1.0, server 11.5.0 and `androidx.test.uiautomator` 2.4.1 on
+Android 16: the same verdicts for the edge cases and all fuzz screens (mutants not rerun), see
+[compare-appium4.md](device/results/compare-appium4.md). The figures below are from the run of 2026-10-21 and later.
+
 | Measure | Value | Source |
 | --- | --- | --- |
 | Edge cases (written from the sources) | **100.0** over 150 cases: 98 correct, 52 correctly skipped, 0 close matches, 0 wrong, 0 missed | `npm run spec:score` |

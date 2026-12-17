@@ -10,11 +10,12 @@ Converts Appium XPath locators in your Android tests to UiAutomator2 `UiSelector
 
 ## Checked with
 
-- Appium 3.8.0
-- appium-uiautomator2-driver 8.7.0 / UiAutomator2 server 10.6.6
+- Appium 4.0.1
+- appium-uiautomator2-driver 10.1.0 / UiAutomator2 server 11.5.0
 - Android 16 emulator (API 36), default driver settings
 
-These are the versions of the Sauce Labs image `appium3-2026-10`. A quarterly [upstream watch](audit/upstream/README.md)
+These are the versions of the Sauce Labs image `appium4-2026-11`. Appium 3.8.0 with driver 8.7.0 (image
+`appium3-2026-10`) gave the same results ([comparison](audit/device/results/compare-appium4.md)). A quarterly [upstream watch](audit/upstream/README.md)
 opens an issue when the next Sauce Labs image brings a driver or server that changes a file the conversion rules
 depend on. Full environment: [docs/environment.md](docs/environment.md).
 
@@ -79,12 +80,10 @@ reported, with their `UiSelector`.
 ## Future of `UiSelector`
 
 Google plans to [deprecate and remove](https://developer.android.com/training/testing/other-components/ui-automator-legacy#ui-automator)
-`UiSelector` from UiAutomator, and the [UiAutomator2 driver](https://github.com/appium/appium-uiautomator2-driver)
-warns that this will make every `-android uiautomator` locator invalid. No date or version is set yet (UiAutomator
-2.4.0, July 2026, still ships it), and the driver's server bundles UiAutomator 2.3.0, so today's locators keep
-working until Appium moves to a version without it. Appium has not announced a replacement:
-[appium-uiautomator2-driver#812](https://github.com/appium/appium-uiautomator2-driver/issues/812) is open. XPath
-locators are not affected. The quarterly [upstream watch](audit/upstream/README.md) reports any change to that issue.
+`UiSelector`. No date is set; UiAutomator 2.4.1, bundled with UiAutomator2 server 11.5.0, still ships it. Appium's answer
+([appium-uiautomator2-driver#812](https://github.com/appium/appium-uiautomator2-driver/issues/812), closed) is two new
+strategies: `-android class chain` (driver 10.1.0+) and `-android predicate string` (10.2.0+). This converter does not
+write them yet. XPath locators are not affected.
 
 ## Documentation
 

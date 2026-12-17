@@ -16,6 +16,12 @@ Every row has an id (`SRV-…`, `SEL-…`, `XP-…`). Every id is cited by at le
 what it means for the converter. Rows marked **oracle** are read from the source but depend on runtime
 behaviour, so stage 3 confirms them on the emulator.
 
+Rows were written from server 10.6.6 and `UiSelector` 2.3.0, and re-checked on 2026-12-17 against server 11.5.0
+(the [monorepo](https://github.com/appium/appium-android/tree/appium-uiautomator2-server%4011.5.0/packages/uiautomator2-server))
+and `UiSelector` 2.4.1: the matching code of `UiSelector` is the same, and what changed in the server is noted in
+its row. Source links and line numbers below point to the versions the rows were written from. Since server 11 the
+XPath engine is the separate `xpath2-processor` package of the same monorepo.
+
 Source links:
 
 - Server: `https://github.com/appium/appium-uiautomator2-server/blob/v10.6.6/<path>`

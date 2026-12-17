@@ -3,6 +3,9 @@
 Files under the server's `vendor/org.eclipse.wst.xml.xpath2.processor/src/org/eclipse/wst/xml/xpath2/processor/`.
 Only what real locators use; everything else is skipped by the converter's whitelist.
 
+`xpath2-processor` 2.0.7 (server 11.5.0) numbers positions on reverse axes as XPath 2.0 defines them. No row depends
+on it: the converter skips every reverse axis.
+
 | Id | Fact | Source | For the converter |
 | --- | --- | --- | --- |
 | XP-01 | XPath 2.0 functions are available: `contains`, `starts-with`, `ends-with`, `matches`, `lower-case`, `upper-case`, `translate`, `normalize-space`, `string-length`, `concat`, `substring*`, `replace`, `tokenize`, `count`, `position`, `last`, `not`, `true`, `false`, … | `function/FnFunctionLibrary.java` | Accept these names in the parser; convert only the rows below |

@@ -1,8 +1,8 @@
 # UiSelector rules
 
-Condensed from the engine's `docs/reference.md`. Pinned stack: Appium 3.8.0, appium-uiautomator2-driver 8.7.0,
-UiAutomator2 server 10.6.6, androidx `UiSelector` 2.3.0, default settings. Every exact rule was proven on an
-Android 16 emulator with `findElements`: same elements, same order (and again on Android 17, with the same results).
+Condensed from the engine's `docs/reference.md`. Pinned stack: Appium 4.0.1, appium-uiautomator2-driver 10.1.0,
+UiAutomator2 server 11.5.0, androidx `UiSelector` 2.4.1, default settings. Every exact rule was proven on an
+Android 16 emulator with `findElements`: same elements, same order (the same results with Appium 3.8.0 / driver 8.7.0, and there also on Android 17).
 
 ## Syntax the server accepts
 

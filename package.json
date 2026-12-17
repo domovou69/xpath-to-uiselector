@@ -56,8 +56,8 @@
     "lib/"
   ],
   "devDependencies": {
-    "appium": "3.8.0",
-    "appium-uiautomator2-driver": "8.7.0"
+    "appium": "4.0.1",
+    "appium-uiautomator2-driver": "10.1.0"
   },
   "allowScripts": {
     "appium": false

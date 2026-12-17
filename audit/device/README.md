@@ -27,7 +27,7 @@ emulator -avd AOSP_API_36 -no-window -no-snapshot-load -no-boot-anim -no-audio &
 export ANDROID_HOME=~/Library/Android/sdk JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
 (cd audit/device/LocatorLab && ./gradlew --offline assembleDebug)
 adb install -r audit/device/LocatorLab/app/build/outputs/apk/debug/app-debug.apk
-npm run appium &          # local Appium 3.8.0 + uiautomator2 driver 8.7.0 (devDependencies)
+npm run appium &          # local Appium 4.0.1 + uiautomator2 driver 10.1.0 (devDependencies)
 npm run oracle            # or: node audit/device/run.js --resume | --only A01,E01 | --screens tree | --summary
 npm run oracle:fuzz       # or: node audit/device/fuzz.js --resume [--rare | --matrix] [--mutants] | --batch 0,1 | --only <key> | --generate | --summary
 ```
