@@ -81,8 +81,7 @@ const ROWS = referenceRows();
 function citedBy(id, p) {
   if (id !== 'server') return [];
   if (p.includes('/model/settings/')) return ['docs/settings.md'];
-  if (p === 'gradle/libs.versions.toml') return ['docs/environment.md (androidx uiautomator version)'];
-  if (p === 'vendor/SOURCE_COMMIT') return ['docs/environment.md (PsychoPath commit)'];
+  if (p === 'gradle/libs.versions.toml') return ['docs/environment.md (androidx uiautomator and xpath2-processor versions)'];
   const base = path.basename(p).replace(/\.\w+$/, '');
   const re = new RegExp(`(?<![A-Za-z])${base}(?![A-Za-z])`);
   return ROWS.filter(r => re.test(r.line)).map(r => r.id);

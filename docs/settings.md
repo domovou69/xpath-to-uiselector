@@ -1,7 +1,7 @@
 # UiAutomator2 settings
 
-The converter's results hold for the **default** settings of appium-uiautomator2-driver 8.7.0 /
-UiAutomator2 server 10.6.6. This page lists every server setting with its default, taken from the
+The converter's results hold for the **default** settings of appium-uiautomator2-driver 10.1.0 /
+UiAutomator2 server 11.5.0 (the same settings and defaults as in driver 8.7.0 / server 10.6.6). This page lists every server setting with its default, taken from the
 server's `app/src/main/java/io/appium/uiautomator2/model/settings/` at tag `v10.6.6` and from the
 "Settings API" section of the driver's README.
 

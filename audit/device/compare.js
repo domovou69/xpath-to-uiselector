@@ -19,7 +19,10 @@ const read = f => JSON.parse(fs.readFileSync(path.join(DIR, f), 'utf8'));
 const has = f => fs.existsSync(path.join(DIR, f));
 
 // why a pair differs, when it is known not to be the OS: checked by hand on the device, see the report
+// C06 and X02 probe classNameMatches, which lost elements in findElements before server 11.5.0 (SRV-33)
+const CLASS_REGEX_FIXED = 'server 11.5.0 no longer loses elements with classNameMatches (SRV-33): the probe now finds all the XPath finds';
 const WHY = {
+  ...Object.fromEntries(['C06', 'X02'].flatMap(c => ['attrs', 'tree', 'windows', 'nest'].map(s => [`${c}|${s}`, CLASS_REGEX_FIXED]))),
   'P04|attrs': 'the base pair was recorded before run.js ran the probe of exact cases (stage 4b); --resume kept it',
   'P04|tree': 'same as P04 on attrs',
   'P04|deep': 'same as P04 on attrs',
