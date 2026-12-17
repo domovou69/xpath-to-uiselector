@@ -12,18 +12,18 @@ Verdicts: CONFIRMED 116, xpath 48, DIFFERS 17, VACUOUS 3.
 
 | Case | Expect | attrs | tree | deep | windows | nest | Verdict |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| A01 | exact | 5/5 | 12/12 | 1/1 | 2/2 | 11/11 | CONFIRMED |
+| A01 | exact | 5/5 | 12/12 | 1/1 | 2/2 | 13/13 | CONFIRMED |
 | A02 | exact | 1/1 | 0/0 | 0/0 | 0/0 | 0/0 | CONFIRMED |
 | A03 | exact | 1/1 | 1/1 | 1/1 | 1/1 | 0/0 | CONFIRMED |
 | A04 | exact | 1/1 | 0/0 | 0/0 | 0/0 | 0/0 | CONFIRMED |
 | A05 | exact | 1/1 | 0/0 | 0/0 | 0/0 | 0/0 | CONFIRMED |
 | A06 | exact | 2/2 | 0/0 | 0/0 | 0/0 | 3/3 | CONFIRMED |
-| A07 | exact | 127/127 | 49/49 | 79/120 DEPTH | 12/12 | 58/58 | CONFIRMED, except DEPTH |
-| A08 | skip | 38/2 probe SET_DIFFERS | 21/0 probe SET_DIFFERS | 71/0 probe SET_DIFFERS | 7/0 probe SET_DIFFERS | 31/4 probe SET_DIFFERS | xpath 38/21/71/7/31; probe SET_DIFFERS |
+| A07 | exact | 127/127 | 49/49 | 79/120 DEPTH | 12/12 | 65/65 | CONFIRMED, except DEPTH |
+| A08 | skip | 38/2 probe SET_DIFFERS | 21/0 probe SET_DIFFERS | 71/0 probe SET_DIFFERS | 7/0 probe SET_DIFFERS | 34/4 probe SET_DIFFERS | xpath 38/21/71/7/34; probe SET_DIFFERS |
 | A09 | skip | 0/1 probe SET_DIFFERS | 0/0 | 0/0 | 0/0 | 0/0 | xpath 0/0/0/0/0; probe SET_DIFFERS, EQUAL |
 | A10 | exact | 1/1 | 0/0 | 0/0 | 0/0 | 1/1 | CONFIRMED |
 | A11 | skip | 0 | 0 | 0 | 0 | 0 | xpath 0/0/0/0/0 |
-| A12 | close | 5/5 | 12/12 | 1/1 | 2/2 | 11/11 | CONFIRMED |
+| A12 | close | 5/5 | 12/12 | 1/1 | 2/2 | 13/13 | CONFIRMED |
 | A28 | skip | 0 | 0 | 0 | 0 | 0 | xpath 0/0/0/0/0 |
 | A13 | skip | 1 | 0 | 0 | 0 | 0 | xpath 1/0/0/0/0 |
 | A14 | skip | 0 | 0 | 0 | 0 | 0 | xpath 0/0/0/0/0 |
@@ -33,9 +33,9 @@ Verdicts: CONFIRMED 116, xpath 48, DIFFERS 17, VACUOUS 3.
 | A18 | skip | 0/2 probe SET_DIFFERS | 0/1 probe SET_DIFFERS | 0/0 | 0/1 probe SET_DIFFERS | 0/0 | xpath 0/0/0/0/0; probe SET_DIFFERS, EQUAL |
 | A20 | exact | 2/2 | 0/0 | 0/0 | 0/0 | 3/3 | CONFIRMED |
 | A21 | exact | 9/9 | 0/0 | 0/0 | 0/0 | 3/3 | CONFIRMED |
-| A22 | exact | 4/4 | 5/5 | 65/101 DEPTH | 1/1 | 8/8 | CONFIRMED, except DEPTH |
+| A22 | exact | 4/4 | 5/5 | 65/101 DEPTH | 1/1 | 9/9 | CONFIRMED, except DEPTH |
 | A23 | exact | 8/8 | 0/0 | 0/0 | 0/0 | 2/2 | CONFIRMED |
-| A24 | close | 89/85 SET_DIFFERS | 28/28 | 8/13 DEPTH | 6/5 TOAST | 27/26 SET_DIFFERS | DIFFERS (attrs: SET_DIFFERS; nest: SET_DIFFERS) |
+| A24 | close | 89/85 SET_DIFFERS | 28/28 | 8/13 DEPTH | 6/5 TOAST | 31/30 SET_DIFFERS | DIFFERS (attrs: SET_DIFFERS; nest: SET_DIFFERS) |
 | A25 | close | 1/1 | 1/1 | 1/1 | 1/1 | 1/1 | CONFIRMED |
 | A26 | exact | 2/2 | 0/0 | 0/0 | 0/0 | 2/2 | CONFIRMED |
 | A27 | exact | 1/1 | 0/0 | 0/0 | 0/0 | 1/1 | CONFIRMED |
@@ -50,22 +50,22 @@ Verdicts: CONFIRMED 116, xpath 48, DIFFERS 17, VACUOUS 3.
 | B08 | exact | 1/1 | 0/0 | 0/0 | 0/0 | 0/0 | CONFIRMED |
 | B09 | exact | 1/1 | 0/0 | 0/0 | 0/0 | 0/0 | CONFIRMED |
 | B10 | exact | 1/1 | 0/0 | 0/0 | 0/0 | 0/0 | CONFIRMED |
-| B11 | exact | 124/124 | 48/48 | 79/120 DEPTH | 12/12 | 58/58 | CONFIRMED, except DEPTH |
-| B12 | exact | 126/126 | 49/49 | 79/120 DEPTH | 12/12 | 58/58 | CONFIRMED, except DEPTH |
+| B11 | exact | 124/124 | 48/48 | 79/120 DEPTH | 12/12 | 65/65 | CONFIRMED, except DEPTH |
+| B12 | exact | 126/126 | 49/49 | 79/120 DEPTH | 12/12 | 65/65 | CONFIRMED, except DEPTH |
 | B13 | skip | 0 | 0 | 0 | 0 | 0 | xpath 0/0/0/0/0 |
 | B14 | exact | 25/25 | 6/6 | 0/0 | 1/1 | 6/6 | CONFIRMED |
-| B15 | exact | 17/17 | 7/7 | 6/10 DEPTH | 0/0 | 13/13 | CONFIRMED, except DEPTH |
+| B15 | exact | 17/17 | 7/7 | 6/10 DEPTH | 0/0 | 15/15 | CONFIRMED, except DEPTH |
 | B16 | skip | 0/25 probe SET_DIFFERS | 0/6 probe SET_DIFFERS | 0/0 | 0/1 probe SET_DIFFERS | 0/6 probe SET_DIFFERS | xpath 0/0/0/0/0; probe SET_DIFFERS, EQUAL |
-| B17 | exact | 127/127 | 49/49 | 79/120 DEPTH | 12/12 | 58/58 | CONFIRMED, except DEPTH |
-| B18 | exact | 75/75 | 14/14 | 7/12 DEPTH | 3/3 | 19/19 | CONFIRMED, except DEPTH |
+| B17 | exact | 127/127 | 49/49 | 79/120 DEPTH | 12/12 | 65/65 | CONFIRMED, except DEPTH |
+| B18 | exact | 75/75 | 14/14 | 7/12 DEPTH | 3/3 | 21/21 | CONFIRMED, except DEPTH |
 | C01 | exact | 10/10 | 1/1 | 1/1 | 1/1 | 0/0 | CONFIRMED |
 | C02 | exact | 7/7 | 1/1 | 1/1 | 1/1 | 0/0 | CONFIRMED |
 | C03 | exact | 1/1 | 0/0 | 0/0 | 0/0 | 0/0 | CONFIRMED |
 | C04 | exact | 2/2 | 0/0 | 0/0 | 0/0 | 2/2 | CONFIRMED |
 | C05 | exact | 2/2 | 0/0 | 0/0 | 0/0 | 0/0 | CONFIRMED |
-| C06 | close | 8/8 | 13/13 | 1/1 | 2/2 | 11/11 | CONFIRMED |
-| C07 | exact | 127/127 | 49/49 | 79/120 DEPTH | 12/12 | 58/58 | CONFIRMED, except DEPTH |
-| C08 | exact | 127/127 probe SET_DIFFERS | 49/49 probe SET_DIFFERS | 79/120 DEPTH probe SET_DIFFERS | 12/12 probe SET_DIFFERS | 58/58 probe SET_DIFFERS | CONFIRMED, except DEPTH |
+| C06 | close | 8/8 | 13/13 | 1/1 | 2/2 | 13/13 | CONFIRMED |
+| C07 | exact | 127/127 | 49/49 | 79/120 DEPTH | 12/12 | 65/65 | CONFIRMED, except DEPTH |
+| C08 | exact | 127/127 probe SET_DIFFERS | 49/49 probe SET_DIFFERS | 79/120 DEPTH probe SET_DIFFERS | 12/12 probe SET_DIFFERS | 65/65 probe SET_DIFFERS | CONFIRMED, except DEPTH |
 | C09 | close | 3/1 SET_DIFFERS | 0/0 | 0/0 | 0/0 | 0/0 | DIFFERS (attrs: SET_DIFFERS) |
 | C10 | skip | 1/0 probe SET_DIFFERS | 0/0 | 0/0 | 0/0 | 0/0 | xpath 1/0/0/0/0; probe SET_DIFFERS, EQUAL |
 | C11 | skip | 2/1 probe SET_DIFFERS | 0/0 | 0/0 | 0/0 | 0/0 | xpath 2/0/0/0/0; probe SET_DIFFERS, EQUAL |
@@ -79,17 +79,17 @@ Verdicts: CONFIRMED 116, xpath 48, DIFFERS 17, VACUOUS 3.
 | C19 | exact | 3/3 | 0/0 | 0/0 | 0/0 | 0/0 | CONFIRMED |
 | C20 | skip | 0 | 0 | 0 | 0 | 0 | xpath 0/0/0/0/0 |
 | C21 | exact | 10/10 | 1/1 | 0/0 | 1/1 | 0/0 | CONFIRMED |
-| C22 | skip | 38 | 21 | 71 | 7 | 31 | xpath 38/21/71/7/31 |
+| C22 | skip | 38 | 21 | 71 | 7 | 34 | xpath 38/21/71/7/34 |
 | C23 | close | 4/4 | 1/1 | 0/0 | 0/0 | 0/0 | CONFIRMED |
-| C24 | close | 8/8 | 13/13 | 1/1 | 2/2 | 11/11 | CONFIRMED |
+| C24 | close | 8/8 | 13/13 | 1/1 | 2/2 | 13/13 | CONFIRMED |
 | C25 | close | 4/4 | 1/1 | 0/0 | 0/0 | 0/0 | CONFIRMED |
-| C26 | close | 7/7 | 13/13 | 1/1 | 2/2 | 11/11 | CONFIRMED |
-| C27 | close | 5/5 | 12/12 | 1/1 | 2/2 | 11/11 | CONFIRMED |
+| C26 | close | 7/7 | 13/13 | 1/1 | 2/2 | 13/13 | CONFIRMED |
+| C27 | close | 5/5 | 12/12 | 1/1 | 2/2 | 13/13 | CONFIRMED |
 | C28 | close | 2/2 | 1/1 | 0/0 | 0/0 | 0/0 | CONFIRMED |
-| C29 | close | 2/2 | 8/8 | 1/1 | 1/1 | 10/10 | CONFIRMED |
+| C29 | close | 2/2 | 8/8 | 1/1 | 1/1 | 12/12 | CONFIRMED |
 | C30 | close | 2/2 | 1/1 | 0/0 | 0/0 | 0/0 | CONFIRMED |
 | C31 | close | 1/1 | 1/1 | 0/0 | 1/1 | 1/1 | CONFIRMED |
-| C32 | close | 0/0 | 7/3 SET_DIFFERS | 0/0 | 0/0 | 8/4 SET_DIFFERS | DIFFERS (tree: SET_DIFFERS; nest: SET_DIFFERS) |
+| C32 | close | 0/0 | 7/3 SET_DIFFERS | 0/0 | 0/0 | 10/5 SET_DIFFERS | DIFFERS (tree: SET_DIFFERS; nest: SET_DIFFERS) |
 | C33 | skip | 0 | 0 | 0 | 0 | 0 | xpath 0/0/0/0/0 |
 | D01 | exact | 1/1 | 1/1 | 0/0 | 1/1 | 0/0 | CONFIRMED |
 | D02 | exact | 1/1 | 0/0 | 0/0 | 0/0 | 0/0 | CONFIRMED |
@@ -97,8 +97,8 @@ Verdicts: CONFIRMED 116, xpath 48, DIFFERS 17, VACUOUS 3.
 | D04 | skip | 3 | 1 | 0 | 1 | 0 | xpath 3/1/0/1/0 |
 | D05 | exact | 14/14 | 0/0 | 0/0 | 0/0 | 0/0 | CONFIRMED |
 | D06 | exact | 2/2 | 1/1 | 0/0 | 1/1 | 0/0 | CONFIRMED |
-| D07 | skip | 124 | 41 | 78 | 11 | 48 | xpath 124/41/78/11/48 |
-| D08 | skip | 125 | 48 | 79 | 11 | 58 | xpath 125/48/79/11/58 |
+| D07 | skip | 124 | 41 | 78 | 11 | 53 | xpath 124/41/78/11/53 |
+| D08 | skip | 125 | 48 | 79 | 11 | 65 | xpath 125/48/79/11/65 |
 | D09 | exact | 1/1 | 0/0 | 0/0 | 0/0 | 0/0 | CONFIRMED |
 | D10 | exact | 2/2 | 0/0 | 0/0 | 0/0 | 0/0 | CONFIRMED |
 | D11 | skip | 0 | 0 | 0 | 0 | 0 | xpath 0/0/0/0/0 |
@@ -109,27 +109,27 @@ Verdicts: CONFIRMED 116, xpath 48, DIFFERS 17, VACUOUS 3.
 | E04 | skip | 1/1 probe SET_DIFFERS | 0/1 probe SET_DIFFERS | 0/0 | 0/1 probe SET_DIFFERS | 0/1 probe SET_DIFFERS | xpath 1/0/0/0/0; probe SET_DIFFERS, EQUAL |
 | E05 | exact | 1/1 | 1/1 | 0/0 | 1/1 | 1/1 | CONFIRMED |
 | E06 | skip | 2 | 2 | 1 | 2 | 2 | xpath 2/2/1/2/2 |
-| E07 | skip | 1/1 | 8/1 probe SET_DIFFERS | 1/1 | 1/1 | 10/1 probe SET_DIFFERS | xpath 1/8/1/1/10; probe EQUAL, SET_DIFFERS |
+| E07 | skip | 1/1 | 8/1 probe SET_DIFFERS | 1/1 | 1/1 | 12/1 probe SET_DIFFERS | xpath 1/8/1/1/12; probe EQUAL, SET_DIFFERS |
 | E09 | exact | 0/0 | 1/1 probe SET_DIFFERS | 0/0 | 0/0 | 1/1 probe SET_DIFFERS | CONFIRMED |
 | E10 | skip | 0/0 | 1/0 probe SET_DIFFERS | 0/0 | 0/0 | 1/0 probe SET_DIFFERS | xpath 0/1/0/0/1; probe EQUAL, SET_DIFFERS |
-| E11 | skip | 0/0 | 0/0 | 0/0 | 0/0 | 1/1 | xpath 0/0/0/0/1; probe EQUAL |
+| E11 | skip | 0/0 | 0/0 | 0/0 | 0/0 | 1/1 probe SET_DIFFERS | xpath 0/0/0/0/1; probe EQUAL, SET_DIFFERS |
 | E12 | exact | 0/0 | 1/1 | 0/0 | 0/0 | 1/1 | CONFIRMED |
 | E13 | exact | 0/0 | 1/1 | 0/0 | 0/0 | 1/1 | CONFIRMED |
 | E14 | exact | 0/0 | 1/1 | 0/0 | 0/0 | 1/1 | CONFIRMED |
 | E15 | skip | 0/0 | 3/1 probe SET_DIFFERS | 0/0 | 0/0 | 2/1 probe SET_DIFFERS | xpath 0/3/0/0/2; probe EQUAL, SET_DIFFERS |
 | E08 | exact | 1/1 | 1/1 | 0/0 | 0/0 | 1/1 | CONFIRMED |
 | F01 | close | 0/0 | 5/3 SET_DIFFERS | 0/0 | 0/0 | 0/0 | DIFFERS (tree: SET_DIFFERS) |
-| F02 | skip | 0/0 | 0/3 probe SET_DIFFERS | 0/0 | 0/0 | 0/4 probe SET_DIFFERS | xpath 0/0/0/0/0; probe EQUAL, SET_DIFFERS |
+| F02 | skip | 0/0 | 0/3 probe SET_DIFFERS | 0/0 | 0/0 | 0/5 probe SET_DIFFERS | xpath 0/0/0/0/0; probe EQUAL, SET_DIFFERS |
 | F03 | close | 0/0 | 3/1 SET_DIFFERS | 0/0 | 0/0 | 0/0 | DIFFERS (tree: SET_DIFFERS) |
-| F04 | skip | 6 | 15 | 3 | 4 | 13 | xpath 6/15/3/4/13 |
+| F04 | skip | 6 | 15 | 3 | 4 | 15 | xpath 6/15/3/4/15 |
 | F05 | skip | 0 | 2 | 0 | 0 | 0 | xpath 0/2/0/0/0 |
 | F06 | skip | 0 | 2 | 0 | 1 | 0 | xpath 0/2/0/1/0 |
 | F07 | skip | 0 | 2 | 0 | 1 | 0 | xpath 0/2/0/1/0 |
 | F08 | skip | 0 | 9 | 0 | 3 | 0 | xpath 0/9/0/3/0 |
-| F09 | exact | 5/5 | 12/12 | 1/1 | 2/2 | 11/11 | CONFIRMED |
-| F10 | close | 0/0 | 7/3 SET_DIFFERS | 0/0 | 0/0 | 8/4 SET_DIFFERS | DIFFERS (tree: SET_DIFFERS; nest: SET_DIFFERS) |
-| F11 | exact | 5/5 | 12/12 | 1/1 | 2/2 | 11/11 | CONFIRMED |
-| F12 | close | 0/0 | 7/3 SET_DIFFERS | 0/0 | 0/0 | 8/4 SET_DIFFERS | DIFFERS (tree: SET_DIFFERS; nest: SET_DIFFERS) |
+| F09 | exact | 5/5 | 12/12 | 1/1 | 2/2 | 13/13 | CONFIRMED |
+| F10 | close | 0/0 | 7/3 SET_DIFFERS | 0/0 | 0/0 | 10/5 SET_DIFFERS | DIFFERS (tree: SET_DIFFERS; nest: SET_DIFFERS) |
+| F11 | exact | 5/5 | 12/12 | 1/1 | 2/2 | 13/13 | CONFIRMED |
+| F12 | close | 0/0 | 7/3 SET_DIFFERS | 0/0 | 0/0 | 10/5 SET_DIFFERS | DIFFERS (tree: SET_DIFFERS; nest: SET_DIFFERS) |
 | G01 | exact | 1/1 | 0/0 | 0/0 | 0/0 | 0/0 | CONFIRMED |
 | G02 | exact | 1/1 | 0/0 | 0/0 | 0/0 | 0/0 | CONFIRMED |
 | G03 | exact | 1/1 | 0/0 | 0/0 | 0/0 | 0/0 | CONFIRMED |
@@ -150,8 +150,8 @@ Verdicts: CONFIRMED 116, xpath 48, DIFFERS 17, VACUOUS 3.
 | H14 | exact | 6/6 | 1/1 | 1/1 | 1/1 | 0/0 | CONFIRMED |
 | H15 | exact | 6/6 | 1/1 | 0/0 | 1/1 | 0/0 | CONFIRMED |
 | H02 | exact | 13/13 | 1/1 | 1/1 | 1/1 | 0/0 | CONFIRMED |
-| H03 | skip | 127/87 probe SET_DIFFERS | 49/28 probe SET_DIFFERS | 79/13 probe SET_DIFFERS | 12/5 probe SET_DIFFERS | 58/30 probe SET_DIFFERS | xpath 127/49/79/12/58; probe SET_DIFFERS |
-| H04 | exact | 70/70 | 25/25 | 8/13 DEPTH | 4/4 | 26/26 | CONFIRMED, except DEPTH |
+| H03 | skip | 127/87 probe SET_DIFFERS | 49/28 probe SET_DIFFERS | 79/13 probe SET_DIFFERS | 12/5 probe SET_DIFFERS | 65/34 probe SET_DIFFERS | xpath 127/49/79/12/65; probe SET_DIFFERS |
+| H04 | exact | 70/70 | 25/25 | 8/13 DEPTH | 4/4 | 30/30 | CONFIRMED, except DEPTH |
 | H05 | close | 5/5 | 1/1 | 0/0 | 1/1 | 0/0 | CONFIRMED |
 | H06 | close | 13/13 | 1/1 | 1/1 | 1/1 | 0/0 | CONFIRMED |
 | H07 | exact | 4/4 probe SET_DIFFERS | 1/1 | 0/0 | 1/1 | 0/0 | CONFIRMED |
@@ -165,23 +165,23 @@ Verdicts: CONFIRMED 116, xpath 48, DIFFERS 17, VACUOUS 3.
 | L02 | close | 7/9 SET_DIFFERS | 1/1 | 1/1 | 1/1 | 0/0 | DIFFERS (attrs: SET_DIFFERS) |
 | L03 | close | 2/3 SET_DIFFERS | 0/0 | 0/0 | 0/0 | 2/2 | DIFFERS (attrs: SET_DIFFERS) |
 | L04 | close | 1/1 | 0/0 | 0/0 | 0/0 | 0/1 SET_DIFFERS | DIFFERS (nest: SET_DIFFERS) |
-| L05 | close | 0/0 | 0/3 SET_DIFFERS | 0/0 | 0/0 | 0/4 SET_DIFFERS | DIFFERS (tree: SET_DIFFERS; nest: SET_DIFFERS) |
+| L05 | close | 0/0 | 0/3 SET_DIFFERS | 0/0 | 0/0 | 0/5 SET_DIFFERS | DIFFERS (tree: SET_DIFFERS; nest: SET_DIFFERS) |
 | L06 | close | 4/5 SET_DIFFERS | 1/1 | 0/0 | 1/1 | 0/0 | DIFFERS (attrs: SET_DIFFERS) |
 | X01 | exact | 4/4 | 2/2 | 0/0 | 0/0 | 0/0 | CONFIRMED |
-| X02 | close | 7/7 | 13/13 | 1/1 | 2/2 | 11/11 | CONFIRMED |
+| X02 | close | 7/7 | 13/13 | 1/1 | 2/2 | 13/13 | CONFIRMED |
 | X03 | skip | 3 | 1 | 0 | 0 | 0 | xpath 3/1/0/0/0 |
 | X04 | exact | 4/4 | 2/2 | 0/0 | 0/0 | 0/0 | CONFIRMED |
 | X05 | exact | 2/2 | 0/0 | 0/0 | 0/0 | 0/0 | CONFIRMED |
 | X06 | exact | 1/1 | 1/1 | 1/1 | 1/1 | 0/0 | CONFIRMED |
-| X07 | close | 5/5 | 12/12 | 1/1 | 2/2 | 11/11 | CONFIRMED |
+| X07 | close | 5/5 | 12/12 | 1/1 | 2/2 | 13/13 | CONFIRMED |
 | X08 | close | 2/1 SET_DIFFERS | 0/0 | 0/0 | 0/0 | 0/0 | DIFFERS (attrs: SET_DIFFERS) |
-| X09 | close | 7/7 | 13/13 | 1/1 | 2/2 | 11/11 | CONFIRMED |
+| X09 | close | 7/7 | 13/13 | 1/1 | 2/2 | 13/13 | CONFIRMED |
 | P01 | skip | 0 | 0 | 0 | 0 | 0 | xpath 0/0/0/0/0 |
 | P02 | skip | 0 | 0 | 0 | 0 | 0 | xpath 0/0/0/0/0 |
 | P03 | skip | 0/0 | 0/0 | 0/0 | 1/0 probe SET_DIFFERS | 0/0 | xpath 0/0/0/1/0; probe EQUAL, SET_DIFFERS |
-| P04 | exact | 127/127 | 49/49 | 79/120 DEPTH probe SET_DIFFERS | 12/12 | 58/58 | CONFIRMED, except DEPTH |
-| P05 | exact | 5/5 | 12/12 | 1/1 | 2/2 | 11/11 | CONFIRMED |
-| T01 | exact | 5/5 | 12/12 | 1/1 | 2/2 | 11/11 | CONFIRMED |
+| P04 | exact | 127/127 | 49/49 | 79/120 DEPTH probe SET_DIFFERS | 12/12 | 65/65 | CONFIRMED, except DEPTH |
+| P05 | exact | 5/5 | 12/12 | 1/1 | 2/2 | 13/13 | CONFIRMED |
+| T01 | exact | 5/5 | 12/12 | 1/1 | 2/2 | 13/13 | CONFIRMED |
 | T02 | exact | 0/0 | 0/0 | 0/1 DEPTH | 0/0 | 0/0 | VACUOUS (no match on any screen), except DEPTH |
 | T03 | exact | 0/0 | 0/0 | 0/0 | 0/0 | 0/0 | VACUOUS (no match on any screen) |
 | V01 | exact | 2/2 | 1/1 | 0/0 | 1/1 | 0/0 | CONFIRMED |
@@ -191,7 +191,7 @@ Verdicts: CONFIRMED 116, xpath 48, DIFFERS 17, VACUOUS 3.
 | V05 | skip | err XPATH_ERROR | err XPATH_ERROR | err XPATH_ERROR | err XPATH_ERROR | err XPATH_ERROR | xpath error/error/error/error/error |
 | V06 | exact | 2/2 | 1/1 | 0/0 | 1/1 | 0/0 | CONFIRMED |
 | V07 | exact | 1/1 | 0/0 | 0/0 | 0/0 | 0/0 | CONFIRMED |
-| V09 | exact | 126/126 | 49/49 | 79/120 DEPTH | 12/12 | 58/58 | CONFIRMED, except DEPTH |
+| V09 | exact | 126/126 | 49/49 | 79/120 DEPTH | 12/12 | 65/65 | CONFIRMED, except DEPTH |
 | V10 | exact | 1/1 | 0/0 | 0/0 | 0/0 | 0/0 | CONFIRMED |
 | V11 | skip | 2 | 1 | 0 | 1 | 0 | xpath 2/1/0/1/0 |
 | V08 | skip | err/1 XPATH_ERROR probe XPATH_ERROR | err/0 XPATH_ERROR probe XPATH_ERROR | err/0 XPATH_ERROR probe XPATH_ERROR | err/0 XPATH_ERROR probe XPATH_ERROR | err/0 XPATH_ERROR probe XPATH_ERROR | xpath error/error/error/error/error; probe XPATH_ERROR |

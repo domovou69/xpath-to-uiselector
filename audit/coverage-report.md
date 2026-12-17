@@ -15,7 +15,7 @@ Android 16: the same verdicts for the edge cases and all fuzz screens (mutants n
 now 184 (116 confirmed, 48 skips run as XPath only, 17 close forms that differ as warned, 3 where nothing matched;
 [s-summary-appium4.md](device/results/s-summary-appium4.md)), and the one new real-world XPath the screen builder can
 read ran on random and matrix screens: 1170 XPaths, 0 wrong, score 96.4
-([r-fuzz-summary-appium4.md](device/results/r-fuzz-summary-appium4.md)). Conversion rate 73.4 % (exact 63.8 %).
+([r-fuzz-summary-appium4.md](device/results/r-fuzz-summary-appium4.md)). Conversion rate 73.3 % (exact 63.8 %).
 
 | Measure | Value | Source |
 | --- | --- | --- |

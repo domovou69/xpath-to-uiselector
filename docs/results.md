@@ -9,7 +9,7 @@ files (S, R, C, DRIFT, …): [how-it-works.md](how-it-works.md).
 | --- | --- |
 | Edge cases, written from the server and androidx sources | 184 of 184 correct (136 converted as expected, 48 correctly skipped; 6 of them in loose mode), 0 wrong, 0 missed (`npm run spec:score`) |
 | Real-world locators, 20 open-source projects | 1170 converted XPaths (96 forms) on random and matrix screens: **0 wrong**; score 96.4 of 100, where a close match counts half. 8 more that the screen builder cannot read: 5 (unions with `@id` / `@label`, `normalize-space()`) ran on a hand-made screen with 0 wrong, one `matches()` and two class unions are covered by edge cases |
-| Conversion rate | 73.4 % of 1645 Android XPath literals (exact 63.8 %); most skips have no exact `UiSelector` at all, and 344 of the 438 skips come with a rewrite hint |
+| Conversion rate | 73.3 % of 1645 Android XPath literals (exact 63.8 %); most skips have no exact `UiSelector` at all, and 344 of the 440 skips come with a rewrite hint |
 | Strength of the check | 99.5 % of 1718 deliberately wrong `UiSelector`s (mutants) were caught by the matrix screens (before the skipped-form coverage) |
 | Checked with | Appium 4.0.1, appium-uiautomator2-driver 10.1.0, UiAutomator2 server 11.5.0, androidx uiautomator 2.4.1, Android 16 emulator (API 36), default settings. With Appium 3.8.0 / driver 8.7.0 / server 10.6.6 the verdicts were the same except `classNameMatches` ([compare-appium4.md](../audit/device/results/compare-appium4.md)); with that stack the 134 edge cases and the matrix slice before the skipped-form coverage also ran on Android 17 (API 37), with the same results ([compare-api37.md](../audit/device/results/compare-api37.md)) |
 
@@ -27,7 +27,7 @@ issue when a new driver or server release changes a file the rules cite.
 | TypeScript | 199 | 53.3 % | 18.6 % | 28.1 % |
 | JavaScript | 87 | 29.9 % | 4.6 % | 65.5 % |
 
-With `--loose` ([Loose mode](reference.md#loose-mode)), 76.9 % convert: 76 exact literals become close
+With `--loose` ([Loose mode](reference.md#loose-mode)), 76.8 % convert: 76 exact literals become close
 (case-insensitive `textContains` / `textStartsWith`), and 58 skipped direct-child paths become `childSelector` (close).
 The default results above do not change.
 

@@ -11,8 +11,8 @@ every project counts the same.
 | Outcome | Unique | Share | Occurrences | Share | Project-weighted |
 | --- | --- | --- | --- | --- | --- |
 | exact | 1049 | 63.8 % | 1618 | 46.6 % | 49.2 % |
-| close (converted with a warning) | 158 | 9.6 % | 404 | 11.6 % | 7.1 % |
-| skip | 438 | 26.6 % | 1450 | 41.8 % | 43.7 % |
+| close (converted with a warning) | 156 | 9.5 % | 398 | 11.5 % | 7.0 % |
+| skip | 440 | 26.7 % | 1456 | 41.9 % | 43.8 % |
 | iOS (XCUIElementType inside an Android-looking literal) | 0 | 0.0 % | 0 | 0.0 % | 0.0 % |
 
 ## Warnings of the close conversions
@@ -28,12 +28,12 @@ A conversion can carry more than one warning.
 | lower-case() | 12 | 0.7 % | 12 |
 | runtime class name | 6 | 0.4 % | 6 |
 | range widget (a number in the text) | 5 | 0.3 % | 9 |
-| classNameMatches: on Appium 3, findElements returns only some of the matches (--appium3 skips this locator) | 3 | 0.2 % | 7 |
+| classNameMatches: on Appium 3, findElements returns only some of the matches (--appium3 skips this locator) | 1 | 0.1 % | 1 |
 | runtime index | 1 | 0.1 % | 1 |
 
 ## Top reasons to skip
 
-438 skipped literals; the first reason the converter meets is counted. 344 of them (1243 occurrences)
+440 skipped literals; the first reason the converter meets is counted. 344 of them (1243 occurrences)
 carry a `hint`: how to rewrite the locator by hand and how the nearest UiSelector form differs.
 
 | Reason | Unique | Share of all | Occurrences | Projects |
@@ -53,7 +53,7 @@ carry a `hint`: how to rewrite the locator by hand and how the nearest UiSelecto
 | a union of different attributes has no UiSelector form | 6 | 0.4 % | 13 | 3 |
 | a position over a nested path counts within each container in UiSelector, so only [1] converts | 6 | 0.4 % | 223 | 2 |
 | a prefixed name test is not converted | 3 | 0.2 % | 3 | 1 |
-| 10 other reasons | 16 | | | |
+| 11 other reasons | 18 | | | |
 
 ## What the scanner does with a converted literal
 
@@ -61,8 +61,8 @@ From the strategy call recorded with each literal (PLAN.md section 2).
 
 | Action | Unique | Share of converted | Occurrences |
 | --- | --- | --- | --- |
-| written (strategy rewritten) | 741 | 61.4 % | 1210 |
-| reported (no strategy call) | 278 | 23.0 % | 358 |
+| written (strategy rewritten) | 739 | 61.3 % | 1204 |
+| reported (no strategy call) | 278 | 23.1 % | 358 |
 | written (WebdriverIO android=) | 156 | 12.9 % | 390 |
 | reported (strategy without UiAutomator form) | 32 | 2.7 % | 64 |
 
@@ -76,13 +76,13 @@ Loose mode adds wider forms, each with a warning (lib/converter.js). Literals wh
 | skip → close: direct child → childSelector | 58 | 3.5 % | 182 |
 | close → close: case-insensitive textContains / textStartsWith | 16 | 1.0 % | 39 |
 
-With --loose: 973 exact (59.1 %), 292 close (17.8 %), 380 skip (23.1 %).
+With --loose: 973 exact (59.1 %), 290 close (17.6 %), 382 skip (23.2 %).
 
 ## By language
 
 | Language | Literals | Exact | Close | Skip |
 | --- | --- | --- | --- | --- |
-| Java | 384 | 55.5 % | 4.4 % | 40.1 % |
+| Java | 384 | 55.5 % | 3.9 % | 40.6 % |
 | Kotlin | 135 | 73.3 % | 1.5 % | 25.2 % |
 | Python | 646 | 64.7 % | 15.0 % | 20.3 % |
 | C# | 194 | 96.4 % | 0.0 % | 3.6 % |

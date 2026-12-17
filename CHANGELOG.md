@@ -22,5 +22,5 @@ Releases before 2.0.0 are described in the [GitHub releases](https://github.com/
 ### Changed
 
 - A class condition that the element name fails (`//div[contains(@class,"x")]`, a web XPath) is skipped as matching
-  nothing.
+  nothing. So is a class pattern with a space or a `-` (`contains(@class,"btn-primary")`): no Android class name has them.
 - An `XCUIElementType…` class value (`@class="…"`, `[self::…]`) is reported as an iOS locator.

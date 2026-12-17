@@ -169,6 +169,7 @@ between that fixed it was not checked). `--appium3` / `{ appium3: true }` skips 
 | `//a.Button \| //a.ImageButton`, with the same other tests | `classNameMatches("a\.Button\|a\.ImageButton")` |
 | `//a.ImageButton[contains(@class,"Button")]` | `className("a.ImageButton").classNameMatches("(?s).*Button.*")` |
 | `//div[contains(@class,"x")]` | skipped: the element name fails the test, so the XPath matches nothing (a web XPath) |
+| `//*[contains(@class,"btn-primary")]`, a class with a space or a `-` | skipped: no Android class name has them (a web class) |
 
 `[@class]`, `not(contains(@class,…))` and `translate()`, `normalize-space()`, `string-length()` on `@class` are
 skipped.
@@ -282,8 +283,8 @@ it alone and the JSON report lists it under `warnings`.
 
 `ends-with()` has no case-insensitive criterion and stays `textMatches`; so do a value with `"` or `\`, two tests
 on one attribute, and `contains()` on `@resource-id` and `@package`. A direct child with a sibling position
-(`//A/B[2]`) and absolute `/hierarchy/…` paths stay skipped. On the real-world locators `--loose` converts 76.9 %
-instead of 73.4 % ([convert-summary.md](../audit/corpus/convert-summary.md#with---loose)).
+(`//A/B[2]`) and absolute `/hierarchy/…` paths stay skipped. On the real-world locators `--loose` converts 76.8 %
+instead of 73.3 % ([convert-summary.md](../audit/corpus/convert-summary.md#with---loose)).
 
 ## What the device showed
 

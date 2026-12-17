@@ -49,7 +49,7 @@ R = 100 × (CORRECT + 0.5 × DRIFT) / converted and run (VACUOUS left out): **96
 **96.4** over their 1199 literals. Skips are not run here: every skip reason has an S case on the
 device ([s-summary.md](s-summary.md)).
 
-C = converted / Android literals: **73.4 %** (1207 of 1645); exact only 63.8 %.
+C = converted / Android literals: **73.3 %** (1205 of 1645); exact only 63.8 %.
 
 ## By form
 

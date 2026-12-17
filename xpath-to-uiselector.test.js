@@ -295,6 +295,10 @@ console.log('— CONVERTER: more rows —');
     ['//a.B | //a.B', `${U}.className("a.B")`, false, APPIUM3],
     // still skipped: an element name that fails the @class test (a web XPath), other functions on @class
     ['//div[contains(@class,"x")]', null],
+    ['//*[contains(@class,"btn-primary")]', null],
+    ['//*[@class="a b" or @class="c d"]', null],
+    ['//a.B[translate(@text,"AB","ab")="ab"] | //a.C[translate(@text,"XY","ab")="ab"]', null],
+    [`//*[@class="a.${R}"][contains(@class,"Button")]`, `${U}.className("a.${R}").classNameMatches("(?s).*Button.*")`, true, RT],
     ['//*[@class]', null],
     ['//*[normalize-space(@class)="a"]', null],
     ['//*[not(contains(@class,"a"))]', null],

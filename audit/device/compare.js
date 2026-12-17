@@ -38,6 +38,11 @@ const WHY = {
   'd15848531853|m16s2': 'the base read text "成专成" of the last element as empty once (the XPath matched it by that text); rerun on API 36 (r-fuzz-api36check.json) it reads "成专成", as on API 37',
 };
 
+// appium4: the `nest` screen got one more container (E11) after the base run, so its counts moved; on the screen
+// as it was, only C06 and X02 differed there
+const NEST_CHANGED = 'the `nest` screen has one more container than in the base run (added 2026-12-18 for E11)';
+const why = k => WHY[k] || (OUT === 'appium4' && k.endsWith('|nest') ? NEST_CHANGED : undefined);
+
 const noBounds = fp => fp.replace(/\|[^|]*$/, '');
 // the lookups of a record: run.js keeps them in xpath / ui, fuzz.js in x / u (its ui is the UiSelector string)
 const X = r => r.xpath ?? r.x;
@@ -104,12 +109,12 @@ function section(L, base, other, keys, label) {
   L.push('');
   if (screens.length > 10) L.push('</details>', '');
   if (diffs.length) {
-    const open = diffs.filter(([k]) => !WHY[k]).length;
+    const open = diffs.filter(([k]) => !why(k)).length;
     L.push(open ? `**${open} of ${diffs.length} differences are not explained.**` : `${diffs.length === 2 ? "Both" : `All ${diffs.length}`} differences are explained; none comes from the OS.`, '');
     L.push('| Pair | Base counts | Other counts | Differences | Why |', '| --- | --- | --- | --- | --- |');
     for (const [k, a, b, p] of diffs) {
       const c = r => `${cnt(X(r))}/${cnt(U(r) ?? r.probe?.ui)} ${r.outcome}`;
-      L.push(`| ${k.replace('|', ' on ')} | ${c(a)} | ${c(b)} | ${p.join('; ')} | ${WHY[k] || '**not explained**'} |`);
+      L.push(`| ${k.replace('|', ' on ')} | ${c(a)} | ${c(b)} | ${p.join('; ')} | ${why(k) || '**not explained**'} |`);
     }
     L.push('');
   }
