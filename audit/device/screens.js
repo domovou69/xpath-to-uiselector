@@ -106,6 +106,9 @@ const nest = {
     L('empty', [row(BTN('No text'))]),
     L('first', [item('First 1'), item('First 2')]),
     row(TV('Between'), BTN('Add', { b: { clickable: true } })),
+    // a first container with the id `second` and too few TextViews: the per-container instance then differs from
+    // the XPath's position (E11)
+    L('second', [item('Early 1'), item('Early 2')]),
     L('second', [item('Second 1'), L('nested', [item('Nested 1'), item('Nested 2')]), item('Second 2')]),
     L('third', [item('Third 1'), item('')]),
     row(TV('After'), n('android.widget.EditText', 'Typed'), n('android.widget.EditText', ''), n('android.widget.EditText')),

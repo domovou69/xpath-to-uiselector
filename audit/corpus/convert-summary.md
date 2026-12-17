@@ -11,8 +11,8 @@ every project counts the same.
 | Outcome | Unique | Share | Occurrences | Share | Project-weighted |
 | --- | --- | --- | --- | --- | --- |
 | exact | 1049 | 63.8 % | 1618 | 46.6 % | 49.2 % |
-| close (converted with a warning) | 155 | 9.4 % | 397 | 11.4 % | 6.8 % |
-| skip | 441 | 26.8 % | 1457 | 42.0 % | 44.0 % |
+| close (converted with a warning) | 156 | 9.5 % | 398 | 11.5 % | 7.0 % |
+| skip | 440 | 26.7 % | 1456 | 41.9 % | 43.8 % |
 | iOS (XCUIElementType inside an Android-looking literal) | 0 | 0.0 % | 0 | 0.0 % | 0.0 % |
 
 ## Warnings of the close conversions
@@ -21,18 +21,19 @@ A conversion can carry more than one warning.
 
 | Warning | Unique | Share of all | Occurrences |
 | --- | --- | --- | --- |
-| runtime value in a literal | 67 | 4.1 % | 114 |
+| runtime value in a literal | 68 | 4.1 % | 115 |
 | childSelector (//A//B) | 41 | 2.5 % | 45 |
-| android.view.View | 31 | 1.9 % | 217 |
+| android.view.View | 32 | 1.9 % | 218 |
 | runtime position | 17 | 1.0 % | 18 |
 | lower-case() | 12 | 0.7 % | 12 |
 | runtime class name | 6 | 0.4 % | 6 |
 | range widget (a number in the text) | 5 | 0.3 % | 9 |
+| classNameMatches: on Appium 3, findElements returns only some of the matches (--appium3 skips this locator) | 1 | 0.1 % | 1 |
 | runtime index | 1 | 0.1 % | 1 |
 
 ## Top reasons to skip
 
-441 skipped literals; the first reason the converter meets is counted. 348 of them (1251 occurrences)
+440 skipped literals; the first reason the converter meets is counted. 344 of them (1243 occurrences)
 carry a `hint`: how to rewrite the locator by hand and how the nearest UiSelector form differs.
 
 | Reason | Unique | Share of all | Occurrences | Projects |
@@ -51,7 +52,7 @@ carry a `hint`: how to rewrite the locator by hand and how the nearest UiSelecto
 | sibling axes are not converted | 9 | 0.5 % | 11 | 5 |
 | a union of different attributes has no UiSelector form | 6 | 0.4 % | 13 | 3 |
 | a position over a nested path counts within each container in UiSelector, so only [1] converts | 6 | 0.4 % | 223 | 2 |
-| classNameMatches makes findElements iterate index(i) instead of instance(i), so it loses elements | 4 | 0.2 % | 8 | 3 |
+| a prefixed name test is not converted | 3 | 0.2 % | 3 | 1 |
 | 11 other reasons | 18 | | | |
 
 ## What the scanner does with a converted literal
@@ -60,9 +61,9 @@ From the strategy call recorded with each literal (PLAN.md section 2).
 
 | Action | Unique | Share of converted | Occurrences |
 | --- | --- | --- | --- |
-| written (strategy rewritten) | 739 | 61.4 % | 1204 |
+| written (strategy rewritten) | 739 | 61.3 % | 1204 |
 | reported (no strategy call) | 278 | 23.1 % | 358 |
-| written (WebdriverIO android=) | 155 | 12.9 % | 389 |
+| written (WebdriverIO android=) | 156 | 12.9 % | 390 |
 | reported (strategy without UiAutomator form) | 32 | 2.7 % | 64 |
 
 ## With --loose
@@ -75,7 +76,7 @@ Loose mode adds wider forms, each with a warning (lib/converter.js). Literals wh
 | skip → close: direct child → childSelector | 58 | 3.5 % | 182 |
 | close → close: case-insensitive textContains / textStartsWith | 16 | 1.0 % | 39 |
 
-With --loose: 973 exact (59.1 %), 289 close (17.6 %), 383 skip (23.3 %).
+With --loose: 973 exact (59.1 %), 290 close (17.6 %), 382 skip (23.2 %).
 
 ## By language
 
@@ -85,6 +86,6 @@ With --loose: 973 exact (59.1 %), 289 close (17.6 %), 383 skip (23.3 %).
 | Kotlin | 135 | 73.3 % | 1.5 % | 25.2 % |
 | Python | 646 | 64.7 % | 15.0 % | 20.3 % |
 | C# | 194 | 96.4 % | 0.0 % | 3.6 % |
-| TypeScript | 199 | 53.3 % | 18.6 % | 28.1 % |
+| TypeScript | 199 | 53.3 % | 19.1 % | 27.6 % |
 | JavaScript | 87 | 29.9 % | 4.6 % | 65.5 % |
 

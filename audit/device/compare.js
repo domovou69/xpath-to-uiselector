@@ -9,6 +9,9 @@
 
 const fs = require('node:fs');
 const path = require('node:path');
+const { CASES } = require('../spec/cases');
+const { SCREENS } = require('./screens');
+const { newCapabilities, possibleText, newText } = require('../capabilities');
 
 const args = process.argv.slice(2);
 const opt = k => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : undefined; };
@@ -19,10 +22,11 @@ const read = f => JSON.parse(fs.readFileSync(path.join(DIR, f), 'utf8'));
 const has = f => fs.existsSync(path.join(DIR, f));
 
 // why a pair differs, when it is known not to be the OS: checked by hand on the device, see the report
-// C06 and X02 probe classNameMatches, which lost elements in findElements before server 11.5.0 (SRV-33)
-const CLASS_REGEX_FIXED = 'server 11.5.0 no longer loses elements with classNameMatches (SRV-33): the probe now finds all the XPath finds';
+// C06 and X02 use classNameMatches, which lost elements in findElements before server 11.5.0 (SRV-33): a skip with a
+// probe in the base, a conversion since 2.0.0
+const CLASS_REGEX_FIXED = 'server 11.5.0 no longer loses elements with classNameMatches (SRV-33): the UiSelector finds all the XPath finds, and the case is converted since 2.0.0';
 const WHY = {
-  ...Object.fromEntries(['C06', 'X02'].flatMap(c => ['attrs', 'tree', 'windows', 'nest'].map(s => [`${c}|${s}`, CLASS_REGEX_FIXED]))),
+  ...Object.fromEntries(['C06', 'X02'].flatMap(c => ['attrs', 'tree', 'deep', 'windows', 'nest'].map(s => [`${c}|${s}`, CLASS_REGEX_FIXED]))),
   'P04|attrs': 'the base pair was recorded before run.js ran the probe of exact cases (stage 4b); --resume kept it',
   'P04|tree': 'same as P04 on attrs',
   'P04|deep': 'same as P04 on attrs',
@@ -33,6 +37,11 @@ const WHY = {
   'd26b9a5c54cc|m16s1': 'the base read content-desc "Item 7" of the last element as empty once; rerun on API 36 (r-fuzz-api36check.json) it reads "Item 7", as on API 37',
   'd15848531853|m16s2': 'the base read text "成专成" of the last element as empty once (the XPath matched it by that text); rerun on API 36 (r-fuzz-api36check.json) it reads "成专成", as on API 37',
 };
+
+// appium4: the `nest` screen got one more container (E11) after the base run, so its counts moved; on the screen
+// as it was, only C06 and X02 differed there
+const NEST_CHANGED = 'the `nest` screen has one more container than in the base run (added 2026-12-18 for E11)';
+const why = k => WHY[k] || (OUT === 'appium4' && k.endsWith('|nest') ? NEST_CHANGED : undefined);
 
 const noBounds = fp => fp.replace(/\|[^|]*$/, '');
 // the lookups of a record: run.js keeps them in xpath / ui, fuzz.js in x / u (its ui is the UiSelector string)
@@ -100,12 +109,12 @@ function section(L, base, other, keys, label) {
   L.push('');
   if (screens.length > 10) L.push('</details>', '');
   if (diffs.length) {
-    const open = diffs.filter(([k]) => !WHY[k]).length;
+    const open = diffs.filter(([k]) => !why(k)).length;
     L.push(open ? `**${open} of ${diffs.length} differences are not explained.**` : `${diffs.length === 2 ? "Both" : `All ${diffs.length}`} differences are explained; none comes from the OS.`, '');
     L.push('| Pair | Base counts | Other counts | Differences | Why |', '| --- | --- | --- | --- | --- |');
     for (const [k, a, b, p] of diffs) {
       const c = r => `${cnt(X(r))}/${cnt(U(r) ?? r.probe?.ui)} ${r.outcome}`;
-      L.push(`| ${k.replace('|', ' on ')} | ${c(a)} | ${c(b)} | ${p.join('; ')} | ${WHY[k] || '**not explained**'} |`);
+      L.push(`| ${k.replace('|', ' on ')} | ${c(a)} | ${c(b)} | ${p.join('; ')} | ${why(k) || '**not explained**'} |`);
     }
     L.push('');
   }
@@ -134,5 +143,11 @@ if (has(`r-fuzz-${OUT}.json`)) {
   fuzz = section(L, r, r2, keys, 'matrix');
 }
 
+const added = Object.keys(s2.runs).filter(k => !s.runs[k]).length;
+if (added) L.push(`${added} edge-case pairs are only in the other run (cases added since the base): see \`s-summary-${OUT}.md\`.`, '');
+const found = newCapabilities(s2.runs, CASES, SCREENS.map(sc => sc.name));
+L.push('## New capabilities and possible new conversions', '', found.length ? newText(found) : 'New capability: none.', '', possibleText(), '');
 fs.writeFileSync(path.join(DIR, `compare-${OUT}.md`), L.join('\n') + '\n');
 console.log(`edge cases: ${JSON.stringify(edge.tally)}${fuzz ? `; matrix: ${JSON.stringify(fuzz.tally)}` : ''} → results/compare-${OUT}.md`);
+console.log(`\n${possibleText()}`);
+if (found.length) { console.error(`\n${newText(found)}`); process.exitCode = 1; }

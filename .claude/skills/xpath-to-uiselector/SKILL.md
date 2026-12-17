@@ -16,6 +16,9 @@ converts first; you review only what it cannot convert exactly.
   case-insensitive, XPath is not. The engine uses `…Matches` instead. Only when the user asks for loose mode
   (case-insensitive, simpler locators) run the engine with `--loose`: it emits them, and `childSelector` for a
   direct child `//A/B`, each with a warning.
+- The engine targets Appium 4. Check which Appium the project runs (`package.json`, the driver version, the cloud
+  image). On **Appium 3** (UiAutomator2 server 10.x) run it with `--appium3`: it then skips the class patterns that
+  need `classNameMatches`, whose `findElements` returns only some of the matches there. If you cannot tell, ask.
 - iOS locators, web / WebView XPaths and non-XPath strategies (`id`, `accessibility id`) are out of scope: list
   them as untouched. The engine cannot tell a web XPath from an Android one; if a locator looks like HTML
   (`//div`, `//input[@name=…]`, `@id`, `@href`), say so and leave it.
@@ -45,13 +48,13 @@ Exit code 3 means the engine was not found. Go to **Fallback** below.
 | Status | What to do |
 |---|---|
 | `success`, no `warning` | Use `uiselector` **exactly as returned**. Do not reformat, reorder or "simplify" it (`textMatches("(?s).*Total.*")` is deliberate, not a long `textContains`). |
-| `success` with `warning` | Use it, but list it under edge cases with the warning in plain words: `childSelector` returns at most one match per container with `findElements`; `android.view.View` also matches nodes without a class name; `lower-case()` → `(?i)` differs for `İ`/`ß`; a runtime value with `"` or `\` breaks the locator. |
+| `success` with `warning` | Use it, but list it under edge cases with the warning in plain words: `childSelector` returns at most one match per container with `findElements`; `classNameMatches` is correct on Appium 4, while on Appium 3 `findElements` loses matches (rerun with `--appium3`); `android.view.View` also matches nodes without a class name; `lower-case()` → `(?i)` differs for `İ`/`ß`; a runtime value with `"` or `\` breaks the locator. |
 | `skipped_unknown_strategy`, `skipped_xpath_strategy` | Converted but not written: there is no strategy call the engine can switch (a constant, a `String.format` result, Selenium `@FindBy`, `findElementByXPath`). Give the `uiselector` and the strategy change together (see the playbook). |
 | `skipped_no_change` | Already a valid `UiSelector`. |
 | `skipped_ios`, `skipped_not_xpath` | Out of scope: list as untouched. |
 | `skipped_unsupported_logic`, `skipped_validation_failed` | Go to STEP 3. |
 
-In the audit the engine produced no wrong `UiSelector` on 1169 real XPaths run on an emulator, and its checks
+In the audit the engine produced no wrong `UiSelector` on 1170 real XPaths run on an emulator, and its checks
 caught 99.5 % of deliberately wrong ones. It converted 73 % of real Android XPath literals; most of the rest have no
 exact `UiSelector` at all (direct child `//A/B`, sibling positions, absolute `/hierarchy/…` paths, attributes with
 no criterion). A skip means no exact `UiSelector` exists or none has been proven on a device. Do not override it

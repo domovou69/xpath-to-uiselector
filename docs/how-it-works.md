@@ -53,7 +53,7 @@ flowchart TD
 1. **Reference rows** ([reference/](../reference/README.md)): what the UiAutomator2 server, androidx `UiSelector` and
    the XPath engine actually do, with the source file and line at pinned versions.
 2. **Edge cases** ([audit/spec/cases.js](../audit/spec/cases.js)): at least one XPath per reference row, with its
-   class (exact, close, skip) and a hand-written expected `UiSelector`. 170 cases, 6 of them for loose mode.
+   class (exact, close, skip) and a hand-written expected `UiSelector`. 184 cases, 6 of them for loose mode.
 3. **Emulator** ([audit/device/](../audit/device/README.md)): every edge case ran on an Android emulator before the
    converter existed; `findElements` by XPath and by `UiSelector`, the two element lists compared. Where the device
    disagreed, the case was corrected (for example, `//*` turned out exact).
@@ -91,7 +91,12 @@ flowchart TD
 `checked` is a field in [audit/upstream.json](../audit/upstream.json). The same job also follows tracked upstream
 issues, such as [appium-uiautomator2-driver#812](https://github.com/appium/appium-uiautomator2-driver/issues/812)
 on the removal of `UiSelector`: each run logs their status and what you need to do, and a new comment or a state
-change opens an issue. Details: [audit/upstream/](../audit/upstream/README.md).
+change opens an issue.
+
+A new release can also make a skipped conversion possible. Each one is the maintainer's decision: implement it, or
+record it under "Possible new conversions" in [known-issues.md](known-issues.md), which every check and device run
+prints. A device run fails when the naive `UiSelector` of a skip case starts to agree with its XPath and no decision
+is recorded. Details: [audit/upstream/](../audit/upstream/README.md).
 
 ## Terms
 

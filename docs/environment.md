@@ -5,7 +5,7 @@ The versions every result in this repository is valid for. Recorded 2026-10-20 (
 affected results are re-run. The stack moved to Appium 4 on 2026-12-17: the edge cases and the whole real-world fuzz
 (random, rare and matrix screens) ran again on Android 16 with the same verdicts
 ([compare-appium4.md](../audit/device/results/compare-appium4.md); results in `s-run-appium4.json` and
-`r-fuzz-appium4.json`). The files without a suffix and those with `-api37` come from the previous stack, Appium 3.8.0
+`r-fuzz-appium4.json`, rewritten on 2026-12-18 for 2.0.0 with the class-pattern cases). The files without a suffix and those with `-api37` come from the previous stack, Appium 3.8.0
 with driver 8.7.0, server 10.6.6 and `androidx.test.uiautomator` 2.3.0.
 
 ## Appium stack (pinned)

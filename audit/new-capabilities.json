@@ -1,0 +1,4 @@
+{
+  "comment": "Skip cases whose probe agrees with the XPath on the device, with the reason it is not implemented (audit/capabilities.js).",
+  "decided": {}
+}

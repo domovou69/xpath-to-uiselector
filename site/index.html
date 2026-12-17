@@ -59,11 +59,12 @@ footer { margin-top: 28px; color: var(--muted); font-size: 14px; }
   </nav>
   <label for="input">XPath locators, one per line</label>
   <textarea id="input" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
-  <div class="bar"><span>Examples:</span><span id="examples"></span><label class="opt"><input type="checkbox" id="loose"> loose</label><span class="sum" id="summary" aria-live="polite"></span></div>
+  <div class="bar"><span>Examples:</span><span id="examples"></span><label class="opt"><input type="checkbox" id="loose"> loose</label><label class="opt"><input type="checkbox" id="appium3"> Appium 3</label><span class="sum" id="summary" aria-live="polite"></span></div>
   <section id="results" aria-label="Results"></section>
   <footer>
     <strong>exact</strong>: same elements, same order. <strong>close</strong>: converts, with a warning about a difference. <strong>skipped</strong>: no exact <code>UiSelector</code>; the hint says how to rewrite it by hand.
     <strong>loose</strong>: simpler, wider forms, each with a warning: <code>textContains</code> / <code>textStartsWith</code> ignore case, a direct child becomes <code>childSelector</code>, <code>translate()</code> becomes <code>(?i)</code>.
+    <strong>Appium 3</strong>: class patterns such as <code>contains(@class, …)</code> are skipped, because <code>classNameMatches</code> loses elements there. Unchecked (Appium 4) they convert, with a warning.
     Exact for the default UiAutomator2 driver settings only. <code>UiSelector</code> is <a href="https://github.com/domovou69/xpath-to-uiselector#future-of-uiselector">planned for removal</a> upstream.
   </footer>
 </main>

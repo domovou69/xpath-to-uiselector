@@ -10,30 +10,65 @@ content-desc, bounds; in order) agree. "Apart from bounds" means only the bounds
 - other: `s-run-appium4.json`: AOSP_API_36, Android 16 (API 36), server 11.5.0, 2026-12-17
 
 Verdicts, base: CONFIRMED 103, xpath 49, DIFFERS 15, VACUOUS 3.
-Verdicts, other: CONFIRMED 103, xpath 49, DIFFERS 15, VACUOUS 3.
+Verdicts, other: CONFIRMED 116, xpath 48, DIFFERS 17, VACUOUS 3.
 
-850 edge-case pairs: 842 the same, 0 the same apart from bounds, 8 different, 0 not run on the other side.
+850 edge-case pairs: 781 the same, 26 the same apart from bounds, 43 different, 0 not run on the other side.
 
 | Screen | Same | Same apart from bounds | Different | Not run |
 | --- | --- | --- | --- | --- |
 | attrs | 168 | 0 | 2 | 0 |
 | tree | 168 | 0 | 2 | 0 |
-| deep | 170 | 0 | 0 | 0 |
+| deep | 168 | 0 | 2 | 0 |
 | windows | 168 | 0 | 2 | 0 |
-| nest | 168 | 0 | 2 | 0 |
+| nest | 109 | 26 | 35 | 0 |
 
-All 8 differences are explained; none comes from the OS.
+All 43 differences are explained; none comes from the OS.
 
 | Pair | Base counts | Other counts | Differences | Why |
 | --- | --- | --- | --- | --- |
-| C06 on attrs | 8/4 XPATH_ONLY | 8/8 XPATH_ONLY | probe SET_DIFFERS → EQUAL; probe count 4 → 8 | server 11.5.0 no longer loses elements with classNameMatches (SRV-33): the probe now finds all the XPath finds |
-| X02 on attrs | 7/4 XPATH_ONLY | 7/7 XPATH_ONLY | probe SET_DIFFERS → EQUAL; probe count 4 → 7 | server 11.5.0 no longer loses elements with classNameMatches (SRV-33): the probe now finds all the XPath finds |
-| C06 on tree | 13/4 XPATH_ONLY | 13/13 XPATH_ONLY | probe SET_DIFFERS → EQUAL; probe count 4 → 13 | server 11.5.0 no longer loses elements with classNameMatches (SRV-33): the probe now finds all the XPath finds |
-| X02 on tree | 13/4 XPATH_ONLY | 13/13 XPATH_ONLY | probe SET_DIFFERS → EQUAL; probe count 4 → 13 | server 11.5.0 no longer loses elements with classNameMatches (SRV-33): the probe now finds all the XPath finds |
-| C06 on windows | 2/1 XPATH_ONLY | 2/2 XPATH_ONLY | probe SET_DIFFERS → EQUAL; probe count 1 → 2 | server 11.5.0 no longer loses elements with classNameMatches (SRV-33): the probe now finds all the XPath finds |
-| X02 on windows | 2/1 XPATH_ONLY | 2/2 XPATH_ONLY | probe SET_DIFFERS → EQUAL; probe count 1 → 2 | server 11.5.0 no longer loses elements with classNameMatches (SRV-33): the probe now finds all the XPath finds |
-| C06 on nest | 11/2 XPATH_ONLY | 11/11 XPATH_ONLY | probe SET_DIFFERS → EQUAL; probe count 2 → 11 | server 11.5.0 no longer loses elements with classNameMatches (SRV-33): the probe now finds all the XPath finds |
-| X02 on nest | 11/2 XPATH_ONLY | 11/11 XPATH_ONLY | probe SET_DIFFERS → EQUAL; probe count 2 → 11 | server 11.5.0 no longer loses elements with classNameMatches (SRV-33): the probe now finds all the XPath finds |
+| C06 on attrs | 8/4 XPATH_ONLY | 8/8 EQUAL | outcome XPATH_ONLY → EQUAL; probe SET_DIFFERS → not run; UiSelector only on one side; probe only on one side | server 11.5.0 no longer loses elements with classNameMatches (SRV-33): the UiSelector finds all the XPath finds, and the case is converted since 2.0.0 |
+| X02 on attrs | 7/4 XPATH_ONLY | 7/7 EQUAL | outcome XPATH_ONLY → EQUAL; probe SET_DIFFERS → not run; UiSelector only on one side; probe only on one side | server 11.5.0 no longer loses elements with classNameMatches (SRV-33): the UiSelector finds all the XPath finds, and the case is converted since 2.0.0 |
+| C06 on tree | 13/4 XPATH_ONLY | 13/13 EQUAL | outcome XPATH_ONLY → EQUAL; probe SET_DIFFERS → not run; UiSelector only on one side; probe only on one side | server 11.5.0 no longer loses elements with classNameMatches (SRV-33): the UiSelector finds all the XPath finds, and the case is converted since 2.0.0 |
+| X02 on tree | 13/4 XPATH_ONLY | 13/13 EQUAL | outcome XPATH_ONLY → EQUAL; probe SET_DIFFERS → not run; UiSelector only on one side; probe only on one side | server 11.5.0 no longer loses elements with classNameMatches (SRV-33): the UiSelector finds all the XPath finds, and the case is converted since 2.0.0 |
+| C06 on deep | 1/1 XPATH_ONLY | 1/1 EQUAL | outcome XPATH_ONLY → EQUAL; probe EQUAL → not run; UiSelector only on one side; probe only on one side | server 11.5.0 no longer loses elements with classNameMatches (SRV-33): the UiSelector finds all the XPath finds, and the case is converted since 2.0.0 |
+| X02 on deep | 1/1 XPATH_ONLY | 1/1 EQUAL | outcome XPATH_ONLY → EQUAL; probe EQUAL → not run; UiSelector only on one side; probe only on one side | server 11.5.0 no longer loses elements with classNameMatches (SRV-33): the UiSelector finds all the XPath finds, and the case is converted since 2.0.0 |
+| C06 on windows | 2/1 XPATH_ONLY | 2/2 EQUAL | outcome XPATH_ONLY → EQUAL; probe SET_DIFFERS → not run; UiSelector only on one side; probe only on one side | server 11.5.0 no longer loses elements with classNameMatches (SRV-33): the UiSelector finds all the XPath finds, and the case is converted since 2.0.0 |
+| X02 on windows | 2/1 XPATH_ONLY | 2/2 EQUAL | outcome XPATH_ONLY → EQUAL; probe SET_DIFFERS → not run; UiSelector only on one side; probe only on one side | server 11.5.0 no longer loses elements with classNameMatches (SRV-33): the UiSelector finds all the XPath finds, and the case is converted since 2.0.0 |
+| A01 on nest | 11/11 EQUAL | 13/13 EQUAL | XPath count 11 → 13; UiSelector count 11 → 13 | the `nest` screen has one more container than in the base run (added 2026-12-18 for E11) |
+| A07 on nest | 58/58 EQUAL | 65/65 EQUAL | XPath count 58 → 65; UiSelector count 58 → 65 | the `nest` screen has one more container than in the base run (added 2026-12-18 for E11) |
+| A08 on nest | 31/4 XPATH_ONLY | 34/4 XPATH_ONLY | XPath count 31 → 34 | the `nest` screen has one more container than in the base run (added 2026-12-18 for E11) |
+| A12 on nest | 11/11 EQUAL | 13/13 EQUAL | XPath count 11 → 13; UiSelector count 11 → 13 | the `nest` screen has one more container than in the base run (added 2026-12-18 for E11) |
+| A22 on nest | 8/8 EQUAL | 9/9 EQUAL | XPath count 8 → 9; UiSelector count 8 → 9 | the `nest` screen has one more container than in the base run (added 2026-12-18 for E11) |
+| A24 on nest | 27/26 SET_DIFFERS | 31/30 SET_DIFFERS | XPath count 27 → 31; UiSelector count 26 → 30 | the `nest` screen has one more container than in the base run (added 2026-12-18 for E11) |
+| B11 on nest | 58/58 EQUAL | 65/65 EQUAL | XPath count 58 → 65; UiSelector count 58 → 65 | the `nest` screen has one more container than in the base run (added 2026-12-18 for E11) |
+| B12 on nest | 58/58 EQUAL | 65/65 EQUAL | XPath count 58 → 65; UiSelector count 58 → 65 | the `nest` screen has one more container than in the base run (added 2026-12-18 for E11) |
+| B15 on nest | 13/13 EQUAL | 15/15 EQUAL | XPath count 13 → 15; UiSelector count 13 → 15 | the `nest` screen has one more container than in the base run (added 2026-12-18 for E11) |
+| B17 on nest | 58/58 EQUAL | 65/65 EQUAL | XPath count 58 → 65; UiSelector count 58 → 65 | the `nest` screen has one more container than in the base run (added 2026-12-18 for E11) |
+| B18 on nest | 19/19 EQUAL | 21/21 EQUAL | XPath count 19 → 21; UiSelector count 19 → 21 | the `nest` screen has one more container than in the base run (added 2026-12-18 for E11) |
+| C06 on nest | 11/2 XPATH_ONLY | 13/13 EQUAL | outcome XPATH_ONLY → EQUAL; probe SET_DIFFERS → not run; XPath count 11 → 13; UiSelector only on one side; probe only on one side | server 11.5.0 no longer loses elements with classNameMatches (SRV-33): the UiSelector finds all the XPath finds, and the case is converted since 2.0.0 |
+| C07 on nest | 58/58 EQUAL | 65/65 EQUAL | XPath count 58 → 65; UiSelector count 58 → 65 | the `nest` screen has one more container than in the base run (added 2026-12-18 for E11) |
+| C08 on nest | 58/58 EQUAL | 65/65 EQUAL | XPath count 58 → 65; UiSelector count 58 → 65; probe count 30 → 34 | the `nest` screen has one more container than in the base run (added 2026-12-18 for E11) |
+| C22 on nest | 31/ XPATH_ONLY | 34/ XPATH_ONLY | XPath count 31 → 34 | the `nest` screen has one more container than in the base run (added 2026-12-18 for E11) |
+| D07 on nest | 48/ XPATH_ONLY | 53/ XPATH_ONLY | XPath count 48 → 53 | the `nest` screen has one more container than in the base run (added 2026-12-18 for E11) |
+| D08 on nest | 58/ XPATH_ONLY | 65/ XPATH_ONLY | XPath count 58 → 65 | the `nest` screen has one more container than in the base run (added 2026-12-18 for E11) |
+| E07 on nest | 10/1 XPATH_ONLY | 12/1 XPATH_ONLY | XPath count 10 → 12 | the `nest` screen has one more container than in the base run (added 2026-12-18 for E11) |
+| E09 on nest | 1/1 EQUAL | 1/1 EQUAL | probe count 4 → 5 | the `nest` screen has one more container than in the base run (added 2026-12-18 for E11) |
+| E10 on nest | 1/0 XPATH_ONLY | 1/0 XPATH_ONLY | XPath elements differ | the `nest` screen has one more container than in the base run (added 2026-12-18 for E11) |
+| E11 on nest | 1/1 XPATH_ONLY | 1/1 XPATH_ONLY | probe EQUAL → SET_DIFFERS; XPath elements differ | the `nest` screen has one more container than in the base run (added 2026-12-18 for E11) |
+| F02 on nest | 0/4 XPATH_ONLY | 0/5 XPATH_ONLY | probe count 4 → 5 | the `nest` screen has one more container than in the base run (added 2026-12-18 for E11) |
+| F04 on nest | 13/ XPATH_ONLY | 15/ XPATH_ONLY | XPath count 13 → 15 | the `nest` screen has one more container than in the base run (added 2026-12-18 for E11) |
+| F09 on nest | 11/11 EQUAL | 13/13 EQUAL | XPath count 11 → 13; UiSelector count 11 → 13 | the `nest` screen has one more container than in the base run (added 2026-12-18 for E11) |
+| F10 on nest | 8/4 SET_DIFFERS | 10/5 SET_DIFFERS | XPath count 8 → 10; UiSelector count 4 → 5 | the `nest` screen has one more container than in the base run (added 2026-12-18 for E11) |
+| F11 on nest | 11/11 EQUAL | 13/13 EQUAL | XPath count 11 → 13; UiSelector count 11 → 13 | the `nest` screen has one more container than in the base run (added 2026-12-18 for E11) |
+| F12 on nest | 8/4 SET_DIFFERS | 10/5 SET_DIFFERS | XPath count 8 → 10; UiSelector count 4 → 5 | the `nest` screen has one more container than in the base run (added 2026-12-18 for E11) |
+| H03 on nest | 58/30 XPATH_ONLY | 65/34 XPATH_ONLY | XPath count 58 → 65; probe count 30 → 34 | the `nest` screen has one more container than in the base run (added 2026-12-18 for E11) |
+| H04 on nest | 26/26 EQUAL | 30/30 EQUAL | XPath count 26 → 30; UiSelector count 26 → 30 | the `nest` screen has one more container than in the base run (added 2026-12-18 for E11) |
+| L05 on nest | 0/4 SET_DIFFERS | 0/5 SET_DIFFERS | UiSelector count 4 → 5 | the `nest` screen has one more container than in the base run (added 2026-12-18 for E11) |
+| X02 on nest | 11/2 XPATH_ONLY | 13/13 EQUAL | outcome XPATH_ONLY → EQUAL; probe SET_DIFFERS → not run; XPath count 11 → 13; UiSelector only on one side; probe only on one side | server 11.5.0 no longer loses elements with classNameMatches (SRV-33): the UiSelector finds all the XPath finds, and the case is converted since 2.0.0 |
+| P04 on nest | 58/58 EQUAL | 65/65 EQUAL | XPath count 58 → 65; UiSelector count 58 → 65; probe count 58 → 65 | the `nest` screen has one more container than in the base run (added 2026-12-18 for E11) |
+| P05 on nest | 11/11 EQUAL | 13/13 EQUAL | XPath count 11 → 13; UiSelector count 11 → 13 | the `nest` screen has one more container than in the base run (added 2026-12-18 for E11) |
+| T01 on nest | 11/11 EQUAL | 13/13 EQUAL | XPath count 11 → 13; UiSelector count 11 → 13 | the `nest` screen has one more container than in the base run (added 2026-12-18 for E11) |
+| V09 on nest | 58/58 EQUAL | 65/65 EQUAL | XPath count 58 → 65; UiSelector count 58 → 65 | the `nest` screen has one more container than in the base run (added 2026-12-18 for E11) |
 
 ## Real-world fuzz, matrix screens
 
@@ -163,4 +198,13 @@ Both differences are explained; none comes from the OS.
 | --- | --- | --- | --- | --- |
 | d26b9a5c54cc on m16s1 | 5/5 EQUAL | 5/5 EQUAL | XPath elements differ; UiSelector elements differ | the base read content-desc "Item 7" of the last element as empty once; rerun on API 36 (r-fuzz-api36check.json) it reads "Item 7", as on API 37 |
 | d15848531853 on m16s2 | 4/4 EQUAL | 4/4 EQUAL | XPath elements differ; UiSelector elements differ | the base read text "成专成" of the last element as empty once (the XPath matched it by that text); rerun on API 36 (r-fuzz-api36check.json) it reads "成专成", as on API 37 |
+
+70 edge-case pairs are only in the other run (cases added since the base): see `s-summary-appium4.md`.
+
+## New capabilities and possible new conversions
+
+New capability: none.
+
+Possible new conversions, deferred (1; docs/known-issues.md):
+- `translate()`, `normalize-space()`, `string-length()` on `@class` → `classNameMatches`: No use for them seen: 0 of the corpus literals apply them to `@class`
 

@@ -1,6 +1,6 @@
 {
   "name": "xpath-to-uiselector",
-  "version": "1.2.1",
+  "version": "2.0.0",
   "description": "XPath to Android UiSelector converter for Appium (UiAutomator2): rewrites the locators that have an exact UiSelector, skips the rest with a reason",
   "license": "MIT",
   "author": "Mikhail Yesipchuk (https://github.com/domovou69)",
@@ -53,7 +53,8 @@
   "files": [
     "xpath-to-uiselector.js",
     "xpath-to-uiselector.d.ts",
-    "lib/"
+    "lib/",
+    "CHANGELOG.md"
   ],
   "devDependencies": {
     "appium": "4.0.1",

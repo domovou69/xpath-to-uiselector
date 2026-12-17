@@ -130,7 +130,7 @@ returned), `@text=1` and `contains(text(),…)` fail on the device, `$` in a nam
 | `@text`, `@content-desc`, `@resource-id`, `@package` `= "v"` | `text`, `description`, `resourceId`, `packageName` | exact; `…Matches` when `v` has `"` or `\` |
 | `contains`, `starts-with`, `ends-with`, `matches()`, `or` / sequence on one attribute | `…Matches(regex)` | exact |
 | two conditions on one attribute | one regex with lookaheads | exact |
-| `contains(@class, …)`, unions of class steps | — | skip: `classNameMatches` breaks `findElements` (SRV-33, Decision 3) |
+| `contains(@class, …)`, unions of class steps | `classNameMatches` | 2.0.0: close (Appium 4); skip with `--appium3`, as in 1.x, where `classNameMatches` breaks `findElements` (SRV-33, Decision 3) |
 | `lower-case` | `…Matches("(?i)…")` | close (Decision 3) |
 | `upper-case`, `translate` | — | skip: `(?i)` folds the Kelvin sign, they do not (Decision 3) |
 | 9 booleans, `not(@b="true")` | `b(true/false)` | exact |
