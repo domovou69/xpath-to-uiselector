@@ -19,7 +19,7 @@ every change to a watched file is reported, with the reference rows that cite it
 - `saucelabs`: where the image list is read. Sauce Labs [Appium Versions](https://docs.saucelabs.com/mobile-apps/automated-testing/appium/appium-versions/)
   ("Real Device Appium Images") releases an image `appiumX-YYYY-MM` every quarter (January, April, July,
   October), each with the latest Appium and drivers of that moment. The job reads the source of that page in
-  `saucelabs/sauce-docs`, takes the newest image and its Appium and `appium-uiautomator2-driver` versions.
+  `saucelabs/sauce-docs`, takes the newest image (the higher Appium major when two share a date) and its Appium and `appium-uiautomator2-driver` versions.
 - Why quarterly, on the 7th: the converter's rules follow the driver, and the driver follows Appium; the Sauce Labs
   image is the stack widely in use. The image of the quarter is out by the 7th. If it is not listed yet, the job
   fails and GitHub emails it: run the workflow again ("Run workflow") once the page lists it. Change the schedule

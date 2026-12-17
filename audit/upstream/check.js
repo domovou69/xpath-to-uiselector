@@ -51,16 +51,17 @@ async function sauceImage() {
   const a = md.indexOf('### Real Device Appium Images'), b = md.indexOf('## Virtual Devices', a);
   if (a < 0 || b < 0) throw new Error(`${src.path}: no "Real Device Appium Images" section`);
   const real = md.slice(a, b);
-  const names = [...real.matchAll(/<code>(appium\d+-(\d{4})-(\d{2}))<\/code>/g)];
+  // only the first cell of a row names an image: the notes mention other images ("Use appium3-2026-11 for Flutter")
+  const names = [...real.matchAll(/<td>\s*<code>(appium(\d+)-(\d{4}-\d{2}))<\/code>/g)];
   if (!names.length) throw new Error(`${src.path}: no appiumX-YYYY-MM image`);
-  const newest = names.reduce((x, y) => (`${y[2]}${y[3]}` > `${x[2]}${x[3]}` ? y : x));
+  const newest = names.reduce((x, y) => ((y[3].localeCompare(x[3]) || y[2] - x[2]) > 0 ? y : x)); // same date: the higher major
   const next = names.find(n => n.index > newest.index);
   const block = real.slice(newest.index, next ? next.index : undefined);
   const version = pkg => (new RegExp(`<code>${pkg}</code>:\\s*(\\d+\\.\\d+\\.\\d+)`).exec(block) || [])[1];
   const image = { name: newest[1], appium: version('appium'), driver: version('appium-uiautomator2-driver'), url: src.docs };
   if (!image.appium || !image.driver) throw new Error(`${src.path}: ${image.name} lists no appium or appium-uiautomator2-driver version`);
-  const now = new Date(), quarter = `${now.getUTCFullYear()}${String(now.getUTCMonth() - (now.getUTCMonth() % 3) + 1).padStart(2, '0')}`;
-  if (`${newest[2]}${newest[3]}` < quarter) throw new Error(`Sauce Labs has no image for ${quarter.slice(0, 4)}-${quarter.slice(4)} yet (newest: ${image.name}); run the workflow again once it is listed at ${src.docs}`);
+  const now = new Date(), quarter = `${now.getUTCFullYear()}-${String(now.getUTCMonth() - (now.getUTCMonth() % 3) + 1).padStart(2, '0')}`;
+  if (newest[3] < quarter) throw new Error(`Sauce Labs has no image for ${quarter} yet (newest: ${image.name}); run the workflow again once it is listed at ${src.docs}`);
   return image;
 }
 
