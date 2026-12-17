@@ -12,7 +12,7 @@ Android 16 emulator with `findElements`: same elements, same order (the same res
   written. So a value with `"` or `\` goes into a `…Matches` regex as `\x22` / `\x5c`.
 - One value per method: a second `.text(…)` replaces the first. Two tests on one attribute → one regex with
   lookaheads.
-- Order the engine emits: `className`, criteria in XPath order, `instance`, `childSelector`.
+- Order the engine emits: `className`, `classNameMatches`, criteria in XPath order, `instance`, `childSelector`.
 
 ## Exact
 
@@ -47,6 +47,7 @@ sides. Loose mode (`--loose`, only on the user's request) emits them as close fo
 | a runtime value (`%s`, `{0}`, `${x}`, `" + x + "`) in a value | kept; `\Q…\E` inside a regex | A runtime value with `"`, `\` or `\E` breaks the locator |
 | `//${cls}`, `@index='$i'`, `(//X)[${i}]` | `className("${cls}")`, `index($i)`, `instance(${i - 1})` | The value must be a class name / whole number; the position is rewritten minus one only where the string syntax computes it |
 | `[@text!=""]` | `textMatches("(?s).+")` | The XPath also finds range widgets (their text exists only in the page source) |
+| `contains(@class,"Button")` (`starts-with`, `ends-with`, `matches`, `lower-case`), `@class="A" or @class="B"`, `[self::A or self::B]`, `//A \| //B` | `classNameMatches("…")`, e.g. `"(?s).*Button.*"`, `"A\|B"` | Correct on Appium 4; on Appium 3 `findElements` returns only some matches (`--appium3` skips them) |
 
 ## No exact UiSelector
 
@@ -61,7 +62,8 @@ sides. Loose mode (`--loose`, only on the user's request) emits them as close fo
 | `@label`, `@value`, `@id`, `data-*` | Web or iOS attributes: not in the Android page source |
 | `not(contains(@text,…))`, `@text!="v"` | No negation for strings |
 | `@text="A" or @content-desc="A"`, unions of different attributes or paths | No `or` across criteria; `;`-joined statements return results in statement order, not document order |
-| `contains(@class,…)`, `//Button \| //ImageButton` | `classNameMatches` makes `findElements` iterate `index(i)` and lose elements |
+| `translate()`, `normalize-space()`, `string-length()` on `@class` | Not converted |
+| `contains(@class,…)`, class unions, with `--appium3` | Appium 3: `classNameMatches` makes `findElements` iterate `index(i)` and lose elements |
 | `upper-case()` | Does not fold the Kelvin sign; `(?i)` does (`translate()` converts per character) |
 | `@text=""`, `string-length(@text)=0` | Every element without text has `text=""` in the page source; `text("")` needs a non-null text |
 | `@text="50.0"` | Range widgets (SeekBar, ProgressBar) expose their value as text in the page source only |

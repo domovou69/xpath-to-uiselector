@@ -53,6 +53,10 @@ to Google's plan to remove `UiSelector`. Every run prints a separate "Tracked is
 job summary: status, last activity and **What you need to do** (`none` while nothing changed). A new comment or a
 state change also opens the issue.
 
+**Deferred conversions** ("Possible new conversions" in [docs/known-issues.md](../../docs/known-issues.md)) are
+printed by every check, scheduled or local, also when nothing changed: in the console, `out/upstream-changes.md`,
+the job summary and the issue.
+
 ## How it works
 
 1. [`check.js`](check.js) (Node 20+, no dependencies) resolves the installable versions from npm, compares the git trees of
@@ -63,6 +67,14 @@ state change also opens the issue.
    issue when an open `upstream` issue already names the same latest versions and tracked-issue states.
 
 ## After an issue
+
+**Required, before any PR: new conversions.** List what the release makes possible that the converter skips today (a
+skip reason that no longer holds, a new `UiSelector` method or locator strategy; a device run prints "New capability"
+for a skip probe that now agrees with the XPath and fails until it is decided). For each one ask the maintainer:
+implement or defer. Implement it, or record it with the reason under "Possible new conversions" in
+[docs/known-issues.md](../../docs/known-issues.md) (a skip case's probe also in
+[`audit/new-capabilities.json`](../new-capabilities.json)). A skip case without a probe is not detected by a run:
+read the changed files for it.
 
 For a tracked issue: read the new comments or the resolution, then set `seen` (date, state, comments) in
 `audit/upstream.json` through a PR. If Appium added a new locator strategy, plan the converter target for it and

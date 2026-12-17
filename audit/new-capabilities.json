@@ -1,0 +1,6 @@
+{
+  "comment": "Skip cases whose probe agrees with the XPath on the device, with the reason it is not implemented (audit/capabilities.js).",
+  "decided": {
+    "E11": "Not implemented (2026-12-17): the probe agrees only because one screen has a match and it has a single container with that resource-id. A UiSelector cannot state that, and instance counts within each container (E10, SEL-14)."
+  }
+}

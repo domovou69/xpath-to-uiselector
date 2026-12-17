@@ -21,8 +21,18 @@ Last reviewed: 2026-12-17 (Appium 4 re-check). Before that: 2026-10-26 (code rev
 | P2 | `matches()` on `@text` has no range-widget warning | `//*[matches(@text,'[0-9]+')]` converts with no warning, while `contains(@text,'5')` gets one. The range-widget probe evaluates the condition, and `evaluate()` returns null for `matches()`. The XPath also finds a SeekBar whose text is `50.0`; the UiSelector does not. | no (`matches(@text` 0 times) | When the range-widget probe in `lib/converter.js` is touched |
 | P2 | C# `String.Format`: added braces not doubled | In a non-interpolated C# string read as a format string (`{0}`), braces the conversion adds (`[\s\S]{3}` from `string-length(@text)=3`, an escaped `\{`) are written back single. `String.Format` throws `FormatException` at runtime; the scan reported success. | no (C# 194 literals, none with `{0}`) | When the C# path of `lib/literal.js` is touched |
 | P2 | `AppiumBy` / `MobileBy` used without an import | `strategy.js` `names()` checks for the bare word anywhere in the file, comments and fully qualified names included, then writes the short name. The file no longer compiles (Java) or fails with `NameError` (Python). | not checked (literals only) | When `lib/strategy.js` is touched |
-| P3 | `classNameMatches` could convert on server 11+ | Server 11.5.0 no longer loses elements with `classNameMatches` in `findElements` (SRV-33; edge cases C06 and X02 probes are EQUAL). The converter still skips `contains(@class,…)` and class unions, which is right for Appium 3 and conservative for Appium 4. | not counted | When Appium 3 support is dropped |
 | P3 | Union of two `translate()` tests with the same result | The union signature uses `JSON.stringify`, which drops the mapping closures, so `//a[translate(@text,'ABC','abc')='abc'] \| //a[translate(@text,'XYZ','abc')='abc']` keeps one branch only. | no (`translate(` 0 times) | When the union code in `lib/converter.js` is touched |
 | P3 | Inline `(?x)` in `matches()` | `lib/regex.js` treats `(?x)` as zero width but ignores its effect, so `(?x) a?` (matches `""`) is judged non-empty and converted. Fix: throw `RegexError` on an inline `x` flag, as the converter does for the `x` flag argument. | no | When `lib/regex.js` is touched |
 | P3 | Nested `some` / `every` that rebinds the same variable | `quantified()` replaces `$v` in the whole body, also inside an inner quantifier that binds `$v` again. | no | When `quantified()` is touched |
 | P3 | Python keeps the backslash of `\$ \{ \} \/ \# \`` | `decodeLiteral` drops the backslash of these escapes for every C-escape language; Python keeps it, so `"//*[@text='\$5']"` is converted as text `$5`. From reading the code, not run. | no | When the Python path of `lib/literal.js` is touched |
+
+## Possible new conversions
+
+Conversions that the current stack makes possible and the converter does not do yet: each is here by the
+maintainer's decision, with the reason. Every upstream check and device run prints this table
+([audit/capabilities.js](../audit/capabilities.js)).
+
+| Conversion | Why not now | Since |
+| --- | --- | --- |
+| `translate()`, `normalize-space()`, `string-length()` on `@class` → `classNameMatches` | No use for them seen: 0 of the corpus literals apply them to `@class` | 2026-12-17 |
+

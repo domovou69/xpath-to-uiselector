@@ -24,6 +24,7 @@ Node.js 20 or newer, no dependencies. The path is a folder or one file; with no 
 | `--write` | Rewrite the files in place. Needs an explicit path. There is no undo: run it on a clean working tree and let `git diff` be the undo. Each file is written to a temporary file and renamed over the original, so an interrupted write leaves it whole |
 | `--exact` | Change only locators converted with no warning. Close forms and runtime values are left as they are and reported with their `UiSelector` (`skipped_not_exact`) |
 | `--loose` | Simpler, wider forms, each with a warning: see [Loose mode](#loose-mode). Off by default. `--exact` still leaves them alone |
+| `--appium3` | For Appium 3 (UiAutomator2 server 10.x): skip [class patterns](#class-patterns), whose `classNameMatches` loses elements there. Default: convert them, with a warning (Appium 4) |
 | `--json` | Write `xpath-to-uiselector.report.json` in the current directory. Implies `--quiet` |
 | `--quiet` | No per-match diff and banner; the summary still prints |
 | `-h`, `--help` / `-V`, `--version` | Help / version |
@@ -41,8 +42,8 @@ scanned. A file that is not valid UTF-8 and a symlink are skipped on purpose and
   followed; a file that is not valid UTF-8 is left alone.
 - **Strings:** quoted literals that start with `//`, `(//` or `/hierarchy` and carry an XPath signal (a predicate, a
   dotted class name step such as `android.widget.Button`), so URLs and comments stay untouched.
-- **iOS:** a literal naming `XCUIElementType…` or under an `ios:` key of a dual-platform page object is skipped
-  (`skipped_ios`).
+- **iOS:** a literal naming `XCUIElementType…` (also as a class value or in `self::`) or under an `ios:` key of a
+  dual-platform page object is skipped (`skipped_ios`).
 - **Web XPaths are not detected.** A Selenium or WebView XPath such as `//div[@id="x"]` is converted like any other.
   Point the tool at your Android tests and review the preview; revert what is not Android.
 
@@ -151,7 +152,26 @@ default settings. **Close** converts with a `warning` (printed with `!`, in the 
 | `[@text!=""]` | `textMatches("(?s).+")` | close: a range widget (SeekBar, ProgressBar) has a text only in the page source, so the XPath also finds it | SRV-05, SRV-06 |
 | `contains` / `starts-with` / `ends-with` on `@text` with a literal that can be part of a number (`"1.5"`, `"21"`, `".0"`) | `textMatches(…)` | close: same reason, a range widget at 1.5 or 21.5 has that text in the page source | SRV-06 |
 
-Output order: `className`, then the criteria in XPath order, then `instance`, then `childSelector`.
+Output order: `className`, `classNameMatches`, then the criteria in XPath order, then `instance`, then `childSelector`.
+
+### Class patterns
+
+A test on `@class` other than one `=`, and a choice between classes, becomes `classNameMatches`, one regex for the
+whole value as below (SEL-03). Every one is **close**, with a warning: it is correct with the UiAutomator2 server
+11.5.0 (Appium 4), and with 10.6.6 (Appium 3) `findElements` returns only some of the matches (SRV-33; the version
+between that fixed it was not checked). `--appium3` / `{ appium3: true }` skips all of them.
+
+| XPath | UiSelector |
+| --- | --- |
+| `contains(@class,"Button")` | `classNameMatches("(?s).*Button.*")` |
+| `starts-with(@class,…)`, `ends-with(@class,…)`, `matches(@class,…)`, `lower-case(@class)` | the same regex forms as on `@text` |
+| `@class="A" or @class="B"`, `@class=("A","B")`, `[self::A or self::B]` | `classNameMatches("A\|B")` |
+| `//a.Button \| //a.ImageButton`, with the same other tests | `classNameMatches("a\.Button\|a\.ImageButton")` |
+| `//a.ImageButton[contains(@class,"Button")]` | `className("a.ImageButton").classNameMatches("(?s).*Button.*")` |
+| `//div[contains(@class,"x")]` | skipped: the element name fails the test, so the XPath matches nothing (a web XPath) |
+
+`[@class]`, `not(contains(@class,…))` and `translate()`, `normalize-space()`, `string-length()` on `@class` are
+skipped.
 
 ### String functions and regexes
 
@@ -221,7 +241,7 @@ must have the right shape.
 | `[.//B]`, `..`, `parent::`, `ancestor::`, `following-sibling::`, `preceding-sibling::` | No has-descendant filter; parent and sibling axes are not converted (`fromParent` searches the parent's whole subtree) | SEL-12, SEL-13 |
 | `not(contains(@text,…))`, `@text!="x"` | No negation for strings | SEL-13 |
 | `@text="A" or @content-desc="A"`, `@checked="true" or @selected="true"`, unions of different attributes or paths | No `or` across criteria (statements joined with `;` are deduplicated in statement order, not document order) | SEL-13, SRV-21 |
-| `contains(@class,"Button")`, `//Button \| //ImageButton` | `classNameMatches` makes `findElements` iterate `index(i)` instead of `instance(i)` and loses elements | SRV-33 |
+| [class patterns](#class-patterns), with `--appium3` | `classNameMatches` makes `findElements` iterate `index(i)` instead of `instance(i)` and loses elements on Appium 3 | SRV-33 |
 | `upper-case()` | It does not fold the Kelvin sign; `(?i)` does | XP-05 |
 | `@text=""`, `string-length(@text)=0`, a test that holds for `""` | Every element without text has `text=""` in the page source; `text("")` needs a non-null text | SRV-05 |
 | `@resource-id=""`, `@checked="TRUE"`, `@index="02"`, `@text="A" and @text="B"` | The XPath matches nothing (or always the same), so there is nothing to convert | SRV-07, SRV-09, SRV-10 |
@@ -262,8 +282,8 @@ it alone and the JSON report lists it under `warnings`.
 
 `ends-with()` has no case-insensitive criterion and stays `textMatches`; so do a value with `"` or `\`, two tests
 on one attribute, and `contains()` on `@resource-id` and `@package`. A direct child with a sibling position
-(`//A/B[2]`) and absolute `/hierarchy/…` paths stay skipped. On the real-world locators `--loose` converts 76.7 %
-instead of 73.2 % ([convert-summary.md](../audit/corpus/convert-summary.md#with---loose)).
+(`//A/B[2]`) and absolute `/hierarchy/…` paths stay skipped. On the real-world locators `--loose` converts 76.9 %
+instead of 73.4 % ([convert-summary.md](../audit/corpus/convert-summary.md#with---loose)).
 
 ## What the device showed
 
@@ -284,7 +304,8 @@ elements at the default settings (SRV-12, SEL-07). Details: [coverage-report.md]
 - **Runtime values** with `"` or `\` break the `UiSelector` (warned); a runtime class name, index or position must
   have the right shape (warned).
 - **Versions:** checked with Appium 4.0.1, appium-uiautomator2-driver 10.1.0, UiAutomator2 server 11.5.0 on an
-  Android 16 emulator; the same results with Appium 3.8.0, driver 8.7.0, server 10.6.6 ([environment.md](environment.md)).
+  Android 16 emulator. With Appium 3.8.0, driver 8.7.0, server 10.6.6 the results were the same except
+  `classNameMatches`: use `--appium3` there ([environment.md](environment.md)).
 
 ## JSON report
 
@@ -294,6 +315,8 @@ elements at the default settings (SRV-12, SEL-07). Details: [coverage-report.md]
 {
   "mode": "dry-run",
   "exact": false,
+  "loose": false,
+  "appium3": false,
   "path": "/abs/path/tests",
   "stats": { "filesScanned": 5, "locatorsFound": 13, "locatorsUpdated": 10, "warnings": 3,
              "skipped": { "ios": 0, "xpathStrategy": 0, "unknownStrategy": 1, "validationFailed": 0,
@@ -345,6 +368,9 @@ convertXpathToUiSelector('//android.widget.ListView/android.widget.TextView');
 
 convertXpathToUiSelector('//*[contains(@text,"Total")]', { loose: true });
 // { status: 'success', locator: 'new UiSelector().textContains("Total")', warning: 'loose: textContains … ignore case, …' }
+
+convertXpathToUiSelector('//*[contains(@class,"Button")]', { appium3: true });
+// { status: 'skipped_unsupported_logic', reason: 'classNameMatches makes findElements iterate index(i) …', … }
 ```
 
 `locator` is the bare `UiSelector` (no `android=` prefix and no source-language escaping). TypeScript declarations:

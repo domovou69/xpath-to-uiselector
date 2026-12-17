@@ -11,6 +11,7 @@
 // Writes out/upstream-meta.json and out/upstream-changes.md. Sets the GitHub Actions output
 // `has_changes=true|false`. Exit 1 on any registry or API failure.
 const fs = require('fs'), path = require('path');
+const { possibleText } = require('../capabilities');
 
 const ROOT = path.resolve(__dirname, '../..');
 const OUT = process.env.UPSTREAM_OUT || path.join(ROOT, 'out');
@@ -250,7 +251,9 @@ function changesMd(results) {
   const meta = { checkedDate: baseline.checked.date, image, hasChanges, components: results.map(({ commits, ...r }) =>
     ({ ...r, files: r.files.map(f => ({ filename: f.filename, status: f.status, cites: f.cites })), commits: commits.map(k => k.url) })), issues };
   fs.writeFileSync(path.join(OUT, 'upstream-meta.json'), JSON.stringify(meta, null, 2) + '\n');
-  fs.writeFileSync(path.join(OUT, 'upstream-changes.md'), [changesMd(results), issuesMd(issues)].filter(Boolean).join('\n'));
+  // first, so a cut issue body keeps it
+  const possible = `${possibleText()}\n`;
+  fs.writeFileSync(path.join(OUT, 'upstream-changes.md'), [possible, changesMd(results), issuesMd(issues)].filter(Boolean).join('\n'));
   for (const r of results) {
     const what = !r.newer ? 'no newer release' : r.missingTag ? `cannot compare (no tag ${r.missingTag.join(', ')})`
       : r.files.length ? `${r.files.length} watched file(s) changed: ${r.files.map(f => path.basename(f.filename)).join(', ')}` : 'no watched file changed';
@@ -258,5 +261,6 @@ function changesMd(results) {
   }
   if (issues.length) console.log('\nTracked issues:');
   for (const i of issues) console.log(`- ${i.repo}#${i.number} (${i.title}): ${i.status}, last activity ${i.updated}\n  What you need to do: ${i.action}`);
+  console.log(`\n${possibleText()}`);
   if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `has_changes=${hasChanges}\n`);
 })().catch(e => { console.error(e.message); process.exit(1); });

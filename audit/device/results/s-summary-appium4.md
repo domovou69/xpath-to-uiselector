@@ -8,7 +8,7 @@ probe's count), then the outcome when it is not EQUAL. DEPTH: the UiSelector als
 70-level page source limit (SRV-12). TOAST: the XPath also finds the toast (SRV-13). A07 and C07 run with
 LocatorLab's package in place of com.example.app.
 
-Verdicts: CONFIRMED 103, xpath 49, DIFFERS 15, VACUOUS 3.
+Verdicts: CONFIRMED 116, xpath 48, DIFFERS 17, VACUOUS 3.
 
 | Case | Expect | attrs | tree | deep | windows | nest | Verdict |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -63,7 +63,7 @@ Verdicts: CONFIRMED 103, xpath 49, DIFFERS 15, VACUOUS 3.
 | C03 | exact | 1/1 | 0/0 | 0/0 | 0/0 | 0/0 | CONFIRMED |
 | C04 | exact | 2/2 | 0/0 | 0/0 | 0/0 | 2/2 | CONFIRMED |
 | C05 | exact | 2/2 | 0/0 | 0/0 | 0/0 | 0/0 | CONFIRMED |
-| C06 | skip | 8/8 | 13/13 | 1/1 | 2/2 | 11/11 | xpath 8/13/1/2/11; probe EQUAL |
+| C06 | close | 8/8 | 13/13 | 1/1 | 2/2 | 11/11 | CONFIRMED |
 | C07 | exact | 127/127 | 49/49 | 79/120 DEPTH | 12/12 | 58/58 | CONFIRMED, except DEPTH |
 | C08 | exact | 127/127 probe SET_DIFFERS | 49/49 probe SET_DIFFERS | 79/120 DEPTH probe SET_DIFFERS | 12/12 probe SET_DIFFERS | 58/58 probe SET_DIFFERS | CONFIRMED, except DEPTH |
 | C09 | close | 3/1 SET_DIFFERS | 0/0 | 0/0 | 0/0 | 0/0 | DIFFERS (attrs: SET_DIFFERS) |
@@ -80,6 +80,17 @@ Verdicts: CONFIRMED 103, xpath 49, DIFFERS 15, VACUOUS 3.
 | C20 | skip | 0 | 0 | 0 | 0 | 0 | xpath 0/0/0/0/0 |
 | C21 | exact | 10/10 | 1/1 | 0/0 | 1/1 | 0/0 | CONFIRMED |
 | C22 | skip | 38 | 21 | 71 | 7 | 31 | xpath 38/21/71/7/31 |
+| C23 | close | 4/4 | 1/1 | 0/0 | 0/0 | 0/0 | CONFIRMED |
+| C24 | close | 8/8 | 13/13 | 1/1 | 2/2 | 11/11 | CONFIRMED |
+| C25 | close | 4/4 | 1/1 | 0/0 | 0/0 | 0/0 | CONFIRMED |
+| C26 | close | 7/7 | 13/13 | 1/1 | 2/2 | 11/11 | CONFIRMED |
+| C27 | close | 5/5 | 12/12 | 1/1 | 2/2 | 11/11 | CONFIRMED |
+| C28 | close | 2/2 | 1/1 | 0/0 | 0/0 | 0/0 | CONFIRMED |
+| C29 | close | 2/2 | 8/8 | 1/1 | 1/1 | 10/10 | CONFIRMED |
+| C30 | close | 2/2 | 1/1 | 0/0 | 0/0 | 0/0 | CONFIRMED |
+| C31 | close | 1/1 | 1/1 | 0/0 | 1/1 | 1/1 | CONFIRMED |
+| C32 | close | 0/0 | 7/3 SET_DIFFERS | 0/0 | 0/0 | 8/4 SET_DIFFERS | DIFFERS (tree: SET_DIFFERS; nest: SET_DIFFERS) |
+| C33 | skip | 0 | 0 | 0 | 0 | 0 | xpath 0/0/0/0/0 |
 | D01 | exact | 1/1 | 1/1 | 0/0 | 1/1 | 0/0 | CONFIRMED |
 | D02 | exact | 1/1 | 0/0 | 0/0 | 0/0 | 0/0 | CONFIRMED |
 | D03 | exact | 3/3 | 1/1 | 0/0 | 1/1 | 0/0 | CONFIRMED |
@@ -157,11 +168,14 @@ Verdicts: CONFIRMED 103, xpath 49, DIFFERS 15, VACUOUS 3.
 | L05 | close | 0/0 | 0/3 SET_DIFFERS | 0/0 | 0/0 | 0/4 SET_DIFFERS | DIFFERS (tree: SET_DIFFERS; nest: SET_DIFFERS) |
 | L06 | close | 4/5 SET_DIFFERS | 1/1 | 0/0 | 1/1 | 0/0 | DIFFERS (attrs: SET_DIFFERS) |
 | X01 | exact | 4/4 | 2/2 | 0/0 | 0/0 | 0/0 | CONFIRMED |
-| X02 | skip | 7/7 | 13/13 | 1/1 | 2/2 | 11/11 | xpath 7/13/1/2/11; probe EQUAL |
+| X02 | close | 7/7 | 13/13 | 1/1 | 2/2 | 11/11 | CONFIRMED |
 | X03 | skip | 3 | 1 | 0 | 0 | 0 | xpath 3/1/0/0/0 |
 | X04 | exact | 4/4 | 2/2 | 0/0 | 0/0 | 0/0 | CONFIRMED |
 | X05 | exact | 2/2 | 0/0 | 0/0 | 0/0 | 0/0 | CONFIRMED |
 | X06 | exact | 1/1 | 1/1 | 1/1 | 1/1 | 0/0 | CONFIRMED |
+| X07 | close | 5/5 | 12/12 | 1/1 | 2/2 | 11/11 | CONFIRMED |
+| X08 | close | 2/1 SET_DIFFERS | 0/0 | 0/0 | 0/0 | 0/0 | DIFFERS (attrs: SET_DIFFERS) |
+| X09 | close | 7/7 | 13/13 | 1/1 | 2/2 | 11/11 | CONFIRMED |
 | P01 | skip | 0 | 0 | 0 | 0 | 0 | xpath 0/0/0/0/0 |
 | P02 | skip | 0 | 0 | 0 | 0 | 0 | xpath 0/0/0/0/0 |
 | P03 | skip | 0/0 | 0/0 | 0/0 | 1/0 probe SET_DIFFERS | 0/0 | xpath 0/0/0/1/0; probe EQUAL, SET_DIFFERS |

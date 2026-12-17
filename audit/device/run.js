@@ -12,6 +12,9 @@
 //   UISEL_ERROR    the UiSelector lookup failed
 //   XPATH_ERROR    the XPath lookup failed
 //
+// The run ends with the deferred conversions (docs/known-issues.md) and fails (exit 1) when the probe of a skip
+// case agrees with the XPath and no decision on it is recorded ("New capability", audit/capabilities.js).
+//
 // Needs the emulator (AOSP_API_36, headless), LocatorLab installed and `npm run appium`. Results are
 // written after every case to audit/device/results/s-run.json; --resume skips the case/screen pairs
 // already there. audit/device/results/s-summary.md is rewritten at the end (or with --summary only).
@@ -24,6 +27,7 @@ const path = require('node:path');
 const { Session, UI, PKG, launch, requirePower, device, stack } = require('./wd');
 const { SCREENS } = require('./screens');
 const { CASES } = require('../spec/cases');
+const { newCapabilities, possibleText, newText } = require('../capabilities');
 
 const args = process.argv.slice(2);
 const opt = k => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : undefined; };
@@ -31,6 +35,13 @@ const SUFFIX = opt('--out') ? `-${opt('--out')}` : '';
 const OUT = path.join(__dirname, 'results', `s-run${SUFFIX}.json`);
 const SUMMARY = path.join(__dirname, 'results', `s-summary${SUFFIX}.md`);
 const U = 'new UiSelector()';
+
+// Deferred conversions and new capabilities go to the end of the output; a new capability fails the run.
+function decide(runs) {
+  const found = newCapabilities(runs, CASES, SCREENS.map(s => s.name));
+  console.log(`\n${possibleText()}`);
+  if (found.length) { console.error(`\n${newText(found)}`); process.exitCode = 1; }
+}
 
 // naive UiSelectors for skip cases: what a converter would emit without the rule that skips them; an exact
 // case may have one too (the wrong form a rule replaced)
@@ -40,7 +51,6 @@ const PROBES = {
   A15: `${U}.className("com.example.app.Outer$Inner")`,
   A18: `${U}.text("OK")`,
   B16: `${U}.index(2)`,
-  C06: `${U}.classNameMatches("(?s).*Button.*")`,
   C08: `${U}.textMatches("(?s).*")`,
   C10: `${U}.className("android.widget.SeekBar").text("50.0")`,
   C11: `${U}.text("50.0")`,
@@ -63,7 +73,6 @@ const PROBES = {
   P03: `${U}.className("android.widget.Toast").text("Saved")`,
   P04: U,
   V08: `${U}.text("1")`,
-  X02: String.raw`${U}.classNameMatches("android\.widget\.Button|android\.widget\.ImageButton")`,
   // exact cases: the form before the stage 4b fix, without (?-s:…)
   H11: `${U}.textMatches("(?d)(?s:.*)(?:Line 1.Line 2)(?s:.*)")`,
 };
@@ -162,7 +171,7 @@ function summary(doc) {
 
 (async () => {
   const doc = fs.existsSync(OUT) && (args.includes('--resume') || args.includes('--summary')) ? JSON.parse(fs.readFileSync(OUT, 'utf8')) : null;
-  if (args.includes('--summary')) { fs.writeFileSync(SUMMARY, summary(doc)); console.log(SUMMARY); return; }
+  if (args.includes('--summary')) { fs.writeFileSync(SUMMARY, summary(doc)); console.log(SUMMARY); decide(doc.runs); return; }
   const host = requirePower();
   const only = opt('--only')?.split(',');
   const screens = SCREENS.filter(sc => !opt('--screens') || opt('--screens').split(',').includes(sc.name));
@@ -192,4 +201,5 @@ function summary(doc) {
   } finally { await s.close(); }
   fs.writeFileSync(SUMMARY, summary(out));
   console.log(`done ${done}/${total} → ${path.relative(process.cwd(), SUMMARY)}`);
+  decide(out.runs);
 })().catch(e => { console.error(e); process.exit(1); });

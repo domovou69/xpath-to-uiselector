@@ -46,6 +46,12 @@ export interface ConvertOptions {
    * UiSelector finds the same elements as the XPath, or the locator is skipped.
    */
   loose?: boolean;
+  /**
+   * For Appium 3 (UiAutomator2 server 10.x), CLI `--appium3`: skip what needs classNameMatches (contains /
+   * starts-with / ends-with / matches / lower-case on @class, a choice of classes), because findElements loses
+   * elements with it there. Default false: they convert, with a warning.
+   */
+  appium3?: boolean;
 }
 
 /** Convert a single Android XPath locator to a UiSelector. */
@@ -67,6 +73,8 @@ export interface ParsedFlags {
   exact: boolean;
   /** Simpler, wider forms with a warning (`--loose`). */
   loose: boolean;
+  /** Skip what needs classNameMatches (`--appium3`). */
+  appium3: boolean;
 }
 
 /** Parse CLI argv (without `node`/script) into the flag object the CLI uses. */

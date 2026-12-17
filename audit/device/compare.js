@@ -9,6 +9,9 @@
 
 const fs = require('node:fs');
 const path = require('node:path');
+const { CASES } = require('../spec/cases');
+const { SCREENS } = require('./screens');
+const { newCapabilities, possibleText, newText } = require('../capabilities');
 
 const args = process.argv.slice(2);
 const opt = k => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : undefined; };
@@ -19,10 +22,11 @@ const read = f => JSON.parse(fs.readFileSync(path.join(DIR, f), 'utf8'));
 const has = f => fs.existsSync(path.join(DIR, f));
 
 // why a pair differs, when it is known not to be the OS: checked by hand on the device, see the report
-// C06 and X02 probe classNameMatches, which lost elements in findElements before server 11.5.0 (SRV-33)
-const CLASS_REGEX_FIXED = 'server 11.5.0 no longer loses elements with classNameMatches (SRV-33): the probe now finds all the XPath finds';
+// C06 and X02 use classNameMatches, which lost elements in findElements before server 11.5.0 (SRV-33): a skip with a
+// probe in the base, a conversion since 2.0.0
+const CLASS_REGEX_FIXED = 'server 11.5.0 no longer loses elements with classNameMatches (SRV-33): the UiSelector finds all the XPath finds, and the case is converted since 2.0.0';
 const WHY = {
-  ...Object.fromEntries(['C06', 'X02'].flatMap(c => ['attrs', 'tree', 'windows', 'nest'].map(s => [`${c}|${s}`, CLASS_REGEX_FIXED]))),
+  ...Object.fromEntries(['C06', 'X02'].flatMap(c => ['attrs', 'tree', 'deep', 'windows', 'nest'].map(s => [`${c}|${s}`, CLASS_REGEX_FIXED]))),
   'P04|attrs': 'the base pair was recorded before run.js ran the probe of exact cases (stage 4b); --resume kept it',
   'P04|tree': 'same as P04 on attrs',
   'P04|deep': 'same as P04 on attrs',
@@ -134,5 +138,11 @@ if (has(`r-fuzz-${OUT}.json`)) {
   fuzz = section(L, r, r2, keys, 'matrix');
 }
 
+const added = Object.keys(s2.runs).filter(k => !s.runs[k]).length;
+if (added) L.push(`${added} edge-case pairs are only in the other run (cases added since the base): see \`s-summary-${OUT}.md\`.`, '');
+const found = newCapabilities(s2.runs, CASES, SCREENS.map(sc => sc.name));
+L.push('## New capabilities and possible new conversions', '', found.length ? newText(found) : 'New capability: none.', '', possibleText(), '');
 fs.writeFileSync(path.join(DIR, `compare-${OUT}.md`), L.join('\n') + '\n');
 console.log(`edge cases: ${JSON.stringify(edge.tally)}${fuzz ? `; matrix: ${JSON.stringify(fuzz.tally)}` : ''} → results/compare-${OUT}.md`);
+console.log(`\n${possibleText()}`);
+if (found.length) { console.error(`\n${newText(found)}`); process.exitCode = 1; }

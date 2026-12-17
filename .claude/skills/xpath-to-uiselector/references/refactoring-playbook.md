@@ -28,7 +28,7 @@ or keeps the XPath. Code samples are illustrative: write them in the language an
 | sibling axes, `..`, `parent::`, `ancestor::` (label next to a field) | Find the common container, then the target inside it (two lookups), or give the target an id. `X.fromParent(Y)` is possible where no other Y lies anywhere under X's parent: it searches that whole subtree. |
 | `UiSelector has no has-descendant filter` (`//Row[.//*[@text="x"]]`) | Find the inner element, then act on it, or two lookups from the container list. Keep the XPath if the container itself must be returned. |
 | `UiSelector has no negation for text`, `or across attributes` | Look up the alternatives in test code and take the first found, or keep the XPath. |
-| `classNameMatches …` (`contains(@class,…)`, class unions) | Name the real class (`className("android.widget.Button")`) and look up each class separately. |
+| `classNameMatches …` (only with `--appium3`: `contains(@class,…)`, class unions) | Name the real class (`className("android.widget.Button")`) and look up each class separately. |
 | `upper-case()` | If the text is ASCII, `matches(@text,"ok","i")` converts exactly; suggest it as a rewrite of the XPath first. |
 | `every element without text has text=""` | Say what the user wants: an empty field is usually better found by its resource id. |
 | an attribute without a UiSelector criterion (`bounds`, `hint`, …) | Drop the attribute if the rest of the locator is unique (confirm on the page source); read the attribute in test code after the lookup; or keep the XPath. |

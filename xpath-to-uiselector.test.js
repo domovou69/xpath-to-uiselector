@@ -107,6 +107,8 @@ const FLAGS_CASES = [
   { argv: ['./src', '--write', '--exact'], expect: { exact: true, dryRun: false, unknown: [] } },
   { argv: ['./src'], expect: { loose: false } },
   { argv: ['./src', '--loose', '--exact'], expect: { loose: true, exact: true, unknown: [] } },
+  { argv: ['./src'], expect: { appium3: false } },
+  { argv: ['./src', '--appium3', '--write'], expect: { appium3: true, unknown: [] } },
 ];
 
 console.log('— FLAGS —');
@@ -138,6 +140,7 @@ console.log('— CONVERTER: more rows —');
   const R = '\uF8FF'; // a runtime value, as the scanner passes it
   const RT = { placeholders: new Set([R]) };
   const LOOSE = { loose: true };
+  const APPIUM3 = { appium3: true };
   const CONVERT_CASES = [
     ['(//*[@text="A"] | //*[@text="B"])[2]', `${U}.textMatches("A|B").instance(1)`],
     ['//*[@text="A"] | //*[@text="B"] | //*[@text="C"]', `${U}.textMatches("A|B|C")`],
@@ -216,7 +219,7 @@ console.log('— CONVERTER: more rows —');
     ['android.widget.Button', null],
     ['//node()', null],
     ['//*[.="a"]', null],
-    ['//*[self::android.widget.Button or self::android.view.View]', null],
+    ['//*[self::android.widget.Button or self::android.view.View]', String.raw`${U}.classNameMatches("android\.widget\.Button|android\.view\.View")`, true],
     ['//*[@text="a"] | //*[@text="b"][@checked="true"]', null],
     ['//*[count(*)=2]', null],
     ['//*[@text < "b"]', null],
@@ -274,6 +277,30 @@ console.log('— CONVERTER: more rows —');
     ['//A/parent::B', null, false, LOOSE],
     ['//*[translate(@text,"ABCDEFGHIJKLMNOPQRSTUVWXYZ","abcdefghijklmnopqrstuvwxyz")="ok"]', `${U}.textMatches("(?i)ok")`, true, LOOSE],
     ['//*[translate(@text,"AB","ab")="ab"]', `${U}.textMatches("[aA][bB]")`, false, LOOSE],
+    // class patterns → classNameMatches with a warning; --appium3 skips them, as 1.x did
+    ['//*[contains(@class,"Button")]', `${U}.classNameMatches("(?s).*Button.*")`, true],
+    ['//*[@class=("a.B","a.C")]', String.raw`${U}.classNameMatches("a\.B|a\.C")`, true],
+    ['//a.B[@class=("a.B")]', `${U}.className("a.B")`],
+    ['//A[@text="x"] | //B[@text="x"]', `${U}.classNameMatches("A|B").text("x")`, true],
+    ['//a.Outer[contains(@class,"Out") or @class="a.B"]', `${U}.className("a.Outer").classNameMatches("(?s).*Out.*|a\\.B")`, true],
+    [`//*[contains(@class,"${R}")]`, String.raw`${U}.classNameMatches("(?s).*\Q${R}\E.*")`, true, RT],
+    [`//${R}[contains(@class,"x")]`, `${U}.className("${R}").classNameMatches("(?s).*x.*")`, true, RT],
+    ['//*[contains(@class,"Button")]', null, false, APPIUM3],
+    ['//*[starts-with(@class,"a")]', null, false, APPIUM3],
+    ['//*[matches(@class,"a")]', null, false, APPIUM3],
+    ['//*[@class="a" or @class="b"]', null, false, APPIUM3],
+    ['//*[self::a or self::b]', null, false, APPIUM3],
+    ['//A | //B', null, false, APPIUM3],
+    ['//*[@class="a.B"]', `${U}.className("a.B")`, false, APPIUM3],
+    ['//a.B | //a.B', `${U}.className("a.B")`, false, APPIUM3],
+    // still skipped: an element name that fails the @class test (a web XPath), other functions on @class
+    ['//div[contains(@class,"x")]', null],
+    ['//*[@class]', null],
+    ['//*[normalize-space(@class)="a"]', null],
+    ['//*[not(contains(@class,"a"))]', null],
+    ['//A[@text="x"] | //B[@text="y"]', null],
+    ['//*[self::XCUIElementTypeButton or self::XCUIElementTypeLink]', null],
+    ['//*[contains(@class,"XCUIElementType")]', null],
   ];
   for (const [xpath, want, warn, opts] of CONVERT_CASES) {
     const res = convertXpathToUiSelector(xpath, opts);
@@ -531,11 +558,11 @@ console.log('— SCANNER: walkDir —');
 
 console.log('— SCANNER: processFile —');
 {
-  // --loose reaches the converter
+  // --loose and --appium3 reach the converter
   const seen = [];
-  scan('a.js', `const a = '//android.widget.Button';\n`, { loose: true, convert: (x, o) => { seen.push(o.loose); return FAKE(x, o); } });
-  if (seen.length === 1 && seen[0] === true) ok();
-  else fail(`--loose: converter saw ${JSON.stringify(seen)}`);
+  scan('a.js', `const a = '//android.widget.Button';\n`, { loose: true, appium3: true, convert: (x, o) => { seen.push(o.loose, o.appium3); return FAKE(x, o); } });
+  if (seen.join() === 'true,true') ok();
+  else fail(`--loose --appium3: converter saw ${JSON.stringify(seen)}`);
 }
 {
   // --exact: a conversion with a warning is reported with its UiSelector, not written
@@ -1167,6 +1194,33 @@ console.log('— CORPUS —');
     if (records.length === want.found && JSON.stringify(strategies) === JSON.stringify(want.strategies)) ok();
     else fail(`context ${file}: found ${records.length}, strategies ${JSON.stringify(strategies)}; want ${want.found}, ${JSON.stringify(want.strategies)}`);
   }
+}
+
+// =====================================================================
+// CAPABILITIES — a skip probe that agrees with the XPath is a "New capability" until decided; the deferred list
+// is read from docs/known-issues.md.
+// =====================================================================
+console.log('— CAPABILITIES —');
+{
+  const { possibleConversions, newCapabilities } = require('./audit/capabilities');
+  const cases = [{ id: 'A01', expect: 'skip', xpath: '//a', reason: 'r' }, { id: 'A02', expect: 'exact', xpath: '//b' }];
+  const pair = (outcome, n) => ({ xpath: { n }, probe: { uiselector: 'u', outcome } });
+  const found = (runs, decided = {}) => newCapabilities(runs, cases, ['s1', 's2'], decided).map(f => f.id).join();
+  const equal = { 'A01|s1': pair('EQUAL', 0), 'A01|s2': pair('EQUAL', 2), 'A02|s1': pair('EQUAL', 1), 'A02|s2': pair('EQUAL', 1) };
+  const got = [
+    found(equal),
+    found(equal, { A01: 'why' }),
+    found({ ...equal, 'A01|s2': pair('SET_DIFFERS', 2) }),
+    found({ ...equal, 'A01|s2': pair('EQUAL', 0) }), // nothing found anywhere
+    found({ 'A01|s1': pair('EQUAL', 1) }), // a partial run
+  ];
+  if (JSON.stringify(got) === JSON.stringify(['A01', '', '', '', ''])) ok();
+  else fail(`newCapabilities: ${JSON.stringify(got)}`);
+  const rows = possibleConversions('x\n## Possible new conversions\n\ntext\n\n| C | Why | Since |\n| --- | --- | --- |\n| `a \\| b` | no use | d |\n\n## Next\n| no |\n');
+  if (JSON.stringify(rows) === JSON.stringify([['`a | b`', 'no use', 'd']])) ok();
+  else fail(`possibleConversions: ${JSON.stringify(rows)}`);
+  if (possibleConversions().every(r => r.length === 3)) ok();
+  else fail('possibleConversions: a row of docs/known-issues.md does not have 3 cells');
 }
 
 // =====================================================================

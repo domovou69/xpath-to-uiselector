@@ -34,13 +34,17 @@ console.log(summaryMd);
 if (!meta.hasChanges) process.exit(0);
 
 const key = [...newer.map(c => `${c.id}@${c.latest}`), ...moved.map(i => `#${i.number}@${i.state}/${i.comments}`)].join(' ');
-const todo = !filesChanged
+const capabilities = '**Required: new conversions.** List what this release makes possible that the converter skips (a skip reason ' +
+  'that no longer holds, a new `UiSelector` method or locator strategy; a device run prints "New capability" for a skip ' +
+  'probe that now agrees with the XPath). For each one ask the maintainer: implement or defer. Implement it, or record it ' +
+  'with the reason under "Possible new conversions" in `docs/known-issues.md` (a probe also in `audit/new-capabilities.json`).';
+const todo = capabilities + '\n\n' + (!filesChanged
   ? '**What to do:** see "What you need to do" in the tracked issues above. Close this issue after updating `seen`.'
   : '**What to do:** read the changed files against the reference rows in the "Cited by" column. If a rule may have ' +
   'changed, re-run the edge cases (`npm run oracle`) and the real-world fuzz (`npm run oracle:fuzz`) on the emulator with ' +
   'the new versions (`audit/device/README.md`). When the ' +
   'converter still behaves the same, update `checked` in `audit/upstream.json` through a PR, then `docs/environment.md`, ' +
-  'docs/results.md, the "Checked with" list in README.md and the devDependencies. Close this issue.';
+  'docs/results.md, the "Checked with" list in README.md and the devDependencies. Close this issue.');
 let detail = changes;
 if (detail.length > BODY_LIMIT) detail = `${detail.slice(0, BODY_LIMIT)}\n\n… cut; the full list is in the run artifact \`upstream-watch\`.`;
 const body = [summaryMd, todo, '', detail, '', `<!-- upstream-key: ${key} -->`].join('\n');

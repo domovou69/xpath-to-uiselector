@@ -11,6 +11,12 @@ Re-checked on 2026-12-17 with Appium 4.0.1, driver 10.1.0, server 11.5.0 and `an
 Android 16: the same verdicts for the edge cases and all fuzz screens (mutants not rerun), see
 [compare-appium4.md](device/results/compare-appium4.md). The figures below are from the run of 2026-10-21 and later.
 
+2.0.0 (2026-12-18): class patterns convert to `classNameMatches` (SRV-33). On the same stack the edge cases ran again,
+now 184 (116 confirmed, 48 skips run as XPath only, 17 close forms that differ as warned, 3 where nothing matched;
+[s-summary-appium4.md](device/results/s-summary-appium4.md)), and the one new real-world XPath the screen builder can
+read ran on random and matrix screens: 1170 XPaths, 0 wrong, score 96.4
+([r-fuzz-summary-appium4.md](device/results/r-fuzz-summary-appium4.md)). Conversion rate 73.4 % (exact 63.8 %).
+
 | Measure | Value | Source |
 | --- | --- | --- |
 | Edge cases (written from the sources) | **100.0** over 150 cases: 98 correct, 52 correctly skipped, 0 close matches, 0 wrong, 0 missed | `npm run spec:score` |

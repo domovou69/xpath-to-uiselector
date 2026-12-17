@@ -4,7 +4,7 @@
   'use strict';
 
   // kind: exact (no warning), close (converted with a warning), skip (no UiSelector)
-  // opts: converter options, e.g. { loose: true }
+  // opts: converter options, e.g. { loose: true, appium3: true }
   function convertLines(text, convert, STATUS, opts) {
     return String(text).split(/\r?\n/).map(l => l.trim()).filter(Boolean).map(xpath => {
       const r = convert(xpath, opts);
@@ -72,7 +72,7 @@
 
   function render() {
     const { convertXpathToUiSelector, STATUS } = root.XpathToUiSelector;
-    const results = convertLines($('input').value, convertXpathToUiSelector, STATUS, { loose: $('loose').checked });
+    const results = convertLines($('input').value, convertXpathToUiSelector, STATUS, { loose: $('loose').checked, appium3: $('appium3').checked });
     const out = $('results');
     out.replaceChildren(...results.map(card));
     $('summary').textContent = results.length
@@ -82,6 +82,7 @@
 
   $('input').addEventListener('input', render);
   $('loose').addEventListener('change', render);
+  $('appium3').addEventListener('change', render);
   const ex = $('examples');
   EXAMPLES.forEach(e => {
     const b = el('button', 'chip', e.label);

@@ -23,6 +23,8 @@ const exact = (id, xpath, uiselector, refs, note) => ({ id, xpath, expect: 'exac
 const close = (id, xpath, uiselector, refs, warning) => ({ id, xpath, expect: 'close', uiselector, refs, warning });
 const skip = (id, xpath, reason, refs) => ({ id, xpath, expect: 'skip', reason, refs });
 const dev = (c, device) => ({ ...c, device });
+// the warning of every classNameMatches conversion: correct on server 11.5.0, not on the 10.6.6 of Appium 3
+const CLASSES = 'classNameMatches: on Appium 3, findElements returns only some of the matches';
 // a case for loose mode (`opts.loose`, `--loose`): a wider form with a warning, never exact
 const loose = (id, xpath, uiselector, refs, warning) => ({ ...close(id, xpath, uiselector, refs, warning), opts: { loose: true } });
 
@@ -92,8 +94,8 @@ const CASES = [
   exact('C03', '//*[ends-with(@text,"USD")]', `${U}.textMatches("(?s).*USD")`, ['XP-02', 'SEL-03']),
   exact('C04', '//*[contains(@content-desc,"menu")]', `${U}.descriptionMatches("(?s).*menu.*")`, ['XP-02', 'SEL-02', 'SEL-03']),
   exact('C05', '//*[contains(@resource-id,":id/login")]', `${U}.resourceIdMatches("(?s).*:id/login.*")`, ['XP-02', 'SEL-03']),
-  dev(skip('C06', '//*[contains(@class,"Button")]', 'classNameMatches makes findElements iterate index(i) instead of instance(i), so it loses elements', ['SEL-03', 'SRV-33']),
-    'findElements: XPath 8, UiSelector 1 to 3 (attrs, two runs); 13 vs 4 (tree); the first element is the same'),
+  dev(close('C06', '//*[contains(@class,"Button")]', r`${U}.classNameMatches("(?s).*Button.*")`, ['XP-02', 'SEL-03', 'SRV-33'], CLASSES),
+    'server 10.6.6 (Appium 3): findElements returned 1 to 3 of 8 elements (attrs) and 4 of 13 (tree); 11.5.0 returns all'),
   exact('C07', '//*[starts-with(@package,"com.example")]', r`${U}.packageNameMatches("(?s)com\.example.*")`, ['XP-02', 'SEL-03']),
   exact('C08', '//*[contains(@text,"")]', U, ['XP-02'], 'true for every element: dropped, as //*'),
   dev(close('C09', '//*[contains(@text,"1.5")]', r`${U}.textMatches("(?s).*1\.5.*")`, ['XP-02', 'SEL-03', 'SRV-06'],
@@ -114,6 +116,17 @@ const CASES = [
   skip('C20', '//*[normalize-space(@text)=" Total"]', 'normalize-space() never returns a value with leading, trailing, repeated or non-space whitespace, so the XPath matches nothing', ['XP-10']),
   exact('C21', '//*[string-length(@text)=2]', r`${U}.textMatches("[\s\S]{2}")`, ['XP-10'], 'no float string is shorter than 3 ("0.0"), so no range widget'),
   skip('C22', '//*[string-length(@text)=0]', 'the test holds for "", which every element without text has in the page source', ['XP-10', 'SRV-05']),
+  close('C23', '//*[starts-with(@class,"android.widget.Image")]', r`${U}.classNameMatches("(?s)android\.widget\.Image.*")`, ['XP-02', 'SEL-03', 'SRV-33'], CLASSES),
+  close('C24', '//*[ends-with(@class,"Button")]', `${U}.classNameMatches("(?s).*Button")`, ['XP-02', 'SEL-03', 'SRV-33'], CLASSES),
+  close('C25', '//*[matches(@class,"Image(Button|View)$")]', `${U}.classNameMatches("(?d)(?s:.*)(?-s:Image(Button|View)$)(?s:.*)")`, ['XP-03', 'SEL-03', 'SRV-33'], CLASSES),
+  close('C26', '//*[@class="android.widget.Button" or @class="android.widget.ImageButton"]', r`${U}.classNameMatches("android\.widget\.Button|android\.widget\.ImageButton")`, ['SEL-03', 'SRV-33'], CLASSES),
+  close('C27', '//*[self::android.widget.Button or self::android.widget.ImageButton][@enabled="true"]', r`${U}.classNameMatches("android\.widget\.Button|android\.widget\.ImageButton").enabled(true)`, ['SEL-03', 'SEL-04', 'SRV-33'], CLASSES),
+  close('C28', '//android.widget.ImageButton[contains(@class,"Button")]', `${U}.className("android.widget.ImageButton").classNameMatches("(?s).*Button.*")`, ['SEL-01', 'SEL-03', 'SRV-33'], CLASSES),
+  close('C29', '//*[contains(@class,"Button") and @text="Add"]', `${U}.classNameMatches("(?s).*Button.*").text("Add")`, ['XP-02', 'SEL-03', 'SRV-33'], CLASSES),
+  close('C30', '//*[contains(lower-case(@class),"imagebutton")]', `${U}.classNameMatches("(?s)(?i).*imagebutton.*")`, ['XP-05', 'SEL-03', 'SRV-33'], CLASSES),
+  close('C31', '(//*[contains(@class,"Button")])[2]', `${U}.classNameMatches("(?s).*Button.*").instance(1)`, ['XP-08', 'SEL-10', 'SRV-31', 'SRV-33'], CLASSES),
+  close('C32', '//*[contains(@class,"ListView")]//android.widget.TextView', `${U}.classNameMatches("(?s).*ListView.*").childSelector(${U}.className("android.widget.TextView"))`, ['SEL-14', 'SRV-33'], CLASSES),
+  skip('C33', '//android.widget.Button[contains(@class,"Image")]', 'the conditions contradict each other, so the XPath matches nothing', ['XP-02', 'SRV-08']),
 
   // --- D: logic ---
   exact('D01', '//android.widget.Button[@text="OK" and @enabled="true"]', `${U}.className("android.widget.Button").text("OK").enabled(true)`, ['SEL-01', 'SEL-04']),
@@ -237,13 +250,16 @@ const CASES = [
 
   // --- X: unions and sequences ---
   exact('X01', '//*[@text="A"] | //*[@text="B"]', `${U}.textMatches("A|B")`, ['XP-09', 'SEL-03']),
-  dev(skip('X02', '//android.widget.Button | //android.widget.ImageButton', 'classNameMatches makes findElements iterate index(i) instead of instance(i), so it loses elements', ['XP-09', 'SRV-33']),
-    'findElements: XPath 7, UiSelector 1 to 3 (attrs, two runs); 13 vs 4 (tree); the first element is the same'),
+  dev(close('X02', '//android.widget.Button | //android.widget.ImageButton', r`${U}.classNameMatches("android\.widget\.Button|android\.widget\.ImageButton")`, ['XP-09', 'SEL-03', 'SRV-33'], CLASSES),
+    'server 10.6.6 (Appium 3): findElements returned 1 to 3 of 7 elements (attrs) and 4 of 13 (tree); 11.5.0 returns all'),
   skip('X03', '//*[@text="A"] | //*[@content-desc="B"]', 'a union of different attributes has no UiSelector form', ['XP-09', 'SRV-21']),
   exact('X04', '//*[@text=("A","B")]', `${U}.textMatches("A|B")`, ['XP-06']),
   exact('X05', '//*[@resource-id="com.example.app:id/login"] | //*[@id="login"] | //*[@resource-id="login"]', r`${U}.resourceIdMatches("com\.example\.app:id/login|login")`, ['XP-09'],
     'a branch on a web or iOS attribute matches nothing and drops out'),
   exact('X06', '//*[@id="Total" or @text="Total"]', `${U}.text("Total")`, ['XP-09']),
+  close('X07', '//android.widget.Button[@enabled="true"] | //android.widget.ImageButton[@enabled="true"]', r`${U}.classNameMatches("android\.widget\.Button|android\.widget\.ImageButton").enabled(true)`, ['XP-09', 'SEL-03', 'SRV-33'], CLASSES),
+  close('X08', '//*[self::android.widget.TextView or self::android.view.View][@text="x"]', r`${U}.classNameMatches("android\.widget\.TextView|android\.view\.View").text("x")`, ['SRV-03', 'SRV-08', 'SRV-33'], CLASSES),
+  close('X09', '(//*[@label="x"] | //*[@class="android.widget.ImageButton"] | //*[@class="android.widget.Button"])', r`${U}.classNameMatches("android\.widget\.ImageButton|android\.widget\.Button")`, ['XP-09', 'SEL-03', 'SRV-33'], CLASSES),
 
   // --- P: root and absolute paths ---
   skip('P01', '/hierarchy/android.widget.FrameLayout/android.widget.LinearLayout/android.widget.Button', 'absolute path from the page source root', ['SRV-02']),
