@@ -159,8 +159,11 @@ const traps = {
     row(n('com.google.android.material.textfield.TextInputEditText', 'Typed'), n('androidx.appcompat.widget.AppCompatCheckBox', 'Agree', { b: { checkable: true } }),
       n('com.example.android.widget.ImageCard', 'Card')),
     // E09, E12, E13, E14, F01, F03, F10, F12, L05, C32: an ExpandableListView before the first ListView, with a
-    // CheckedTextView first, a row and a ListView inside it
-    n('android.widget.ExpandableListView', undefined, { id: `${P}list_more`, k: [n(CTV, 'Checked item'), item('Item'), L('exp_inner', [TV('E1')])] }),
+    // CheckedTextView first, a row and a ListView inside it. That ListView holds another: an outer instance(1) with a
+    // childSelector starts at the inner one, finds no ListView in it and goes on to the next container (SEL-14), so it
+    // finds another element than instance(0) (E13)
+    n('android.widget.ExpandableListView', undefined, { id: `${P}list_more`, k: [n(CTV, 'Checked item'), item('Item'),
+      L('exp_inner', [TV('E1'), L('exp_inner2', [TV('E2')])])] }),
     // the first ListView: a TextView straight inside it first, "Add more" and "add" but no "Add", two nested ListViews
     L('list', [TV('Direct item'), BTN('Add more'), BTN('add'), row(TV('Item 2'), BTN('Open')), row(TV('item'), BTN('Open')),
       L('in_a', [TV('A1')]), L('in_b', [TV('B1')])]),

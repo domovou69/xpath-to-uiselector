@@ -53,6 +53,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 2
     }
    }
   },
@@ -95,6 +102,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 2
     }
    }
   },
@@ -137,6 +151,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 1
     }
    }
   },
@@ -193,6 +214,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 1
     }
    }
   },
@@ -235,6 +263,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 1
     }
    }
   },
@@ -304,6 +339,13 @@
      "outcome": "EQUAL",
      "x": 1,
      "own": 1,
+     "u": 1
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
      "u": 1
     }
    }
@@ -389,6 +431,13 @@
      "x": 1,
      "own": 1,
      "u": 1
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 1
     }
    }
   },
@@ -459,6 +508,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 2
     }
    }
   },
@@ -501,6 +557,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 2
     }
    }
   },
@@ -543,6 +606,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 1
     }
    }
   },
@@ -599,6 +669,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 1
     }
    }
   },
@@ -641,6 +718,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 1
     }
    }
   },
@@ -711,6 +795,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "EQUAL",
+     "x": 0,
+     "own": 0,
+     "u": 0
     }
    }
   },
@@ -767,6 +858,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 1
     }
    }
   },
@@ -809,6 +907,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 1
     }
    }
   },
@@ -935,6 +1040,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 2
     }
    }
   },
@@ -977,6 +1089,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 2
     }
    }
   },
@@ -1047,6 +1166,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 1
     }
    }
   },
@@ -1103,6 +1229,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 1
     }
    }
   },
@@ -1145,6 +1278,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 1
     }
    }
   },
@@ -1187,6 +1327,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 1
     }
    }
   },
@@ -1243,6 +1390,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 1
     }
    }
   },
@@ -1285,6 +1439,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 1
     }
    }
   },
@@ -1327,6 +1488,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 1
     }
    }
   },
@@ -1386,6 +1554,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "EQUAL",
+     "x": 10,
+     "own": 10,
+     "u": 10
     }
    }
   },
@@ -1428,6 +1603,13 @@
      "x": 65,
      "own": 101,
      "u": 101
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "EQUAL",
+     "x": 11,
+     "own": 11,
+     "u": 11
     }
    }
   },
@@ -1554,6 +1736,13 @@
     "deep": {
      "hash": "991c4cc1f1c1",
      "outcome": "EQUAL",
+     "x": 1,
+     "own": 1,
+     "u": 1
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
      "x": 1,
      "own": 1,
      "u": 1
@@ -1697,6 +1886,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "EQUAL",
+     "x": 0,
+     "own": 0,
+     "u": 0
     }
    }
   },
@@ -1795,6 +1991,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 1
     }
    }
   },
@@ -2047,6 +2250,13 @@
      "x": 6,
      "own": 10,
      "u": 10
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 22,
+     "own": 22,
+     "u": 24
     }
    }
   },
@@ -2089,6 +2299,13 @@
      "x": 7,
      "own": 12,
      "u": 12
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 67,
+     "own": 67,
+     "u": 69
     }
    }
   },
@@ -2229,6 +2446,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 1
     }
    }
   },
@@ -2271,6 +2495,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 1
     }
    }
   },
@@ -2355,6 +2586,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "EQUAL",
+     "x": 0,
+     "own": 0,
+     "u": 0
     }
    }
   },
@@ -2397,6 +2635,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 1
     }
    }
   },
@@ -2439,6 +2684,13 @@
      "x": 1,
      "own": 1,
      "u": 1
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "EQUAL",
+     "x": 11,
+     "own": 11,
+     "u": 11
     }
    }
   },
@@ -2481,6 +2733,13 @@
      "x": 1,
      "own": 1,
      "u": 1
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 11,
+     "own": 11,
+     "u": 13
     }
    }
   },
@@ -2523,6 +2782,13 @@
      "x": 79,
      "own": 120,
      "u": 120
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "EQUAL",
+     "x": 124,
+     "own": 124,
+     "u": 124
     }
    }
   },
@@ -2565,6 +2831,13 @@
      "x": 79,
      "own": 120,
      "u": 120
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "EQUAL",
+     "x": 124,
+     "own": 124,
+     "u": 124
     }
    }
   },
@@ -2607,6 +2880,13 @@
      "x": 79,
      "own": 120,
      "u": 120
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "EQUAL",
+     "x": 124,
+     "own": 124,
+     "u": 124
     }
    }
   },
@@ -2649,6 +2929,13 @@
      "x": 79,
      "own": 120,
      "u": 120
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "EQUAL",
+     "x": 124,
+     "own": 124,
+     "u": 124
     }
    }
   },
@@ -2859,6 +3146,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 1
     }
    }
   },
@@ -2915,6 +3209,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 1
     }
    }
   },
@@ -2971,6 +3272,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "EQUAL",
+     "x": 1,
+     "own": 1,
+     "u": 1
     }
    }
   },
@@ -3013,6 +3321,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "EQUAL",
+     "x": 1,
+     "own": 1,
+     "u": 1
     }
    }
   },
@@ -3055,6 +3370,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "EQUAL",
+     "x": 1,
+     "own": 1,
+     "u": 1
     }
    }
   },
@@ -3097,6 +3419,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 1,
+     "own": 1,
+     "u": 2
     }
    }
   },
@@ -3139,6 +3468,13 @@
      "x": 1,
      "own": 1,
      "u": 1
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "EQUAL",
+     "x": 10,
+     "own": 10,
+     "u": 10
     }
    }
   },
@@ -3181,6 +3517,13 @@
      "x": 1,
      "own": 1,
      "u": 1
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "EQUAL",
+     "x": 10,
+     "own": 10,
+     "u": 10
     }
    }
   },
@@ -3223,6 +3566,13 @@
      "x": 1,
      "own": 1,
      "u": 1
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 10,
+     "own": 10,
+     "u": 11
     }
    }
   },
@@ -3265,6 +3615,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "EQUAL",
+     "x": 1,
+     "own": 1,
+     "u": 1
     }
    }
   },
@@ -3307,6 +3664,13 @@
      "x": 1,
      "own": 1,
      "u": 1
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "EQUAL",
+     "x": 9,
+     "own": 9,
+     "u": 9
     }
    }
   },
@@ -3349,6 +3713,13 @@
      "x": 1,
      "own": 1,
      "u": 1
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "EQUAL",
+     "x": 9,
+     "own": 9,
+     "u": 9
     }
    }
   },
@@ -3447,6 +3818,13 @@
      "x": 1,
      "own": 1,
      "u": 1
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "EQUAL",
+     "x": 9,
+     "own": 9,
+     "u": 9
     }
    }
   },
@@ -3489,6 +3867,13 @@
      "x": 1,
      "own": 1,
      "u": 1
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "EQUAL",
+     "x": 9,
+     "own": 9,
+     "u": 9
     }
    }
   },
@@ -3559,6 +3944,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "EQUAL",
+     "x": 0,
+     "own": 0,
+     "u": 0
     }
    }
   },
@@ -3601,6 +3993,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "EQUAL",
+     "x": 0,
+     "own": 0,
+     "u": 0
     }
    }
   },
@@ -3639,6 +4038,13 @@
     },
     "deep": {
      "hash": "991c4cc1f1c1",
+     "outcome": "EQUAL",
+     "x": 0,
+     "own": 0,
+     "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
      "outcome": "EQUAL",
      "x": 0,
      "own": 0,
@@ -3699,6 +4105,13 @@
      "x": 1,
      "own": 1,
      "u": 1
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 1,
+     "own": 1,
+     "u": 5
     }
    }
   },
@@ -3741,6 +4154,13 @@
      "x": 1,
      "own": 1,
      "u": 1
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 1,
+     "own": 1,
+     "u": 5
     }
    }
   },
@@ -3783,6 +4203,13 @@
      "x": 1,
      "own": 1,
      "u": 1
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 1,
+     "own": 1,
+     "u": 2
     }
    }
   },
@@ -3839,6 +4266,13 @@
      "x": 1,
      "own": 1,
      "u": 1
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 1,
+     "own": 1,
+     "u": 3
     }
    }
   },
@@ -3895,6 +4329,13 @@
      "x": 1,
      "own": 1,
      "u": 1
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "EQUAL",
+     "x": 1,
+     "own": 1,
+     "u": 1
     }
    }
   },
@@ -3937,6 +4378,13 @@
      "x": 1,
      "own": 1,
      "u": 1
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 1,
+     "own": 1,
+     "u": 2
     }
    }
   },
@@ -3979,6 +4427,13 @@
      "x": 1,
      "own": 1,
      "u": 1
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 1,
+     "own": 1,
+     "u": 3
     }
    }
   },
@@ -4021,6 +4476,13 @@
      "x": 1,
      "own": 1,
      "u": 1
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 1,
+     "own": 1,
+     "u": 3
     }
    }
   },
@@ -4059,6 +4521,13 @@
     },
     "deep": {
      "hash": "991c4cc1f1c1",
+     "outcome": "EQUAL",
+     "x": 0,
+     "own": 0,
+     "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
      "outcome": "EQUAL",
      "x": 0,
      "own": 0,
@@ -4105,6 +4574,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "EQUAL",
+     "x": 0,
+     "own": 0,
+     "u": 0
     }
    }
   },
@@ -4143,6 +4619,13 @@
     },
     "deep": {
      "hash": "991c4cc1f1c1",
+     "outcome": "EQUAL",
+     "x": 0,
+     "own": 0,
+     "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
      "outcome": "EQUAL",
      "x": 0,
      "own": 0,
@@ -4231,6 +4714,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "EQUAL",
+     "x": 1,
+     "own": 1,
+     "u": 1
     }
    }
   },
@@ -4273,6 +4763,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 1,
+     "own": 1,
+     "u": 1
     }
    }
   },
@@ -4343,6 +4840,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "EQUAL",
+     "x": 8,
+     "own": 6,
+     "u": 6
     }
    }
   },
@@ -4385,6 +4889,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 8,
+     "own": 6,
+     "u": 7
     }
    }
   },
@@ -4427,6 +4938,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 8,
+     "own": 6,
+     "u": 6
     }
    }
   },
@@ -4483,6 +5001,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 2
     }
    }
   },
@@ -4525,6 +5050,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 2
     }
    }
   },
@@ -4570,6 +5102,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 2
     }
    }
   },
@@ -4640,6 +5179,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 1
     }
    }
   },
@@ -4696,6 +5242,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 1
     }
    }
   },
@@ -4738,6 +5291,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 1
     }
    }
   },
@@ -4780,6 +5340,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 1
     }
    }
   },
@@ -4822,6 +5389,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 2
     }
    }
   },
@@ -4864,6 +5438,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 2
     }
    }
   },
@@ -4948,6 +5529,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 1
     }
    }
   },
@@ -5004,6 +5592,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 1
     }
    }
   },
@@ -5046,6 +5641,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 1
     }
    }
   },
@@ -5200,6 +5802,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "EQUAL",
+     "x": 2,
+     "own": 2,
+     "u": 2
     }
    }
   },
@@ -5298,6 +5907,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 1,
+     "own": 1,
+     "u": 2
     }
    }
   },
@@ -5339,6 +5955,13 @@
      "outcome": "EQUAL",
      "x": 0,
      "own": 0,
+     "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 1,
+     "own": 1,
      "u": 0
     }
    }
@@ -5382,6 +6005,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 2
     }
    }
   },
@@ -5424,6 +6054,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 2
     }
    }
   },
@@ -5466,6 +6103,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 2
     }
    }
   },
@@ -5522,6 +6166,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 1
     }
    }
   },
@@ -5578,6 +6229,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 1
     }
    }
   },
@@ -5620,6 +6278,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 1
     }
    }
   },
@@ -5662,6 +6327,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 1
     }
    }
   },
@@ -5788,6 +6460,13 @@
      "x": 1,
      "own": 1,
      "u": 1
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 1,
+     "own": 1,
+     "u": 1
     }
    }
   },
@@ -5827,6 +6506,13 @@
     "deep": {
      "hash": "991c4cc1f1c1",
      "outcome": "EQUAL",
+     "x": 1,
+     "own": 1,
+     "u": 1
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
      "x": 1,
      "own": 1,
      "u": 1
@@ -5914,6 +6600,13 @@
      "x": 1,
      "own": 1,
      "u": 1
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 1,
+     "own": 1,
+     "u": 1
     }
    }
   },
@@ -5970,6 +6663,13 @@
      "x": 1,
      "own": 1,
      "u": 1
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 1,
+     "own": 1,
+     "u": 1
     }
    }
   },
@@ -6009,6 +6709,13 @@
     "deep": {
      "hash": "991c4cc1f1c1",
      "outcome": "EQUAL",
+     "x": 1,
+     "own": 1,
+     "u": 1
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
      "x": 1,
      "own": 1,
      "u": 1
@@ -6169,6 +6876,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 1,
+     "own": 1,
+     "u": 1
     }
    }
   },
@@ -6291,6 +7005,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 1,
+     "own": 1,
+     "u": 1
     }
    }
   },
@@ -6368,6 +7089,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 1,
+     "own": 1,
+     "u": 1
     }
    }
   },
@@ -6434,6 +7162,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 1,
+     "own": 1,
+     "u": 1
     }
    }
   },
@@ -6476,6 +7211,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 1,
+     "own": 1,
+     "u": 1
     }
    }
   },
@@ -6560,6 +7302,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 1
     }
    }
   },
@@ -6602,6 +7351,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 1
     }
    }
   },
@@ -6689,6 +7445,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 1
     }
    }
   },
@@ -6752,6 +7515,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 1
     }
    }
   },
@@ -6815,6 +7585,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 1
     }
    }
   },
@@ -6857,6 +7634,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 1
     }
    }
   },
@@ -7000,6 +7784,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 1
     }
    }
   },
@@ -7042,6 +7833,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 1
     }
    }
   },
@@ -7115,6 +7913,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 1
     }
    }
   },
@@ -7185,6 +7990,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 1
     }
    }
   },
@@ -7227,6 +8039,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 1
     }
    }
   },
@@ -7269,6 +8088,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 1
     }
    }
   },
@@ -7339,6 +8165,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 1
     }
    }
   },
@@ -7381,6 +8214,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 1
     }
    }
   },
@@ -7451,6 +8291,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 1
     }
    }
   },
@@ -7549,6 +8396,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "EQUAL",
+     "x": 0,
+     "own": 0,
+     "u": 0
     }
    }
   },
@@ -7591,6 +8445,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 1
     }
    }
   },
@@ -7633,6 +8494,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 1
     }
    }
   },
@@ -7734,6 +8602,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 2,
+     "own": 1,
+     "u": 2
     }
    }
   },
@@ -7790,6 +8665,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 2,
+     "own": 1,
+     "u": 5
     }
    }
   },
@@ -7863,6 +8745,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 7,
+     "own": 5,
+     "u": 6
     }
    }
   },
@@ -7933,6 +8822,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 1
     }
    }
   },
@@ -7989,6 +8885,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 1
     }
    }
   },
@@ -8031,6 +8934,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 2
     }
    }
   },
@@ -8073,6 +8983,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 2
     }
    }
   },
@@ -8115,6 +9032,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 1
     }
    }
   },
@@ -8171,6 +9095,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 1
     }
    }
   },
@@ -8213,6 +9144,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 1
     }
    }
   },
@@ -8255,6 +9193,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 2
     }
    }
   },
@@ -8297,6 +9242,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 2
     }
    }
   },
@@ -8339,6 +9291,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 1
     }
    }
   },
@@ -8395,6 +9354,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "EQUAL",
+     "x": 0,
+     "own": 0,
+     "u": 0
     }
    }
   },
@@ -8437,6 +9403,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 1
     }
    }
   },
@@ -8479,6 +9452,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 1
     }
    }
   },
@@ -8521,6 +9501,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 2
     }
    }
   },
@@ -8563,6 +9550,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 2
     }
    }
   },
@@ -8605,6 +9599,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 1
     }
    }
   },
@@ -8661,6 +9662,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 1
     }
    }
   },
@@ -8703,6 +9711,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 1
     }
    }
   },
@@ -8745,6 +9760,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 2
     }
    }
   },
@@ -8787,6 +9809,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 2
     }
    }
   },
@@ -8829,6 +9858,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 1
     }
    }
   },
@@ -8899,6 +9935,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 1
     }
    }
   },
@@ -8941,6 +9984,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 1
     }
    }
   },
@@ -9011,6 +10061,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 1
     }
    }
   },
@@ -9053,6 +10110,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 2
     }
    }
   },
@@ -9095,6 +10159,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 2
     }
    }
   },
@@ -9137,6 +10208,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 1
     }
    }
   },
@@ -9193,6 +10271,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 1
     }
    }
   },
@@ -9235,6 +10320,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 1
     }
    }
   },
@@ -9277,6 +10369,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 2
     }
    }
   },
@@ -9319,6 +10418,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 2
     }
    }
   },
@@ -9361,6 +10467,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 1
     }
    }
   },
@@ -9417,6 +10530,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 1
     }
    }
   },
@@ -9459,6 +10579,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 1
     }
    }
   },
@@ -9501,6 +10628,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 2
     }
    }
   },
@@ -9543,6 +10677,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 2
     }
    }
   },
@@ -9585,6 +10726,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 1
     }
    }
   },
@@ -9641,6 +10789,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 1
     }
    }
   },
@@ -9683,6 +10838,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 1
     }
    }
   },
@@ -9725,6 +10887,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 2
     }
    }
   },
@@ -9767,6 +10936,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 2
     }
    }
   },
@@ -9809,6 +10985,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 1
     }
    }
   },
@@ -9879,6 +11062,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 1
     }
    }
   },
@@ -9921,6 +11111,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 1
     }
    }
   },
@@ -9977,6 +11174,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 1
     }
    }
   },
@@ -10019,6 +11223,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 2
     }
    }
   },
@@ -10061,6 +11272,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 2
     }
    }
   },
@@ -10103,6 +11321,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 1
     }
    }
   },
@@ -10159,6 +11384,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 1
     }
    }
   },
@@ -10201,6 +11433,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 1
     }
    }
   },
@@ -10243,6 +11482,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 2
     }
    }
   },
@@ -10285,6 +11531,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 2
     }
    }
   },
@@ -10327,6 +11580,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 1
     }
    }
   },
@@ -10398,6 +11658,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 1
     }
    }
   },
@@ -10440,6 +11707,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 1
     }
    }
   },
@@ -10496,6 +11770,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 1
     }
    }
   },
@@ -10552,6 +11833,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 1
     }
    }
   },
@@ -10664,6 +11952,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "EQUAL",
+     "x": 3,
+     "own": 3,
+     "u": 3
     }
    }
   },
@@ -10720,6 +12015,13 @@
      "x": 1,
      "own": 1,
      "u": 1
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "EQUAL",
+     "x": 4,
+     "own": 4,
+     "u": 4
     }
    }
   },
@@ -10804,6 +12106,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "EQUAL",
+     "x": 3,
+     "own": 3,
+     "u": 3
     }
    }
   },
@@ -10860,6 +12169,13 @@
      "x": 1,
      "own": 1,
      "u": 1
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "EQUAL",
+     "x": 4,
+     "own": 4,
+     "u": 4
     }
    }
   },
@@ -10902,6 +12218,13 @@
      "x": 1,
      "own": 1,
      "u": 1
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "EQUAL",
+     "x": 4,
+     "own": 4,
+     "u": 4
     }
    }
   },
@@ -10986,6 +12309,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "EQUAL",
+     "x": 0,
+     "own": 0,
+     "u": 0
     }
    }
   },
@@ -11063,6 +12393,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 2,
+     "own": 2,
+     "u": 1
     }
    }
   },
@@ -11105,6 +12442,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 2,
+     "own": 2,
+     "u": 3
     }
    }
   },
@@ -11161,6 +12505,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 2,
+     "own": 2,
+     "u": 1
     }
    }
   },
@@ -11217,6 +12568,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 3,
+     "own": 3,
+     "u": 5
     }
    }
   },
@@ -11259,6 +12617,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "EQUAL",
+     "x": 3,
+     "own": 3,
+     "u": 3
     }
    }
   },
@@ -11374,6 +12739,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 5,
+     "own": 5,
+     "u": 6
     }
    }
   },
@@ -11444,6 +12816,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "EQUAL",
+     "x": 3,
+     "own": 3,
+     "u": 3
     }
    }
   },
@@ -11500,6 +12879,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 3,
+     "own": 3,
+     "u": 5
     }
    }
   },
@@ -11556,6 +12942,13 @@
      "x": 1,
      "own": 1,
      "u": 1
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "EQUAL",
+     "x": 9,
+     "own": 9,
+     "u": 9
     }
    }
   },
@@ -11598,6 +12991,13 @@
      "x": 1,
      "own": 1,
      "u": 1
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "EQUAL",
+     "x": 9,
+     "own": 9,
+     "u": 9
     }
    }
   },
@@ -11668,6 +13068,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 3,
+     "own": 3,
+     "u": 5
     }
    }
   },
@@ -11724,6 +13131,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "EQUAL",
+     "x": 0,
+     "own": 0,
+     "u": 0
     }
    }
   },
@@ -11766,6 +13180,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 2
     }
    }
   },
@@ -11948,6 +13369,13 @@
      "x": 1,
      "own": 1,
      "u": 1
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "EQUAL",
+     "x": 9,
+     "own": 9,
+     "u": 9
     }
    }
   },
@@ -11990,6 +13418,13 @@
      "x": 1,
      "own": 1,
      "u": 1
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "EQUAL",
+     "x": 9,
+     "own": 9,
+     "u": 9
     }
    }
   },
@@ -12130,6 +13565,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "EQUAL",
+     "x": 0,
+     "own": 0,
+     "u": 0
     }
    }
   },
@@ -12168,6 +13610,13 @@
     },
     "deep": {
      "hash": "991c4cc1f1c1",
+     "outcome": "EQUAL",
+     "x": 0,
+     "own": 0,
+     "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
      "outcome": "EQUAL",
      "x": 0,
      "own": 0,
@@ -12228,6 +13677,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 1
     }
    }
   },
@@ -12284,6 +13740,13 @@
      "x": 1,
      "own": 1,
      "u": 1
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "EQUAL",
+     "x": 9,
+     "own": 9,
+     "u": 9
     }
    }
   },
@@ -12326,6 +13789,13 @@
      "x": 1,
      "own": 1,
      "u": 1
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "EQUAL",
+     "x": 9,
+     "own": 9,
+     "u": 9
     }
    }
   },
@@ -12410,6 +13880,13 @@
      "x": 0,
      "own": 1,
      "u": 1
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 2
     }
    }
   },
@@ -12452,6 +13929,13 @@
      "x": 0,
      "own": 1,
      "u": 1
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 2
     }
    }
   },
@@ -12493,6 +13977,13 @@
      "outcome": "EQUAL",
      "x": 0,
      "own": 1,
+     "u": 1
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
      "u": 1
     }
    }
@@ -12578,6 +14069,13 @@
      "x": 0,
      "own": 1,
      "u": 1
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 1
     }
    }
   },
@@ -12619,6 +14117,13 @@
      "outcome": "EQUAL",
      "x": 0,
      "own": 1,
+     "u": 1
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
      "u": 1
     }
    }
@@ -12662,6 +14167,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 2
     }
    }
   },
@@ -12704,6 +14216,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 2
     }
    }
   },
@@ -12746,6 +14265,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 1
     }
    }
   },
@@ -12788,6 +14314,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 1
     }
    }
   },
@@ -12830,6 +14363,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 1
     }
    }
   },
@@ -12872,6 +14412,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 1
     }
    }
   },
@@ -12942,6 +14489,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 2,
+     "own": 2,
+     "u": 3
     }
    }
   },
@@ -12998,6 +14552,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 2,
+     "own": 2,
+     "u": 3
     }
    }
   },
@@ -13166,6 +14727,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 2,
+     "own": 2,
+     "u": 3
     }
    }
   },
@@ -13222,6 +14790,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 2,
+     "own": 2,
+     "u": 3
     }
    }
   },
@@ -13320,6 +14895,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 2,
+     "own": 2,
+     "u": 3
     }
    }
   },
@@ -13376,6 +14958,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 2,
+     "own": 2,
+     "u": 3
     }
    }
   },
@@ -13516,6 +15105,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 2
     }
    }
   },
@@ -13558,6 +15154,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 2
     }
    }
   },
@@ -13600,6 +15203,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 1
     }
    }
   },
@@ -13656,6 +15266,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 1
     }
    }
   },
@@ -13698,6 +15315,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 1
     }
    }
   },
@@ -13740,6 +15364,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 2
     }
    }
   },
@@ -13782,6 +15413,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 2
     }
    }
   },
@@ -13827,6 +15465,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 2
     }
    }
   },
@@ -13911,6 +15556,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 1
     }
    }
   },
@@ -13967,6 +15619,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 1
     }
    }
   },
@@ -14009,6 +15668,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 1
     }
    }
   },
@@ -14051,6 +15717,13 @@
      "x": 0,
      "own": 0,
      "u": 0
+    },
+    "traps": {
+     "hash": "0f0f1e01e79f",
+     "outcome": "SET_DIFFERS",
+     "x": 0,
+     "own": 0,
+     "u": 1
     }
    }
   }
@@ -14100,7 +15773,7 @@
   "useResourcesForOrientationDetection": false,
   "currentDisplayId": 0,
   "shouldUseCompactResponses": true,
-  "wakeLockTimeout": 86398650,
+  "wakeLockTimeout": 86399534,
   "shutdownOnPowerDisconnect": true,
   "mjpegServerPort": 7810,
   "mjpegScalingFactor": 50,
@@ -14118,6 +15791,7 @@
   "tree": "66a7e582d9ab",
   "deep": "991c4cc1f1c1",
   "windows": "95289c29abe1",
-  "nest": "8b406771b33c"
+  "nest": "8b406771b33c",
+  "traps": "0f0f1e01e79f"
  }
 }
