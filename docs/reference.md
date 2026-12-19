@@ -298,15 +298,15 @@ elements at the default settings (SRV-12, SEL-07). Details: [coverage-report.md]
 Checked on a Compose screen (16 Compose cases and 5 real-world forms, 21 of 21 the same elements in the same order,
 no converter change; [k-summary.md](../audit/device/results/k-summary.md)). What holds there:
 
-- **`testTag` is a `resource-id` only with `testTagsAsResourceId`.** The app sets it once, high in the tree
+- **At the default settings, `testTag` is a `resource-id` only with `testTagsAsResourceId`** (the driver setting `mapTestTagToResourceId`, off by default, does the same from outside: [settings.md](settings.md)). The app sets it once, high in the tree
   (`Modifier.semantics { testTagsAsResourceId = true }`); below it every `testTag` is the `resource-id`, with no package
   prefix (`"tagged_text"`, not `com.app:id/tagged_text`). Without it the tag is not in the page source, so an XPath
   on it finds nothing, and neither does the converted `resourceId(...)`.
 - **A Button is not an `android.widget.Button` with a text.** A clickable `Row` or a `Button` is one clickable
   `android.view.View` node (text `""`, the `testTag` as `resource-id`); the `Text` inside is a `TextView` node below
   it, and a `Button` adds an empty `android.widget.Button` node next to that `TextView`, not above it.
-  `//android.widget.Button[@text="OK"]` and `//android.widget.Button//android.widget.TextView` therefore find
-  nothing on Compose, with the XPath and with the converted `UiSelector` alike. Use the `TextView` (`@text`) or the
+  The `Button` node's text is empty (K09), so `//android.widget.Button[@text="OK"]` finds nothing on Compose, and
+  `//android.widget.Button//android.widget.TextView` finds nothing with the XPath and with the converted `UiSelector` alike (K12). Use the `TextView` (`@text`) or the
   `testTag`. The text of a merged `Row` stays on its children (`First`, `Second`), never joined on the `Row`.
 - **`contentDescription` is `content-desc`** on any node (a `Box` is an `android.view.View`); a `Text` keeps both its
   text and its description.

@@ -35,7 +35,7 @@ import androidx.compose.ui.unit.dp
 // builds its accessibility nodes itself, so the attributes come from semantics, not from LabActivity's delegate.
 //   tagged     testTagsAsResourceId = true: every testTag below is a resource-id
 //   untagged   no testTagsAsResourceId: the same testTag is not reported
-//   lazy       LazyColumn of 40 rows, 4 fit on the screen; every row has testTag "item" (a repeated id)
+//   lazy       LazyColumn of 40 rows, 4 in full and a fifth cut by the list are in view; every row has testTag "item" (a repeated id)
 //   scrolled   a scrollable Column of 10 texts in a box that shows 2: the rest lies outside the visible area
 // Start: am start -S -n io.github.domovou69.locatorlab/.ComposeActivity
 // Ready when logcat has "LocatorLab: ready compose".

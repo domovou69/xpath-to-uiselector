@@ -275,8 +275,8 @@
     "fp": []
    }
   },
-  "R01|compose": {
-   "case": "R01",
+  "KR01|compose": {
+   "case": "KR01",
    "screen": "compose",
    "expect": "exact",
    "outcome": "EQUAL",
@@ -303,8 +303,8 @@
     ]
    }
   },
-  "R02|compose": {
-   "case": "R02",
+  "KR02|compose": {
+   "case": "KR02",
    "screen": "compose",
    "expect": "exact",
    "outcome": "EQUAL",
@@ -331,8 +331,8 @@
     ]
    }
   },
-  "R03|compose": {
-   "case": "R03",
+  "KR03|compose": {
+   "case": "KR03",
    "screen": "compose",
    "expect": "exact",
    "outcome": "EQUAL",
@@ -351,8 +351,8 @@
     ]
    }
   },
-  "R04|compose": {
-   "case": "R04",
+  "KR04|compose": {
+   "case": "KR04",
    "screen": "compose",
    "expect": "close",
    "outcome": "EQUAL",
@@ -379,8 +379,8 @@
     ]
    }
   },
-  "R05|compose": {
-   "case": "R05",
+  "KR05|compose": {
+   "case": "KR05",
    "screen": "compose",
    "expect": "exact",
    "outcome": "EQUAL",

@@ -24,11 +24,11 @@ Verdicts: CONFIRMED 21.
 | K11 | close | 1/1 | CONFIRMED |
 | K12 | close | 0/0 | CONFIRMED (empty by design) |
 | K13 | exact | 2/2 | CONFIRMED |
+| K14 | exact | 0/0 | CONFIRMED (empty by design) |
 | K15 | exact | 1/1 | CONFIRMED |
 | K16 | exact | 3/3 | CONFIRMED |
-| K14 | exact | 0/0 | CONFIRMED (empty by design) |
-| R01 | exact | 5/5 | CONFIRMED |
-| R02 | exact | 5/5 | CONFIRMED |
-| R03 | exact | 1/1 | CONFIRMED |
-| R04 | close | 5/5 | CONFIRMED |
-| R05 | exact | 1/1 | CONFIRMED |
+| KR01 | exact | 5/5 | CONFIRMED |
+| KR02 | exact | 5/5 | CONFIRMED |
+| KR03 | exact | 1/1 | CONFIRMED |
+| KR04 | close | 5/5 | CONFIRMED |
+| KR05 | exact | 1/1 | CONFIRMED |

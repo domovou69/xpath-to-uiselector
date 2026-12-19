@@ -89,9 +89,9 @@ guess the hierarchy.
   edit. Escape the quotes for the source language (`\"` in Java, Kotlin, C#; none inside single-quoted Python/JS).
 - Never apply STEP 3 candidates without the user's explicit agreement.
 
-If the app is Jetpack Compose, add one line: an XPath that matches nothing on a View screen may match nothing on Compose
-either (a `testTag` is a `resource-id` only with `testTagsAsResourceId`; `android.widget.Button` has no text there). The
-converted `UiSelector` finds what the XPath finds, no more (`references/uiselector-rules.md`, Device facts).
+If the app is Jetpack Compose, add one line: an XPath written for View screens may find nothing on Compose (a `testTag` is a
+`resource-id` only with `testTagsAsResourceId`; an `android.widget.Button` node has no text there). The converted
+`UiSelector` finds the same elements as the XPath, no more (`references/uiselector-rules.md`, Device facts).
 
 Remind the user once: the conversions are exact for the **default** UiAutomator2 settings; `enforceXPath1`,
 `allowInvisibleElements`, `ignoreUnimportantViews`, `enableMultiWindows` or `snapshotMaxDepth` change what XPath sees
