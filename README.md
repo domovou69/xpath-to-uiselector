@@ -99,6 +99,7 @@ write them yet. XPath locators are not affected.
 - [Reference](docs/reference.md): examples per language, every conversion rule, flags, JSON report, library API
 - [Changelog](CHANGELOG.md): from 2.0.0; earlier versions are in the GitHub releases
 - [How it works](docs/how-it-works.md): diagrams of the converter, how it was checked, and the quarterly upstream watch
+- [Workflow](docs/workflow.md): how the project is kept correct when Appium changes, what each check proves, where the rules live
 - [Results](docs/results.md): scores, versions checked, the [coverage report](audit/coverage-report.md)
 - [Claude Code skill](.claude/skills/xpath-to-uiselector/SKILL.md): runs the converter and reviews the skips
 - [Article](https://dev.to/mikhail_yesipchuk/xpath-to-android-uiselector-can-claude-55-replace-a-converter-g75) on dev.to: the converter and Claude 5.5 against it ([source](docs/articles/README.md))
