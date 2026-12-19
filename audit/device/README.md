@@ -8,9 +8,10 @@ explained in [docs/how-it-works.md](../../docs/how-it-works.md#terms).
 | File | What |
 | --- | --- |
 | [LocatorLab/](LocatorLab/) | Android app. One activity renders a screen from JSON; every node is a generic view whose accessibility node carries the class name, resource id, text, content-desc, package, the booleans and a range value from JSON, so any locator's values render without a rebuild |
-| [screens.js](screens.js) | Edge-case screens: `attrs`, `tree`, `deep`, `windows`, `nest`; and `compose`, the Jetpack Compose screen (built by `ComposeActivity`, not from JSON), which only the K cases use |
+| [screens.js](screens.js) | Edge-case screens: `attrs`, `tree`, `deep`, `windows`, `nest`, `traps` (near misses for the mutants); and `compose`, the Jetpack Compose screen (built by `ComposeActivity`, not from JSON), which only the K cases use |
+| [mutants.js](mutants.js) | The mutant kinds shared by `run.js --mutants` and `fuzz.js --mutants`, and `DECISIONS`: the surviving S mutants recorded as equivalent or deferred, with the reason |
 | [compose-forms.js](compose-forms.js) | Five real-world forms for the Compose screen (`--compose`), converted by the converter, not written by hand |
-| [run.js](run.js) | The edge-case runner: every case on every screen, `findElements` by XPath and by `UiSelector`, lists compared by fingerprint and order |
+| [run.js](run.js) | The edge-case runner: every case on every screen, `findElements` by XPath and by `UiSelector`, lists compared by fingerprint and order; `--mutants`: the mutants of every exact and close case on every screen |
 | [fuzz-screens.js](fuzz-screens.js) | Real-world fuzz screens: a cell of targets and near misses per converted real-world literal, built from its XPath; 5 screens per batch, seeded; matrix cells that break every tested condition every way |
 | [fuzz.js](fuzz.js) | The real-world fuzz runner: every converted literal on every screen of its batch (`--rare`: rare forms on more seeds, `--matrix`: its matrix screen), `--mutants` (wrong UiSelectors that the screens must catch), verdicts by XPath and by form, R and C |
 | [spike.js](spike.js) | The stage 3 spike: does the server report the accessibility-node values in the page source and to `UiSelector` |
@@ -30,6 +31,7 @@ export ANDROID_HOME=~/Library/Android/sdk JAVA_HOME="/Applications/Android Studi
 adb install -r audit/device/LocatorLab/app/build/outputs/apk/debug/app-debug.apk
 npm run appium &          # local Appium 4.0.1 + uiautomator2 driver 10.1.0 (devDependencies)
 npm run oracle            # or: node audit/device/run.js --resume | --only A01,E01 | --screens tree | --summary
+node audit/device/run.js --mutants --resume --out appium4   # S mutants → results/s-mutants-appium4.json, a section in s-summary-appium4.md
 npm run oracle:fuzz       # or: node audit/device/fuzz.js --resume [--rare | --matrix] [--mutants] | --batch 0,1 | --only <key> | --generate | --summary
 ```
 
@@ -74,6 +76,20 @@ source has).
 Fingerprint of an element: `class|resource-id|text|content-desc|bounds`. Every node of a LocatorLab
 screen has its own bounds, except a node and a child that fills it; the boxes of the deep chain get
 their own resource ids for that reason.
+
+## Findings of the S mutant run (2026-12-19)
+
+- 507 mutants of the 132 exact and close S cases ([mutants.js](mutants.js): the 19 kinds of the R fuzz and 11 for S
+  constructs such as `instance − 1`, a dropped container, a dropped `(?-s:)`). On the five old screens 239 survived:
+  near misses were missing (a value with more text after it or in another case, a subclass whose name ends like the
+  class, such as `CheckedTextView` or `ExpandableListView`). The `traps` screen kills all of those that a real app
+  can tell apart: 458 killed, 46 equivalent, 3 deferred ([s-summary-appium4.md](results/s-summary-appium4.md#mutants)).
+- No converter error: no survivor was a better conversion than the case's own.
+- H11 (`matches(@text,"Line 1.Line 2")`) found nothing on any screen before; on `traps` it finds `Line 1xLine 2` and
+  `Line 1\rLine 2` on both sides (XP-03: the XPath dot takes `\r` under `UNIX_LINES`).
+- An outer `instance(n)` with a `childSelector` starts at the n-th container; when that one holds no match, the search
+  goes on to the next containers (SEL-14), so `instance(0)` and `instance(1)` can find the same element. The trap for
+  E13 nests a `ListView` inside the first one.
 
 ## Findings on Jetpack Compose (2026-12-19)
 

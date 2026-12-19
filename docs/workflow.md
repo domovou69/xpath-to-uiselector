@@ -107,17 +107,17 @@ README is the npm page, so a README change reaches npm only with the next releas
 | `npm test` | CI | every PR | how a literal is read and written back in each language, the scanner, `--write` |
 | `npm run spec:check` | CI | every PR | every rule row in `reference/` is cited by at least one S case |
 | Playground parity | CI | every PR | the online converter gives the library's output |
-| S cases (about 170) | emulator | after a stack or converter change | XPath and UiSelector return the same elements in the same order on five trap screens |
+| S cases (about 170) | emulator | after a stack or converter change | XPath and UiSelector return the same elements in the same order on six trap screens |
 | K cases (16) and 5 real-world forms (Compose) | emulator | the same run (`npm run oracle:compose`, about 2 minutes) | XPath and UiSelector return the same elements on the Jetpack Compose screen; the S cases cannot show it, they are written for View screens |
 | Skip probes | emulator | the same run | a skipped form that now agrees with the XPath is reported as a new capability |
 | R fuzz (1170 real XPaths) | emulator | the same run | each real-world form on screens built from itself: targets, near misses, position n+1 |
-| Mutants (18 kinds, on the R fuzz screens) | emulator | the same run | the screens can tell a wrong conversion from a right one: a matching count alone is not proof; per S case this is not done yet |
+| Mutants (19 kinds on the R fuzz screens, 30 per S case) | emulator | the same run (`run.js --mutants --resume`, about 2 minutes) | the screens can tell a wrong conversion from a right one: a matching count alone is not proof. S cases: 458 of 461 scored mutants killed, 46 equivalent; `npm run spec:check` fails on a mutant with no run on the current screens and on a survivor with no recorded decision |
 | Offline corpus | local | after a converter change | how many of the 1884 real literals convert, by form |
 
-The five S screens (`audit/device/screens.js`): `attrs` (near misses: case, `""` against null, the Kelvin sign,
+The six S screens (`audit/device/screens.js`): `attrs` (near misses: case, `""` against null, the Kelvin sign,
 a range widget), `tree` (duplicates at several depths, nested matches), `deep` (a 100-level chain across the
 70-level source limit), `windows` (a popup window and a toast), `nest` (several containers, matches before, between and
-after them). Every case runs on every screen, so each screen is also a trap for the others.
+after them), `traps` (near misses that kill the S mutants no other screen tells apart). Every case runs on every screen, so each screen is also a trap for the others.
 
 ## What gets converted
 

@@ -190,7 +190,7 @@ compare element lists by attribute fingerprint and order. Outcomes `EQUAL`, `SET
   batch, ≈500 locators): ≈1–2 h in the background, replaces the iOS mini-WDA fuzz. Done in 4b
   ([summary](audit/device/results/r-fuzz-summary.md)): batches of ≈143 (a screen must fit one 128 KB
   `am start` argument), 40 screens, 33 min; reported by XPath form as well as by count; forms with at most 2
-  XPaths ran on 3 more seeds. Mutants (18 kinds of wrong UiSelector) showed the random traps caught only 62 %, so
+  XPaths ran on 3 more seeds. Mutants (19 kinds of wrong UiSelector) showed the random traps caught only 62 %, so
   every item also ran on a matrix screen that breaks every tested condition every way: 99.5 % of the mutants
   killed (the 9 survivors are equivalent on those screens), still 0 WRONG. The mutants also found that
   `textMatches` / `descriptionMatches` compile with DOTALL: `matches()` without `s` now emits `(?-s:…)` (H11).
@@ -248,7 +248,7 @@ Gaps found after 2.0.0 by an audit of the project (no code). Versions are the ne
 | --- | --- | --- | --- |
 | A1 | done | Node 26 in the CI matrix next to 20, 22 and 24 (`engines` stays `>=20`) | `npm test`, `npm run spec:check` and `node site/test.js` pass on Node 26.13.1 locally; CI green on 20, 22, 24, 26 (PR #47) |
 | A2 | done | Jetpack Compose screen in LocatorLab and its own edge cases (series K): `testTag` with and without `testTagsAsResourceId`, merged semantics, `android.view.View` and null class, `contentDescription`, `LazyColumn`, a `Text` inside a `Button`, an item scrolled out of view | `ComposeActivity` (Compose BOM 2026.09.00, UI 1.12.1; BOM 2026.12.00 needs compileSdk 37.1), 16 K cases and 5 real-world forms on the Compose screen: 21 of 21 the same elements in the same order, no converter change; rules in [reference.md](docs/reference.md#jetpack-compose) and the skill ([k-summary.md](audit/device/results/k-summary.md)) |
-| B | todo | A mutant check per S case (reuse `MUTANTS` of `audit/device/fuzz.js`), two device runs | |
+| B | done | A mutant check per S case (reuse `MUTANTS` of `audit/device/fuzz.js`), two device runs | `audit/device/mutants.js` (the 19 fuzz kinds and 11 for S constructs), `run.js --mutants`: 507 mutants of 132 exact and close cases. Run 1: 268 killed, 239 survived. A sixth S screen `traps` (5.9 KB): 458 killed (99.3 % of the scored), 46 equivalent and 3 deferred (C07 `@package`), each with its reason in `DECISIONS`; `spec:check` keeps it so. Full S re-run: verdicts unchanged except H11 (VACUOUS → CONFIRMED). No converter change ([s-summary-appium4.md](audit/device/results/s-summary-appium4.md#mutants)) |
 
 ## Coverage of skipped forms (2026-10-21)
 

@@ -133,7 +133,7 @@ warnings are close matches unless the XPath and the `UiSelector` were EQUAL on e
 A check that passes everything proves nothing, so the screens were tested too. A **mutant** is a wrong `UiSelector`
 made from an exact item's own, the kind of mistake a converter makes: `text("x")` → `textStartsWith("x")`, a
 criterion dropped, `instance` off by one, an unescaped regex, `(?s)` dropped, `(?i)` added, `className` →
-`classNameMatches`, and 11 more (18 kinds, up to 150 items each). A mutant is killed when its result differs from
+`classNameMatches`, and 11 more (19 kinds, up to 150 items each). A mutant is killed when its result differs from
 the XPath's.
 
 On the random screens only 62.4 % were killed, so every item also got a **matrix screen**: a cell that breaks every
