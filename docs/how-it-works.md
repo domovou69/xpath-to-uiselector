@@ -4,6 +4,8 @@ Three pictures: what the converter does with your files, how its rules were buil
 notices when a new Appium driver changes something the rules depend on. The terms used in the audit files are
 listed at the end.
 
+How the project is maintained over time (watch, analyse, check, review, release): [workflow.md](workflow.md).
+
 ## 1. What the converter does
 
 ```mermaid
