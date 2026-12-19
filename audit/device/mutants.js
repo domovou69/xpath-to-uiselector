@@ -123,10 +123,74 @@ function mutantState(doc, m, screens) {
   return screens.every(on) ? { state: 'survived', r } : { state: 'not run' };
 }
 
+// the reasons, shared by the entries below
+const EQ = {
+  noLT: 'a resource id, class name or package name holds no line terminator, so (?s) changes nothing',
+  dotdot: '(?s).*.* is (?s).*',
+  look: 'the text equals "OK", which always contains "O": the lookahead adds nothing',
+  dgrp: 'every . of the regex is inside a (?s:…) group and it has no $, so UNIX_LINES changes nothing',
+  iAlready: 'every letter of the regex is already case-insensitive ((?i), (?i-s:…) or a class such as [aA])',
+  c28: 'className("android.widget.ImageButton") already fixes the class: classNameMatches(".*Button.*") adds nothing',
+  iClass: 'no class differs from these class names only by case',
+  dotPkg: 'an unescaped . in a dotted Java or resource name matches another character only in names no app has',
+  bracket: '] outside a character class is a literal in Java regex: the same regex',
+};
+const DEF = {
+  pkg: "LocatorLab cannot set a node's package (the framework overwrites it): no screen can hold another package",
+};
+
 // Survivors of the S mutant run that no screen element can or should kill, by `case|kind`:
 //   equivalent  the mutant selects the same elements as the case on any screen a real app can show (the reason)
 //   deferred    a trap is possible but not added; docs/known-issues.md has the row
 // `npm run spec:check` fails on a survivor with no entry here and on an entry whose mutant is not a survivor.
-const DECISIONS = {};
+const DECISIONS = {
+  'A05|plain → unescaped regex': { equivalent: EQ.dotPkg },
+  'A21|ends → contains': { equivalent: EQ.dotdot },
+  'A22|(?s) dropped': { equivalent: EQ.noLT },
+  'A27|(?s) dropped': { equivalent: EQ.noLT },
+  'C05|(?s) dropped': { equivalent: EQ.noLT },
+  'C06|(?s) dropped': { equivalent: EQ.noLT },
+  'C07|regex unescaped': { deferred: DEF.pkg },
+  'C07|(?s) dropped': { equivalent: EQ.noLT },
+  'C07|(?i) added': { deferred: DEF.pkg },
+  'C07|starts → contains': { deferred: DEF.pkg },
+  'C23|regex unescaped': { equivalent: EQ.dotPkg },
+  'C23|(?s) dropped': { equivalent: EQ.noLT },
+  'C23|(?i) added': { equivalent: EQ.iClass },
+  'C24|(?s) dropped': { equivalent: EQ.noLT },
+  'C24|(?i) added': { equivalent: EQ.iClass },
+  'C25|(?i) added': { equivalent: EQ.iClass },
+  'C26|regex unescaped': { equivalent: EQ.dotPkg },
+  'C26|(?i) added': { equivalent: EQ.iClass },
+  'C27|regex unescaped': { equivalent: EQ.dotPkg },
+  'C27|(?i) added': { equivalent: EQ.iClass },
+  'C28|last criterion dropped': { equivalent: EQ.c28 },
+  'C28|(?s) dropped': { equivalent: EQ.noLT },
+  'C28|(?i) added': { equivalent: EQ.c28 },
+  'C29|(?s) dropped': { equivalent: EQ.noLT },
+  'C30|(?s) dropped': { equivalent: EQ.noLT },
+  'C30|(?i) added': { equivalent: EQ.iAlready },
+  'C31|(?s) dropped': { equivalent: EQ.noLT },
+  'C32|(?s) dropped': { equivalent: EQ.noLT },
+  'D06|lookahead dropped': { equivalent: EQ.look },
+  'F03|plain → unescaped regex': { equivalent: EQ.dotPkg },
+  'G04|plain → unescaped regex': { equivalent: EQ.bracket },
+  'H15|(?i) added': { equivalent: EQ.iAlready },
+  'H02|(?i) added': { equivalent: EQ.iAlready },
+  'H05|(?i) added': { equivalent: EQ.iAlready },
+  'H06|(?i) added': { equivalent: EQ.iAlready },
+  'H13|(?i) added': { equivalent: EQ.iAlready },
+  'H12|(?d) dropped': { equivalent: EQ.dgrp },
+  'L06|(?i) added': { equivalent: EQ.iAlready },
+  'X02|regex unescaped': { equivalent: EQ.dotPkg },
+  'X02|(?i) added': { equivalent: EQ.iClass },
+  'X05|regex unescaped': { equivalent: EQ.dotPkg },
+  'X07|regex unescaped': { equivalent: EQ.dotPkg },
+  'X07|(?i) added': { equivalent: EQ.iClass },
+  'X08|regex unescaped': { equivalent: EQ.dotPkg },
+  'X08|(?i) added': { equivalent: EQ.iClass },
+  'X09|regex unescaped': { equivalent: EQ.dotPkg },
+  'X09|(?i) added': { equivalent: EQ.iClass },
+};
 
 module.exports = { MUTANTS, FUZZ_KINDS, mutantsOf, caseMutants, screenHash, mutantState, DECISIONS };
