@@ -83,7 +83,7 @@ update the "Future of `UiSelector`" note in the README. Close the issue.
 For changed files:
 
 Read the changed files against the rows in "Cited by". If a rule may have changed, re-run the edge cases
-(`npm run oracle`) and the real-world fuzz (`npm run oracle:fuzz`) on the emulator with the new versions ([audit/device/README.md](../device/README.md)). When the converter still
+(`npm run oracle`), the Compose cases (`npm run oracle:compose`) and the real-world fuzz (`npm run oracle:fuzz`) on the emulator with the new versions ([audit/device/README.md](../device/README.md)). When the converter still
 behaves the same, update `checked` in `audit/upstream.json` first through a PR, then
 [docs/environment.md](../../docs/environment.md), docs/results.md, the "Checked with" list in the root README.md and the devDependencies. Close the
 issue. If `checked` is not updated, the next quarter reports the same range again (one issue per set of latest

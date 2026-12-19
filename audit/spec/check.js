@@ -9,7 +9,7 @@
 //     reject (lib/uiselector.js); a close case has no warning; a skip no reason.
 const { readdirSync, readFileSync } = require('fs');
 const { join } = require('path');
-const { CASES } = require('./cases');
+const { CASES, K_CASES } = require('./cases');
 const { parseUiSelector } = require('../../lib/uiselector');
 
 const REF_DIR = join(__dirname, '..', '..', 'reference');
@@ -32,7 +32,7 @@ function check() {
   const cited = new Set();
   const seen = new Set();
 
-  for (const c of CASES) {
+  for (const c of [...CASES, ...K_CASES]) {
     const where = `${c.id} ${c.xpath}`;
     if (!/^[A-Z]\d{2}$/.test(c.id)) problems.push(`${where}: id must look like A01`);
     if (seen.has(c.id)) problems.push(`${where}: duplicate id`);
@@ -62,7 +62,7 @@ function check() {
   const count = kind => CASES.filter(c => c.expect === kind).length;
   return {
     problems,
-    summary: `${CASES.length} S cases (${count('exact')} exact, ${count('close')} close, ${count('skip')} skip), ${ids.size} reference rows, all cited`,
+    summary: `${CASES.length} S cases (${count('exact')} exact, ${count('close')} close, ${count('skip')} skip) and ${K_CASES.length} K cases (Compose), ${ids.size} reference rows, all cited`,
   };
 }
 

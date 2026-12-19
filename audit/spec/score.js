@@ -11,7 +11,7 @@
 //   GAP           skipped where exact or close is expected
 // S = 100 × (CORRECT + CORRECT-SKIP + 0.5 × DRIFT) / cases. Exit 1 on any WRONG
 // or GAP: the expected UiSelectors were proven on the device (stage 3).
-const { CASES } = require('./cases');
+const { CASES, K_CASES } = require('./cases');
 const { convertXpathToUiSelector } = require('../../lib/converter');
 const STATUS = require('../../lib/status');
 
@@ -57,8 +57,17 @@ if (require.main === module) {
   const cats = Object.entries(byCategory).map(([k, v]) => `${k} ${Math.round((100 * v.ok) / v.cases)}`).join(', ');
   console.log(`\n${Object.entries(totals).map(([k, v]) => `${k} ${v}`).join(', ')}`);
   console.log(`S = ${s.toFixed(1)} (${rows.length} cases); per category: ${cats}`);
-  if (totals.WRONG || totals.GAP) {
-    console.error(`\n✗ ${totals.WRONG} WRONG, ${totals.GAP} GAP`);
+  // the K cases (Compose) are scored on their own: their expected UiSelectors were proven on the Compose screen
+  const k = score(K_CASES);
+  for (const r of k.rows.filter(r => !r.verdict.startsWith('CORRECT'))) {
+    console.log(`${r.verdict.padEnd(12)} ${r.c.id} ${r.c.xpath}`);
+    console.log(`             expect: ${r.c.expect} ${r.c.uiselector}`);
+    console.log(`             got:    ${r.res.status} ${r.res.status === STATUS.SUCCESS ? r.res.locator : r.res.reason}${r.res.warning ? ` ! ${r.res.warning}` : ''}`);
+  }
+  console.log(`K = ${k.s.toFixed(1)} (${k.rows.length} Compose cases)`);
+  const bad = totals.WRONG + totals.GAP + k.totals.WRONG + k.totals.GAP;
+  if (bad) {
+    console.error(`\n✗ ${totals.WRONG + k.totals.WRONG} WRONG, ${totals.GAP + k.totals.GAP} GAP`);
     process.exit(1);
   }
   console.log('✅ 0 WRONG, 0 GAP');

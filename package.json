@@ -48,6 +48,7 @@
     "prepublishOnly": "npm test",
     "appium": "appium --port 4723",
     "oracle": "node audit/device/run.js",
+    "oracle:compose": "node audit/device/run.js --compose",
     "oracle:fuzz": "node audit/device/fuzz.js"
   },
   "files": [

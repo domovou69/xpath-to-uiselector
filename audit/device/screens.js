@@ -119,4 +119,7 @@ const nest = {
 
 const SCREENS = [attrs, tree, deep, windows, nest];
 
-module.exports = { SCREENS };
+// The Compose screen is not JSON: ComposeActivity.kt builds it. Only the K cases run on it (audit/spec/cases.js).
+const COMPOSE = { name: 'compose', activity: '.ComposeActivity' };
+
+module.exports = { SCREENS, COMPOSE };

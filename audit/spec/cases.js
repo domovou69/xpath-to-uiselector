@@ -297,4 +297,54 @@ const CASES = [
     `${U}.className("android.widget.Button").text("OK").checked(false).index(0)`, ['SRV-22', 'SRV-24']),
 ];
 
-module.exports = { CASES };
+// K: Jetpack Compose (series K). They run only on the Compose screen (audit/device/LocatorLab ComposeActivity, the
+// `compose` screen of audit/device/screens.js), never on the S screens: those are View screens, so an S case gives
+// 0 / 0 on a Compose screen, which proves nothing. Each case is chosen from one Compose behaviour, found in the page
+// source of that screen. `empty: true` = both sides are expected to find nothing; the case then proves that
+// the element is not in the page source, and another case of the series shows the element exists.
+//   - testTag is a resource-id only below a `testTagsAsResourceId = true` node; otherwise it is not reported
+//   - a clickable Row and a Button become an `android.view.View` node (clickable, text "") with the Text children
+//     below it as `android.widget.TextView`; a Button also adds an empty `android.widget.Button` child next to them
+//   - a Box with a contentDescription is an `android.view.View` with content-desc; a Text with one has both
+//   - LazyColumn composes only the rows near the viewport; a scrollable Column lists only what is in view
+const k = (c, empty) => ({ ...c, screen: 'compose', ...(empty ? { empty: true } : {}) });
+const K_CASES = [
+  k(exact('K01', '//*[@resource-id="tagged_text"]', `${U}.resourceId("tagged_text")`, ['SEL-01', 'SRV-07'],
+    'testTag below testTagsAsResourceId = true is the resource-id, with no package prefix')),
+  k(exact('K02', '//*[@resource-id="untagged_text"]', `${U}.resourceId("untagged_text")`, ['SEL-01', 'SRV-07'],
+    'the same testTag without testTagsAsResourceId is not reported: both sides find nothing (K03 finds the element)'), true),
+  k(exact('K03', '//*[@text="Untagged text"]', `${U}.text("Untagged text")`, ['SEL-01', 'SRV-05'],
+    'the element of K02, found by its text')),
+  k(close('K04', '//android.view.View[@resource-id="merged_row"]', `${U}.className("android.view.View").resourceId("merged_row")`, ['SRV-03', 'SRV-07'],
+    'elements with no class name also appear as android.view.View in the page source')),
+  k(close('K05', '//*[@resource-id="merged_row"]//*[@text="Second"]',
+    `${U}.resourceId("merged_row").childSelector(${U}.text("Second"))`, ['SEL-11', 'SRV-31'],
+    'findElements returns at most one match per container')),
+  k(exact('K06', '//*[@content-desc="Compose icon"]', `${U}.description("Compose icon")`, ['SEL-01', 'SRV-08'],
+    'a Box with semantics { contentDescription }: an android.view.View')),
+  k(exact('K07', '//android.widget.TextView[@content-desc="Label description"]',
+    `${U}.className("android.widget.TextView").description("Label description")`, ['SEL-01', 'SRV-08'],
+    'a Text with a contentDescription keeps its text and its class')),
+  k(exact('K08', '//android.widget.TextView[@text="Press"]', `${U}.className("android.widget.TextView").text("Press")`, ['SEL-01', 'SRV-03'],
+    'the Text of a Button is a TextView node of its own; two buttons, two matches in screen order')),
+  k(exact('K09', '//android.widget.Button', `${U}.className("android.widget.Button")`, ['SEL-01', 'SRV-03', 'SRV-32'],
+    'the Button class is an empty child node next to the Text, not the clickable node')),
+  k(exact('K10', '(//*[@resource-id="item"])[5]', `${U}.resourceId("item").instance(4)`, ['SEL-10', 'SRV-31', 'XP-08'],
+    'fifth LazyColumn row, partly clipped by the list: counted by both sides')),
+  k(close('K11', '//*[@resource-id="tagged_button"]//android.widget.TextView',
+    `${U}.resourceId("tagged_button").childSelector(${U}.className("android.widget.TextView"))`, ['SEL-11', 'SRV-31'],
+    'findElements returns at most one match per container')),
+  k(close('K12', '//android.widget.Button//android.widget.TextView',
+    `${U}.className("android.widget.Button").childSelector(${U}.className("android.widget.TextView"))`, ['SEL-11', 'SRV-31'],
+    'findElements returns at most one match per container'), true),
+  k(exact('K13', '//*[@resource-id="hidden_text"]', `${U}.resourceId("hidden_text")`, ['SEL-07', 'SRV-12', 'SRV-07'],
+    'ten Texts in a Column that shows two: only the two in view are in the page source')),
+  k(exact('K14', '//*[@text="Item 20"]', `${U}.text("Item 20")`, ['SEL-07', 'SRV-12', 'SEL-01'],
+    'a LazyColumn row that is not composed yet: neither side finds it'), true),
+  k(exact('K15', '//android.widget.TextView[@text="Second"][@index="1"]', `${U}.className("android.widget.TextView").text("Second").index(1)`, ['SEL-09', 'SRV-10'],
+    'index is the position among the parent\'s children; the virtual nodes of Compose count like views')),
+  k(exact('K16', '//*[@clickable="true"][@focusable="true"]', `${U}.clickable(true).focusable(true)`, ['SEL-04', 'SRV-09'],
+    'clickable Row and Buttons are clickable and focusable; three nodes, all of class android.view.View')),
+];
+
+module.exports = { CASES, K_CASES };

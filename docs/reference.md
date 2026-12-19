@@ -293,6 +293,31 @@ Two XPath gaps, both documented, not failures: XPath finds nothing below level 7
 deep screens; and the XPath also finds a toast while it is in the page source (SRV-13). Neither finds invisible
 elements at the default settings (SRV-12, SEL-07). Details: [coverage-report.md](../audit/coverage-report.md).
 
+## Jetpack Compose
+
+Checked on a Compose screen (16 Compose cases and 5 real-world forms, 21 of 21 the same elements in the same order,
+no converter change; [k-summary.md](../audit/device/results/k-summary.md)). What holds there:
+
+- **At the default settings, `testTag` is a `resource-id` only with `testTagsAsResourceId`** (the driver setting `mapTestTagToResourceId`, off by default, does the same from outside: [settings.md](settings.md)). The app sets it once, high in the tree
+  (`Modifier.semantics { testTagsAsResourceId = true }`); below it every `testTag` is the `resource-id`, with no package
+  prefix (`"tagged_text"`, not `com.app:id/tagged_text`). Without it the tag is not in the page source, so an XPath
+  on it finds nothing, and neither does the converted `resourceId(...)`.
+- **A Button is not an `android.widget.Button` with a text.** A clickable `Row` or a `Button` is one clickable
+  `android.view.View` node (text `""`, the `testTag` as `resource-id`); the `Text` inside is a `TextView` node below
+  it, and a `Button` adds an empty `android.widget.Button` node next to that `TextView`, not above it.
+  The `Button` node's text is empty (K09), so `//android.widget.Button[@text="OK"]` finds nothing on Compose, and
+  `//android.widget.Button//android.widget.TextView` finds nothing with the XPath and with the converted `UiSelector` alike (K12). Use the `TextView` (`@text`) or the
+  `testTag`. The text of a merged `Row` stays on its children (`First`, `Second`), never joined on the `Row`.
+- **`contentDescription` is `content-desc`** on any node (a `Box` is an `android.view.View`); a `Text` keeps both its
+  text and its description.
+- **Only what is composed and in view is in the page source.** A `LazyColumn` composes the rows near the viewport; a
+  scrollable `Column` lists only the texts inside it that are in view. A row that is not composed (`Item 20`) or a text
+  scrolled out of the box is found by neither side. A row cut by the list is still listed and counted
+  (`(//*[@resource-id="item"])[5]` and `instance(4)` agree).
+- **No node has a null class here**, so `android.view.View` converts (close, warned) but both sides agree.
+- Repeated `testTag`s (list rows) behave like repeated ids on Views: `findElements` returns all of them in screen order,
+  and `//*[@resource-id="item"]//android.widget.TextView` gives one `TextView` per row on both sides.
+
 ## Limits
 
 - **Default driver settings only.** `enforceXPath1`, `allowInvisibleElements`, `ignoreUnimportantViews`,
