@@ -8,6 +8,7 @@
 //   windows  a second window (PopupWindow) and a toast
 //   nest     several containers of one class (one without matches, one nested in another), matches before,
 //            between and after them; null vs. "" for text and content-desc, ids, a range widget
+//   traps    near misses that kill the mutants of the S cases no other screen tells apart (run.js --mutants)
 'use strict';
 
 const P = 'com.example.app:id/';
@@ -117,7 +118,59 @@ const nest = {
   ]),
 };
 
-const SCREENS = [attrs, tree, deep, windows, nest];
+// Traps for the mutants of the S cases (audit/device/mutants.js, run.js --mutants): elements that tell a wrong
+// conversion from the right one where no other screen does. Each element is close to a case's target but not it:
+// the same value with more text after it or in another case, a subclass whose name ends like the class
+// (CheckedTextView, ExpandableListView, MaterialButton), a lower-case package segment that a case-insensitive class
+// regex would match, a container holding its match in another way. The order matters: the cases with instance(n),
+// [1] or @index read the first element of a kind, so the traps of those come first or at index 0 of their row.
+const CTV = 'android.widget.CheckedTextView';
+const CHIP = 'com.example.app.buttons.Chip';
+const MBTN = 'com.google.android.material.button.MaterialButton';
+const traps = {
+  name: 'traps',
+  root: box([
+    // C31: a lower-case "button" class before the buttons; E02, C29: "Add more" and "add" before the first "Add"
+    row(n(CHIP, 'Chip'), BTN('Add more'), BTN('add'), n('com.example.app.ButtonBar', 'Bar')),
+    // B15, A03, A25: a CheckedTextView first (index 0), then two TextViews; C29: the chip with the text "Add"
+    row(n(CTV, 'Total'), n(CHIP, 'Add'), TV('Plain'), TV('Text')),
+    // O01, D01, D02: an element at index 0 for each wrong form of Button + "OK"
+    row(BTN('OK!', { b: { clickable: true } }), TV('Sign in!'), TV('Sign In'), TV('Deep marker 2')),
+    row(BTN('ok', { b: { clickable: true } }), TV('deep marker'), TV('Hidden 2'), TV('hidden')),
+    row(TV('OK'), TV(undefined, { d: 'Hidden' }), TV(undefined, { d: 'Open menu!' }), TV(undefined, { d: 'Open Menu' })),
+    row(n(MBTN, 'OK'), TV(undefined, { d: 'OK!' }), TV(undefined, { d: 'ok' }), TV('Room 21')),
+    // A16, X08: the class without its exact name, the text with more after it or in another case
+    row(n('android.view.View', 'xy'), n('android.view.View', 'X'), n('android.widget.ImageView', 'x'), TV('TO TAL')),
+    // D09, D10, X01, X04: the other branch, the other case, the description with more or in another case
+    row(TV('a', { b: { clickable: true } }), TV('B', { b: { clickable: true } }), TV('A', { d: 'cc' }), TV('A', { d: 'C' })),
+    row(TV(undefined, { d: 'c' }), TV('a', { d: 'c' }), TV('Total usd'), TV('USD total')),
+    // G: each literal with more text after it and in another case
+    grid([
+      TV("it's!"), TV("IT'S"), TV('a]b!'), TV('A]B'), TV('a/b!'), TV('A/B'), TV('Price: $5!'), TV('PRICE: $5'),
+      TV('Line 1\nLine 2!'), TV('LINE 1\nLINE 2'), TV('Grüße!'), TV('grüße'), TV('a;b!'), TV('A;B'), TV('f(x)!'), TV('F(X)'),
+      TV('%s!'), TV('%S'), TV('${name}!'), TV('${NAME}'),
+      TV('say "hi"'), TV('c:\\temp\\'), TV('$5.00 (INCL.)'), TV('A"B'), TV('xA\\By'), TV('total: 5'),
+      // H11: the dot is one character (a letter, a CR), the description, another case
+      TV('Line 1xLine 2'), TV('Line 1\rLine 2'), TV(undefined, { d: 'Line 1xLine 2' }), TV('line 1xline 2'),
+    ]),
+    // resource ids in another case or with more after them
+    row(TV('Id 1', { id: `${P}Login` }), TV('Id 2', { id: 'Login' }), TV('Id 3', { id: 'login_extra' })),
+    // subclasses whose names end like the class
+    row(n('com.google.android.material.textfield.TextInputEditText', 'Typed'), n('androidx.appcompat.widget.AppCompatCheckBox', 'Agree', { b: { checkable: true } }),
+      n('com.example.android.widget.ImageCard', 'Card')),
+    // E09, E12, E13, E14, F01, F03, F10, F12, L05, C32: an ExpandableListView before the first ListView, with a
+    // CheckedTextView first, a row and a ListView inside it
+    n('android.widget.ExpandableListView', undefined, { id: `${P}list_more`, k: [n(CTV, 'Checked item'), item('Item'), L('exp_inner', [TV('E1')])] }),
+    // the first ListView: a TextView straight inside it first, "Add more" and "add" but no "Add", two nested ListViews
+    L('list', [TV('Direct item'), BTN('Add more'), BTN('add'), row(TV('Item 2'), BTN('Open')), row(TV('item'), BTN('Open')),
+      L('in_a', [TV('A1')]), L('in_b', [TV('B1')])]),
+    // F03: the id in another case; C32: a "listview" package segment
+    box([TV('Item')], { id: `${P}List` }),
+    n('com.example.app.listview.Feed', undefined, { k: [TV('Feed item')] }),
+  ]),
+};
+
+const SCREENS = [attrs, tree, deep, windows, nest, traps];
 
 // The Compose screen is not JSON: ComposeActivity.kt builds it. Only the K cases run on it (audit/spec/cases.js).
 const COMPOSE = { name: 'compose', activity: '.ComposeActivity' };

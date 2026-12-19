@@ -146,7 +146,7 @@ async function cachedLookup(s, cache, using, value) {
 const mutantState = (doc, m) => stateOn(doc, m, SCREENS);
 
 // the screen that kills the most mutants first; the slow deep chain last
-const MUTANT_ORDER = ['attrs', 'nest', 'tree', 'windows', 'deep', 'compose'];
+const MUTANT_ORDER = ['traps', 'attrs', 'nest', 'tree', 'windows', 'deep', 'compose'];
 
 async function runMutants(s, cases, screens, host) {
   const doc = fs.existsSync(MUT_OUT) && args.includes('--resume') ? JSON.parse(fs.readFileSync(MUT_OUT, 'utf8')) : { mutants: {} };
