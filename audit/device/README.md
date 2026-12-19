@@ -39,7 +39,7 @@ run only on it, since an S case finds nothing on a Compose screen (0 / 0 proves 
 [k-summary.md](results/k-summary.md).
 
 ```sh
-node audit/device/run.js --compose --resume       # K01–K16 and KR01–KR05 → results/k-run.json, k-summary.md
+node audit/device/run.js --compose --resume       # or: npm run oracle:compose; K01–K16 and KR01–KR05 → results/k-run.json, k-summary.md
 ```
 
 Another device or Android version writes its own files with `--out <name>` (`s-run-<name>.json`,

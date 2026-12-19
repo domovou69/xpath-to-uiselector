@@ -41,7 +41,7 @@ const capabilities = '**Required: new conversions.** List what this release make
 const todo = capabilities + '\n\n' + (!filesChanged
   ? '**What to do:** see "What you need to do" in the tracked issues above. Close this issue after updating `seen`.'
   : '**What to do:** read the changed files against the reference rows in the "Cited by" column. If a rule may have ' +
-  'changed, re-run the edge cases (`npm run oracle`) and the real-world fuzz (`npm run oracle:fuzz`) on the emulator with ' +
+  'changed, re-run the edge cases (`npm run oracle`), the Compose cases (`npm run oracle:compose`) and the real-world fuzz (`npm run oracle:fuzz`) on the emulator with ' +
   'the new versions (`audit/device/README.md`). When the ' +
   'converter still behaves the same, update `checked` in `audit/upstream.json` through a PR, then `docs/environment.md`, ' +
   'docs/results.md, the "Checked with" list in README.md and the devDependencies. Close this issue.');

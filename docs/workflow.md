@@ -63,7 +63,7 @@ flowchart LR
 ```mermaid
 flowchart LR
   G["Estimate + maintainer's yes<br/>network and power asked"] --> T["Unit tests, spec:check,<br/>offline corpus"]
-  T --> D["Emulator: S cases, then R fuzz"]
+  T --> D["Emulator: S cases, K cases (Compose),<br/>then R fuzz"]
   D --> V{"Unexpected verdict<br/>or new capability?"}
   V -->|no| OK["Pass"]
   V -->|yes| F["Fix converter + case + trap"] --> T
@@ -108,6 +108,7 @@ README is the npm page, so a README change reaches npm only with the next releas
 | `npm run spec:check` | CI | every PR | every rule row in `reference/` is cited by at least one S case |
 | Playground parity | CI | every PR | the online converter gives the library's output |
 | S cases (about 170) | emulator | after a stack or converter change | XPath and UiSelector return the same elements in the same order on five trap screens |
+| K cases (16) and 5 real-world forms (Compose) | emulator | the same run (`npm run oracle:compose`, about 2 minutes) | XPath and UiSelector return the same elements on the Jetpack Compose screen; the S cases cannot show it, they are written for View screens |
 | Skip probes | emulator | the same run | a skipped form that now agrees with the XPath is reported as a new capability |
 | R fuzz (1170 real XPaths) | emulator | the same run | each real-world form on screens built from itself: targets, near misses, position n+1 |
 | Mutants (18 kinds, on the R fuzz screens) | emulator | the same run | the screens can tell a wrong conversion from a right one: a matching count alone is not proof; per S case this is not done yet |
