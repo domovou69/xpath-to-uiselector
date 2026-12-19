@@ -247,7 +247,7 @@ Gaps found after 2.0.0 by an audit of the project (no code). Versions are the ne
 | Item | Status | What | Result |
 | --- | --- | --- | --- |
 | A1 | done | Node 26 in the CI matrix next to 20, 22 and 24 (`engines` stays `>=20`) | `npm test`, `npm run spec:check` and `node site/test.js` pass on Node 26.13.1 locally; CI green on 20, 22, 24, 26 (PR #47) |
-| A2 | todo | Jetpack Compose screen in LocatorLab and its own edge cases (series K): `testTag` with and without `testTagsAsResourceId`, merged semantics, `android.view.View` and null class, `contentDescription`, `LazyColumn`, a `Text` inside a `Button`, an item scrolled out of view | |
+| A2 | done | Jetpack Compose screen in LocatorLab and its own edge cases (series K): `testTag` with and without `testTagsAsResourceId`, merged semantics, `android.view.View` and null class, `contentDescription`, `LazyColumn`, a `Text` inside a `Button`, an item scrolled out of view | `ComposeActivity` (Compose BOM 2026.09.00, UI 1.12.1; BOM 2026.12.00 needs compileSdk 37.1), 16 K cases and 5 real-world forms on the Compose screen: 21 of 21 the same elements in the same order, no converter change; rules in [reference.md](docs/reference.md#jetpack-compose) and the skill ([k-summary.md](audit/device/results/k-summary.md)) |
 | B | todo | A mutant check per S case (reuse `MUTANTS` of `audit/device/fuzz.js`), two device runs | |
 
 ## Coverage of skipped forms (2026-10-21)

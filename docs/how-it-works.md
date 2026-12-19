@@ -107,6 +107,7 @@ The audit scripts and the summaries they generate use short labels. In the docs 
 | Label in generated files | Plain name | Meaning |
 | --- | --- | --- |
 | S | edge cases | XPaths written from the reference rows, each with its expected answer ([cases.js](../audit/spec/cases.js)) |
+| K | Compose cases | XPaths for the Jetpack Compose screen with their expected answer; the S cases are written for View screens and find nothing on it |
 | R | real-world locators | XPath literals from 20 open-source projects; also the score over them |
 | C | conversion rate | converted / all Android XPath literals of the real-world locators |
 | CORRECT | correct | exact: the expected `UiSelector`; close: the expected one with its warning; on the device: the same elements in the same order |

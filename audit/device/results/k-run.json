@@ -1,0 +1,504 @@
+{
+ "date": "2026-12-19",
+ "runs": {
+  "K01|compose": {
+   "case": "K01",
+   "screen": "compose",
+   "expect": "exact",
+   "outcome": "EQUAL",
+   "xpath": {
+    "ms": 192.6,
+    "n": 1,
+    "fp": [
+     "android.widget.TextView|tagged_text|Tagged text||[0,63][235,95]"
+    ]
+   },
+   "ui": {
+    "ms": 39.9,
+    "n": 1,
+    "fp": [
+     "android.widget.TextView|tagged_text|Tagged text||[0,63][235,95]"
+    ]
+   }
+  },
+  "K02|compose": {
+   "case": "K02",
+   "screen": "compose",
+   "expect": "exact",
+   "outcome": "EQUAL",
+   "xpath": {
+    "ms": 44.4,
+    "n": 0,
+    "fp": []
+   },
+   "ui": {
+    "ms": 35.9,
+    "n": 0,
+    "fp": []
+   }
+  },
+  "K03|compose": {
+   "case": "K03",
+   "screen": "compose",
+   "expect": "exact",
+   "outcome": "EQUAL",
+   "xpath": {
+    "ms": 45.1,
+    "n": 1,
+    "fp": [
+     "android.widget.TextView||Untagged text||[0,504][279,567]"
+    ]
+   },
+   "ui": {
+    "ms": 38.5,
+    "n": 1,
+    "fp": [
+     "android.widget.TextView||Untagged text||[0,504][279,567]"
+    ]
+   }
+  },
+  "K04|compose": {
+   "case": "K04",
+   "screen": "compose",
+   "expect": "close",
+   "outcome": "EQUAL",
+   "xpath": {
+    "ms": 41,
+    "n": 1,
+    "fp": [
+     "android.view.View|merged_row|||[0,95][238,221]"
+    ]
+   },
+   "ui": {
+    "ms": 36.9,
+    "n": 1,
+    "fp": [
+     "android.view.View|merged_row|||[0,95][238,221]"
+    ]
+   }
+  },
+  "K05|compose": {
+   "case": "K05",
+   "screen": "compose",
+   "expect": "close",
+   "outcome": "EQUAL",
+   "xpath": {
+    "ms": 42,
+    "n": 1,
+    "fp": [
+     "android.widget.TextView||Second||[90,126][238,189]"
+    ]
+   },
+   "ui": {
+    "ms": 32.9,
+    "n": 1,
+    "fp": [
+     "android.widget.TextView||Second||[90,126][238,189]"
+    ]
+   }
+  },
+  "K06|compose": {
+   "case": "K06",
+   "screen": "compose",
+   "expect": "exact",
+   "outcome": "EQUAL",
+   "xpath": {
+    "ms": 38.5,
+    "n": 1,
+    "fp": [
+     "android.view.View|icon||Compose icon|[0,378][63,441]"
+    ]
+   },
+   "ui": {
+    "ms": 29.6,
+    "n": 1,
+    "fp": [
+     "android.view.View|icon||Compose icon|[0,378][63,441]"
+    ]
+   }
+  },
+  "K07|compose": {
+   "case": "K07",
+   "screen": "compose",
+   "expect": "exact",
+   "outcome": "EQUAL",
+   "xpath": {
+    "ms": 38.8,
+    "n": 1,
+    "fp": [
+     "android.widget.TextView||Labelled text|Label description|[0,441][256,504]"
+    ]
+   },
+   "ui": {
+    "ms": 38,
+    "n": 1,
+    "fp": [
+     "android.widget.TextView||Labelled text|Label description|[0,441][256,504]"
+    ]
+   }
+  },
+  "K08|compose": {
+   "case": "K08",
+   "screen": "compose",
+   "expect": "exact",
+   "outcome": "EQUAL",
+   "xpath": {
+    "ms": 36.2,
+    "n": 2,
+    "fp": [
+     "android.widget.TextView||Press||[63,226][158,279]",
+     "android.widget.TextView||Press||[63,604][158,657]"
+    ]
+   },
+   "ui": {
+    "ms": 34.1,
+    "n": 2,
+    "fp": [
+     "android.widget.TextView||Press||[63,226][158,279]",
+     "android.widget.TextView||Press||[63,604][158,657]"
+    ]
+   }
+  },
+  "K09|compose": {
+   "case": "K09",
+   "screen": "compose",
+   "expect": "exact",
+   "outcome": "EQUAL",
+   "xpath": {
+    "ms": 36.7,
+    "n": 2,
+    "fp": [
+     "android.widget.Button||||[0,200][221,305]",
+     "android.widget.Button||||[0,578][221,683]"
+    ]
+   },
+   "ui": {
+    "ms": 35.2,
+    "n": 2,
+    "fp": [
+     "android.widget.Button||||[0,200][221,305]",
+     "android.widget.Button||||[0,578][221,683]"
+    ]
+   }
+  },
+  "K10|compose": {
+   "case": "K10",
+   "screen": "compose",
+   "expect": "exact",
+   "outcome": "EQUAL",
+   "xpath": {
+    "ms": 37.7,
+    "n": 1,
+    "fp": [
+     "android.view.View|item|||[0,945][126,987]"
+    ]
+   },
+   "ui": {
+    "ms": 23.4,
+    "n": 1,
+    "fp": [
+     "android.view.View|item|||[0,945][126,987]"
+    ]
+   }
+  },
+  "K11|compose": {
+   "case": "K11",
+   "screen": "compose",
+   "expect": "close",
+   "outcome": "EQUAL",
+   "xpath": {
+    "ms": 35.7,
+    "n": 1,
+    "fp": [
+     "android.widget.TextView||Press||[63,226][158,279]"
+    ]
+   },
+   "ui": {
+    "ms": 30.8,
+    "n": 1,
+    "fp": [
+     "android.widget.TextView||Press||[63,226][158,279]"
+    ]
+   }
+  },
+  "K12|compose": {
+   "case": "K12",
+   "screen": "compose",
+   "expect": "close",
+   "outcome": "EQUAL",
+   "xpath": {
+    "ms": 31.6,
+    "n": 0,
+    "fp": []
+   },
+   "ui": {
+    "ms": 27.9,
+    "n": 0,
+    "fp": []
+   }
+  },
+  "K13|compose": {
+   "case": "K13",
+   "screen": "compose",
+   "expect": "exact",
+   "outcome": "EQUAL",
+   "xpath": {
+    "ms": 37,
+    "n": 2,
+    "fp": [
+     "android.widget.TextView|hidden_text|Hidden 0||[0,987][178,1050]",
+     "android.widget.TextView|hidden_text|Hidden 1||[0,1050][178,1092]"
+    ]
+   },
+   "ui": {
+    "ms": 37.1,
+    "n": 2,
+    "fp": [
+     "android.widget.TextView|hidden_text|Hidden 0||[0,987][178,1050]",
+     "android.widget.TextView|hidden_text|Hidden 1||[0,1050][178,1092]"
+    ]
+   }
+  },
+  "K14|compose": {
+   "case": "K14",
+   "screen": "compose",
+   "expect": "exact",
+   "outcome": "EQUAL",
+   "xpath": {
+    "ms": 35.7,
+    "n": 0,
+    "fp": []
+   },
+   "ui": {
+    "ms": 25.9,
+    "n": 0,
+    "fp": []
+   }
+  },
+  "R01|compose": {
+   "case": "R01",
+   "screen": "compose",
+   "expect": "exact",
+   "outcome": "EQUAL",
+   "xpath": {
+    "ms": 209.8,
+    "n": 5,
+    "fp": [
+     "android.widget.TextView|item_text|Item 0||[0,693][126,756]",
+     "android.widget.TextView|item_text|Item 1||[0,756][126,819]",
+     "android.widget.TextView|item_text|Item 2||[0,819][126,882]",
+     "android.widget.TextView|item_text|Item 3||[0,882][126,945]",
+     "android.widget.TextView|item_text|Item 4||[0,945][126,987]"
+    ]
+   },
+   "ui": {
+    "ms": 29.7,
+    "n": 5,
+    "fp": [
+     "android.widget.TextView|item_text|Item 0||[0,693][126,756]",
+     "android.widget.TextView|item_text|Item 1||[0,756][126,819]",
+     "android.widget.TextView|item_text|Item 2||[0,819][126,882]",
+     "android.widget.TextView|item_text|Item 3||[0,882][126,945]",
+     "android.widget.TextView|item_text|Item 4||[0,945][126,987]"
+    ]
+   }
+  },
+  "R02|compose": {
+   "case": "R02",
+   "screen": "compose",
+   "expect": "exact",
+   "outcome": "EQUAL",
+   "xpath": {
+    "ms": 44.6,
+    "n": 5,
+    "fp": [
+     "android.widget.TextView|item_text|Item 0||[0,693][126,756]",
+     "android.widget.TextView|item_text|Item 1||[0,756][126,819]",
+     "android.widget.TextView|item_text|Item 2||[0,819][126,882]",
+     "android.widget.TextView|item_text|Item 3||[0,882][126,945]",
+     "android.widget.TextView|item_text|Item 4||[0,945][126,987]"
+    ]
+   },
+   "ui": {
+    "ms": 49.1,
+    "n": 5,
+    "fp": [
+     "android.widget.TextView|item_text|Item 0||[0,693][126,756]",
+     "android.widget.TextView|item_text|Item 1||[0,756][126,819]",
+     "android.widget.TextView|item_text|Item 2||[0,819][126,882]",
+     "android.widget.TextView|item_text|Item 3||[0,882][126,945]",
+     "android.widget.TextView|item_text|Item 4||[0,945][126,987]"
+    ]
+   }
+  },
+  "R03|compose": {
+   "case": "R03",
+   "screen": "compose",
+   "expect": "exact",
+   "outcome": "EQUAL",
+   "xpath": {
+    "ms": 38.8,
+    "n": 1,
+    "fp": [
+     "android.widget.TextView||Press||[63,226][158,279]"
+    ]
+   },
+   "ui": {
+    "ms": 13.3,
+    "n": 1,
+    "fp": [
+     "android.widget.TextView||Press||[63,226][158,279]"
+    ]
+   }
+  },
+  "R04|compose": {
+   "case": "R04",
+   "screen": "compose",
+   "expect": "close",
+   "outcome": "EQUAL",
+   "xpath": {
+    "ms": 40.8,
+    "n": 5,
+    "fp": [
+     "android.widget.TextView|item_text|Item 0||[0,693][126,756]",
+     "android.widget.TextView|item_text|Item 1||[0,756][126,819]",
+     "android.widget.TextView|item_text|Item 2||[0,819][126,882]",
+     "android.widget.TextView|item_text|Item 3||[0,882][126,945]",
+     "android.widget.TextView|item_text|Item 4||[0,945][126,987]"
+    ]
+   },
+   "ui": {
+    "ms": 42.7,
+    "n": 5,
+    "fp": [
+     "android.widget.TextView|item_text|Item 0||[0,693][126,756]",
+     "android.widget.TextView|item_text|Item 1||[0,756][126,819]",
+     "android.widget.TextView|item_text|Item 2||[0,819][126,882]",
+     "android.widget.TextView|item_text|Item 3||[0,882][126,945]",
+     "android.widget.TextView|item_text|Item 4||[0,945][126,987]"
+    ]
+   }
+  },
+  "R05|compose": {
+   "case": "R05",
+   "screen": "compose",
+   "expect": "exact",
+   "outcome": "EQUAL",
+   "xpath": {
+    "ms": 45.7,
+    "n": 1,
+    "fp": [
+     "android.widget.TextView|item_text|Item 1||[0,756][126,819]"
+    ]
+   },
+   "ui": {
+    "ms": 33,
+    "n": 1,
+    "fp": [
+     "android.widget.TextView|item_text|Item 1||[0,756][126,819]"
+    ]
+   }
+  },
+  "K15|compose": {
+   "case": "K15",
+   "screen": "compose",
+   "expect": "exact",
+   "outcome": "EQUAL",
+   "xpath": {
+    "ms": 189.2,
+    "n": 1,
+    "fp": [
+     "android.widget.TextView||Second||[90,126][238,189]"
+    ]
+   },
+   "ui": {
+    "ms": 40.1,
+    "n": 1,
+    "fp": [
+     "android.widget.TextView||Second||[90,126][238,189]"
+    ]
+   }
+  },
+  "K16|compose": {
+   "case": "K16",
+   "screen": "compose",
+   "expect": "exact",
+   "outcome": "EQUAL",
+   "xpath": {
+    "ms": 48.5,
+    "n": 3,
+    "fp": [
+     "android.view.View|merged_row|||[0,95][238,221]",
+     "android.view.View|tagged_button|||[0,190][221,316]",
+     "android.view.View||||[0,568][221,694]"
+    ]
+   },
+   "ui": {
+    "ms": 39.8,
+    "n": 3,
+    "fp": [
+     "android.view.View|merged_row|||[0,95][238,221]",
+     "android.view.View|tagged_button|||[0,190][221,316]",
+     "android.view.View||||[0,568][221,694]"
+    ]
+   }
+  }
+ },
+ "host": {
+  "cpu": "Apple M1 Pro",
+  "macOS": "26.6.2",
+  "node": "v24.21.0",
+  "power": "AC",
+  "lowPowerMode": false,
+  "caffeinate": true
+ },
+ "device": {
+  "model": "Android SDK built for arm64",
+  "android": "16",
+  "sdk": "36",
+  "fingerprint": "Android/sdk_phone64_arm64/emu64a:16/BE2A.250530.026.D1/13818094:userdebug/test-keys",
+  "avd": "AOSP_API_36"
+ },
+ "stack": {
+  "appium": "4.0.1",
+  "uiautomator2Driver": "10.1.0",
+  "uiautomator2Server": "11.5.0"
+ },
+ "settings": {
+  "ignoreUnimportantViews": false,
+  "allowInvisibleElements": false,
+  "includeExtraRenderingInfo": false,
+  "elementResponseAttributes": "name,text",
+  "snapshotMaxDepth": 70,
+  "includeA11yActionsInPageSource": false,
+  "mjpegBilinearFiltering": false,
+  "waitForSelectorTimeout": 10000,
+  "serverPort": 6790,
+  "simpleBoundsCalculation": false,
+  "mapTestTagToResourceId": false,
+  "enableNotificationListener": true,
+  "limitXPathContextScope": true,
+  "includeExtrasInPageSource": false,
+  "deferAccessibilityCacheReset": false,
+  "normalizeTagNames": false,
+  "trackScrollEvents": true,
+  "scrollAcknowledgmentTimeout": 200,
+  "enableTopmostWindowFromActivePackage": false,
+  "enableMultiWindows": false,
+  "useResourcesForOrientationDetection": false,
+  "currentDisplayId": 0,
+  "shouldUseCompactResponses": true,
+  "wakeLockTimeout": 86399448,
+  "shutdownOnPowerDisconnect": true,
+  "mjpegServerPort": 7810,
+  "mjpegScalingFactor": 50,
+  "alwaysTraversableViewClasses": "",
+  "disableIdLocatorAutocompletion": false,
+  "enforceXPath1": false,
+  "actionAcknowledgmentTimeout": 3000,
+  "mjpegServerScreenshotQuality": 50,
+  "keyInjectionDelay": 0,
+  "waitForIdleTimeout": 10000,
+  "mjpegServerFramerate": 10
+ }
+}

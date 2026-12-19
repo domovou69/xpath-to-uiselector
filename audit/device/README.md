@@ -8,14 +8,15 @@ explained in [docs/how-it-works.md](../../docs/how-it-works.md#terms).
 | File | What |
 | --- | --- |
 | [LocatorLab/](LocatorLab/) | Android app. One activity renders a screen from JSON; every node is a generic view whose accessibility node carries the class name, resource id, text, content-desc, package, the booleans and a range value from JSON, so any locator's values render without a rebuild |
-| [screens.js](screens.js) | Edge-case screens: `attrs`, `tree`, `deep`, `windows`, `nest` |
+| [screens.js](screens.js) | Edge-case screens: `attrs`, `tree`, `deep`, `windows`, `nest`; and `compose`, the Jetpack Compose screen (built by `ComposeActivity`, not from JSON), which only the K cases use |
+| [compose-forms.js](compose-forms.js) | Five real-world forms for the Compose screen (`--compose`), converted by the converter, not written by hand |
 | [run.js](run.js) | The edge-case runner: every case on every screen, `findElements` by XPath and by `UiSelector`, lists compared by fingerprint and order |
 | [fuzz-screens.js](fuzz-screens.js) | Real-world fuzz screens: a cell of targets and near misses per converted real-world literal, built from its XPath; 5 screens per batch, seeded; matrix cells that break every tested condition every way |
 | [fuzz.js](fuzz.js) | The real-world fuzz runner: every converted literal on every screen of its batch (`--rare`: rare forms on more seeds, `--matrix`: its matrix screen), `--mutants` (wrong UiSelectors that the screens must catch), verdicts by XPath and by form, R and C |
 | [spike.js](spike.js) | The stage 3 spike: does the server report the accessibility-node values in the page source and to `UiSelector` |
 | [compare.js](compare.js) | Compares two runs pair by pair (outcome, counts, fingerprints with and without bounds), e.g. API 36 against API 37; no device |
 | [wd.js](wd.js) | Plain-HTTP WebDriver client, launcher, host / device / stack versions |
-| [results/](results/) | `spike.json`, `s-run.json` (every lookup, with times and versions), `s-summary.md`; `r-fuzz-screens.json` (the generated screens), `r-fuzz.json`, `r-fuzz-summary.md`; the same with `-api37` from Android 17, and `compare-api37.md` |
+| [results/](results/) | `k-run.json`, `k-summary.md` (the Compose run); `spike.json`, `s-run.json` (every lookup, with times and versions), `s-summary.md`; `r-fuzz-screens.json` (the generated screens), `r-fuzz.json`, `r-fuzz-summary.md`; the same with `-api37` from Android 17, and `compare-api37.md` |
 
 ## Run
 
@@ -25,11 +26,20 @@ Versions: [docs/environment.md](../../docs/environment.md). Only on AC power wit
 ```sh
 emulator -avd AOSP_API_36 -no-window -no-snapshot-load -no-boot-anim -no-audio &
 export ANDROID_HOME=~/Library/Android/sdk JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
-(cd audit/device/LocatorLab && ./gradlew --offline assembleDebug)
+(cd audit/device/LocatorLab && ./gradlew assembleDebug)   # first build downloads AGP, Kotlin and Compose (≈260 MB); then --offline works
 adb install -r audit/device/LocatorLab/app/build/outputs/apk/debug/app-debug.apk
 npm run appium &          # local Appium 4.0.1 + uiautomator2 driver 10.1.0 (devDependencies)
 npm run oracle            # or: node audit/device/run.js --resume | --only A01,E01 | --screens tree | --summary
 npm run oracle:fuzz       # or: node audit/device/fuzz.js --resume [--rare | --matrix] [--mutants] | --batch 0,1 | --only <key> | --generate | --summary
+```
+
+The Jetpack Compose screen has its own run: the K cases (series K of `audit/spec/cases.js`) and five real-world forms
+run only on it, since an S case finds nothing on a Compose screen (0 / 0 proves nothing). `ComposeActivity` is started with
+`am start -S -n io.github.domovou69.locatorlab/.ComposeActivity` and logs `LocatorLab: ready compose`. Results:
+[k-summary.md](results/k-summary.md).
+
+```sh
+node audit/device/run.js --compose --resume       # K01–K16 and R01–R05 → results/k-run.json, k-summary.md
 ```
 
 Another device or Android version writes its own files with `--out <name>` (`s-run-<name>.json`,
@@ -64,6 +74,20 @@ source has).
 Fingerprint of an element: `class|resource-id|text|content-desc|bounds`. Every node of a LocatorLab
 screen has its own bounds, except a node and a child that fills it; the boxes of the deep chain get
 their own resource ids for that reason.
+
+## Findings on Jetpack Compose (2026-12-19)
+
+`ComposeActivity` shows one fixed screen: tagged and untagged texts, a clickable `Row` with two `Text`s, two `Button`s,
+a `Box` and a `Text` with a `contentDescription`, a `LazyColumn` of 40 rows (5 in view) and a scrollable `Column` of 10
+texts (2 in view). 16 K cases and 5 real-world forms (`--compose`): the same elements in the same order on every one, so
+no converter change. What the page source holds, as rules for users: [reference.md](../../docs/reference.md#jetpack-compose).
+
+- A clickable `Row` or `Button` is an `android.view.View` (clickable and focusable, text `""`); its `Text`s stay
+  `TextView` nodes below it, they are not merged into its text. A `Button` adds an empty `android.widget.Button` node
+  next to the `Text`.
+- Compose reports a class on every node; none is null, so `//android.view.View` (close, warned) agrees here.
+- Compose 1.13 (BOM 2026.12.00) needs compileSdk 37.1; the build uses BOM 2026.09.00 (UI 1.12.1) on compileSdk 37
+  ([environment.md](../../docs/environment.md)).
 
 ## Findings of the skipped-form coverage (2026-10-21)
 

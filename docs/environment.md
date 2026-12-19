@@ -60,4 +60,5 @@ Older versions than Android 16 were not run.
 
 | Item | Version |
 | --- | --- |
-| LocatorLab (`audit/device/LocatorLab/`) | Gradle 9.8.1, Android Gradle Plugin 9.4.1 (built-in Kotlin), compileSdk / targetSdk 37, minSdk 30, debug build |
+| LocatorLab (`audit/device/LocatorLab/`) | Gradle 9.8.1, Android Gradle Plugin 9.4.1 (built-in Kotlin 2.2.10), compileSdk / targetSdk 37, minSdk 30, debug build |
+| LocatorLab, Compose screen (`ComposeActivity`) | Compose compiler plugin `org.jetbrains.kotlin.plugin.compose` 2.2.10 (the Kotlin of AGP 9.4.1), Compose BOM 2026.09.00 (UI 1.12.1), `androidx.activity:activity-compose` 1.13.1, `compose.foundation`, `compose.material3`. BOM 2026.12.00 (UI 1.13.1) needs compileSdk 37.1, which is not installed; the JSON-built screens (`LabActivity`) use no library |

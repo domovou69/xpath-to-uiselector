@@ -81,4 +81,9 @@ sides. Loose mode (`--loose`, only on the user's request) emits them as close fo
 - XPath finds nothing below level 70 of the page source; `UiSelector` has no depth limit, so it can find more.
 - Neither finds invisible elements at the defaults. `UiSelector` searches the active window only.
 - `instance(n)` makes `findElements` return that one element, as `(//X)[n+1]` does.
+- Jetpack Compose (checked on a Compose screen, same elements as the XPath): a `testTag` is a `resource-id` only when the app
+  sets `testTagsAsResourceId` above it, and then without a package prefix. A `Button` or clickable `Row` is an
+  `android.view.View` with the `Text` as a `TextView` below it; the `android.widget.Button` node is an empty sibling of
+  that `TextView`. So `//android.widget.Button[@text="OK"]` finds nothing on Compose with either locator: the converter
+  cannot tell. Rows that are not composed or are scrolled out are in neither result.
 - Lookup speed: `UiSelector` was faster than XPath in 30 of 30 benchmark cases (49 % at 100 elements, 12 % at 2000).
