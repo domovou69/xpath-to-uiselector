@@ -139,7 +139,8 @@ const strict = it => it.outcome === 'exact' || it.warnings.every(w => RUNTIME_ON
 
 // Mutants (--mutants): wrong UiSelectors made from an exact item's own, run on its own screen. A mutant the
 // screen tells apart from the XPath is killed; the share killed shows how strong the traps are. The kinds live in
-// mutants.js, shared with the S mutant run (run.js --mutants); the fuzz runs the kinds it has always run.
+// mutants.js, shared with the S mutant run (run.js --mutants); the fuzz runs its 19 kinds. `text ↔ description` now
+// also turns *Contains and *StartsWith, which the converter never emits, so the fuzz mutants are the same as before.
 const MUTANTS = FUZZ_KINDS;
 const mutantsOf = it => mutate(it.uiselector, MUTANTS);
 const MUTANTS_PER_KIND = 150;

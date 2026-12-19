@@ -111,7 +111,7 @@ README is the npm page, so a README change reaches npm only with the next releas
 | K cases (16) and 5 real-world forms (Compose) | emulator | the same run (`npm run oracle:compose`, about 2 minutes) | XPath and UiSelector return the same elements on the Jetpack Compose screen; the S cases cannot show it, they are written for View screens |
 | Skip probes | emulator | the same run | a skipped form that now agrees with the XPath is reported as a new capability |
 | R fuzz (1170 real XPaths) | emulator | the same run | each real-world form on screens built from itself: targets, near misses, position n+1 |
-| Mutants (19 kinds on the R fuzz screens, 30 per S case) | emulator | the same run (`run.js --mutants --resume`, about 2 minutes) | the screens can tell a wrong conversion from a right one: a matching count alone is not proof. S cases: 458 of 461 scored mutants killed, 46 equivalent; `npm run spec:check` fails on a mutant with no run on the current screens and on a survivor with no recorded decision |
+| Mutants (19 kinds on the R fuzz screens, 30 kinds for the S cases) | emulator | the same run (`run.js --mutants --resume`, about 2 minutes) | the screens can tell a wrong conversion from a right one: a matching count alone is not proof. S cases: 457 of 460 scored mutants killed, 46 equivalent; `npm run spec:check` fails on a mutant with no run on the current screens and on a survivor with no recorded decision |
 | Offline corpus | local | after a converter change | how many of the 1884 real literals convert, by form |
 
 The six S screens (`audit/device/screens.js`): `attrs` (near misses: case, `""` against null, the Kelvin sign,

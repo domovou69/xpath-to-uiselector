@@ -144,7 +144,7 @@ Verdicts: CONFIRMED 117, xpath 48, DIFFERS 17, VACUOUS 2.
 | G12 | skip | 0/1 probe SET_DIFFERS | 0/0 | 0/0 | 0/0 | 0/0 | 0/0 | xpath 0/0/0/0/0/0; probe SET_DIFFERS, EQUAL |  |
 | G13 | exact | 1/1 | 0/0 | 0/0 | 0/0 | 0/0 | 0/0 | CONFIRMED | 2/2 |
 | G14 | exact | 1/1 | 0/0 | 0/0 | 0/0 | 0/0 | 0/0 | CONFIRMED | 6/6 |
-| G15 | exact | 1/1 | 0/0 | 0/0 | 0/0 | 0/0 | 0/0 | CONFIRMED | 7/7 |
+| G15 | exact | 1/1 | 0/0 | 0/0 | 0/0 | 0/0 | 0/0 | CONFIRMED | 6/6 |
 | G16 | exact | 1/1 | 0/0 | 0/0 | 0/0 | 0/0 | 0/0 | CONFIRMED | 2/2 |
 | H01 | exact | 2/2 | 0/0 | 0/0 | 0/0 | 0/0 | 0/0 | CONFIRMED | 2/2 |
 | H14 | exact | 6/6 | 1/1 | 1/1 | 1/1 | 0/0 | 2/2 | CONFIRMED | 4/4 |
@@ -202,8 +202,9 @@ Verdicts: CONFIRMED 117, xpath 48, DIFFERS 17, VACUOUS 2.
 Generated from `s-mutants-appium4.json` (2026-12-19; stack: appium 4.0.1, driver 10.1.0, server 11.5.0). Can the
 screens tell a wrong conversion from the right one? A mutant is a wrong UiSelector made from a case's own
 ([mutants.js](../mutants.js): the R fuzz kinds and kinds for constructs of the S cases). It is killed when its element
-list differs from the list of the case's own UiSelector on some screen: for an exact case that is the XPath's list; for
-a close case, and on a screen with a documented difference (DEPTH, TOAST), the one the converter accepts. A survivor
+list differs from the list of the case's own UiSelector on some screen: for an exact case the S run checks that this
+is the XPath's list; for a close case, and on a screen with a documented difference (DEPTH, TOAST), it is the one the
+converter accepts. A mutant whose regex the device rejects is left out. A survivor
 is a mutant no screen element tells apart; each is either killed by a trap element in `screens.js` or recorded
 as equivalent (it selects the same elements on any screen a real app can show) or deferred, with the reason.
 Score = killed / (mutants − equivalent). The column "Mutants" above reads `killed/scored`.
@@ -216,7 +217,7 @@ Score = killed / (mutants − equivalent). The column "Mutants" above reads `kil
 | D | 7 | 44 | 43 | 1 | 0 | 100.0 % |
 | E | 8 | 52 | 52 | 0 | 0 | 100.0 % |
 | F | 6 | 28 | 27 | 1 | 0 | 100.0 % |
-| G | 15 | 75 | 74 | 1 | 0 | 100.0 % |
+| G | 15 | 74 | 73 | 1 | 0 | 100.0 % |
 | H | 12 | 30 | 23 | 7 | 0 | 100.0 % |
 | L | 6 | 9 | 8 | 1 | 0 | 100.0 % |
 | X | 8 | 38 | 29 | 9 | 0 | 100.0 % |
@@ -224,7 +225,7 @@ Score = killed / (mutants − equivalent). The column "Mutants" above reads `kil
 | T | 3 | 13 | 13 | 0 | 0 | 100.0 % |
 | V | 8 | 37 | 37 | 0 | 0 | 100.0 % |
 | O | 1 | 11 | 11 | 0 | 0 | 100.0 % |
-| all | 132 | 507 | 458 | 46 | 3 | 99.3 % |
+| all | 132 | 506 | 457 | 46 | 3 | 99.3 % |
 
 | Kind | Mutants | Killed | Survived |
 | --- | --- | --- | --- |
@@ -241,7 +242,7 @@ Score = killed / (mutants − equivalent). The column "Mutants" above reads `kil
 | text ↔ description | 78 | 78 | 0 |
 | resource id without package | 2 | 2 | 0 |
 | regex unescaped | 11 | 2 | 9 |
-| plain → unescaped regex | 6 | 3 | 3 |
+| plain → unescaped regex | 5 | 2 | 3 |
 | (?s) dropped | 12 | 0 | 12 |
 | (?i) added | 51 | 33 | 18 |
 | className → classNameMatches | 29 | 29 | 0 |
@@ -312,3 +313,5 @@ Survivors: 49
 | X08 | (?i) added | `new UiSelector().classNameMatches("(?i)android\.widget\.TextView\|android\.view\.View").text("x")` | equivalent: no class differs from these class names only by case |
 | X09 | regex unescaped | `new UiSelector().classNameMatches("android.widget.ImageButton\|android.widget.Button")` | equivalent: an unescaped . in a dotted Java or resource name matches another character only in names no app has |
 | X09 | (?i) added | `new UiSelector().classNameMatches("(?i)android\.widget\.ImageButton\|android\.widget\.Button")` | equivalent: no class differs from these class names only by case |
+
+Left out, the device rejects the regex: G15 plain → unescaped regex.

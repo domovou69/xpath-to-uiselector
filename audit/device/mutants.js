@@ -112,12 +112,20 @@ function caseMutants(c) {
 // a screen as the app gets it: a mutant result counts only on the version of the screen it ran on
 const screenHash = sc => crypto.createHash('sha256').update(JSON.stringify(sc)).digest('hex').slice(0, 12);
 
-// The state of mutant `m` in a mutant run `doc` on the current `screens`: killed (`by` the first screen that tells it
-// apart), survived (run with its current UiSelector on every current screen, told apart on none) or not run.
+// a lookup that failed: the device's regex compiler rejected the mutant (it is no mutant), or anything else (a
+// timeout, a lost session, the case's own lookup failing), which tells nothing and is run again
+const invalidRegex = x => x.outcome === 'UISEL_ERROR' && /PatternSyntaxException/.test(x.error || '');
+const failed = x => x.outcome === 'OWN_ERROR' || x.outcome === 'UISEL_ERROR' || x.outcome === 'XPATH_ERROR';
+
+// The state of mutant `m` in a mutant run `doc` on the current `screens`: killed (`by` the first screen whose list
+// differs), survived (run with its current UiSelector on every current screen, told apart on none), invalid (the
+// device rejects its regex: not counted) or not run. A failed lookup is no result.
 function mutantState(doc, m, screens) {
   const r = doc?.mutants?.[m.key];
   if (!r || r.ui !== m.ui) return { state: 'not run' };
-  const on = sc => (r.screens[sc.name]?.hash === screenHash(sc) ? r.screens[sc.name] : null);
+  const at = sc => (r.screens[sc.name]?.hash === screenHash(sc) ? r.screens[sc.name] : null);
+  if (screens.some(sc => at(sc) && invalidRegex(at(sc)))) return { state: 'invalid', r };
+  const on = sc => (at(sc) && !failed(at(sc)) ? at(sc) : null);
   const killed = screens.find(sc => on(sc) && on(sc).outcome !== 'EQUAL');
   if (killed) return { state: 'killed', by: killed.name, r };
   return screens.every(on) ? { state: 'survived', r } : { state: 'not run' };
@@ -196,4 +204,4 @@ const DECISIONS = {
   'X09|(?i) added': { equivalent: EQ.iClass },
 };
 
-module.exports = { MUTANTS, FUZZ_KINDS, mutantsOf, caseMutants, screenHash, mutantState, DECISIONS };
+module.exports = { MUTANTS, FUZZ_KINDS, mutantsOf, caseMutants, screenHash, mutantState, failed, DECISIONS };

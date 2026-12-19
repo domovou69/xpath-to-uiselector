@@ -83,7 +83,7 @@ their own resource ids for that reason.
   constructs such as `instance − 1`, a dropped container, a dropped `(?-s:)`). On the five old screens 239 survived:
   near misses were missing (a value with more text after it or in another case, a subclass whose name ends like the
   class, such as `CheckedTextView` or `ExpandableListView`). The `traps` screen kills all of those that a real app
-  can tell apart: 458 killed, 46 equivalent, 3 deferred ([s-summary-appium4.md](results/s-summary-appium4.md#mutants)).
+  can tell apart: 457 killed, 46 equivalent, 3 deferred; 1 left out, the device's regex compiler rejects it ([s-summary-appium4.md](results/s-summary-appium4.md#mutants)).
 - No converter error: no survivor was a better conversion than the case's own.
 - H11 (`matches(@text,"Line 1.Line 2")`) found nothing on any screen before; on `traps` it finds `Line 1xLine 2` and
   `Line 1\rLine 2` on both sides (XP-03: the XPath dot takes `\r` under `UNIX_LINES`).
