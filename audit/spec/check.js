@@ -6,11 +6,18 @@
 //   - a case cites an id that does not exist;
 //   - case ids repeat or do not look like A01;
 //   - an exact/close case has no UiSelector, or one the server's parser would
-//     reject (lib/uiselector.js); a close case has no warning; a skip no reason.
-const { readdirSync, readFileSync } = require('fs');
+//     reject (lib/uiselector.js); a close case has no warning; a skip no reason;
+//   - an exact/close S case has a mutant (audit/device/mutants.js) with no result on the current S screens in the
+//     newest mutant run (audit/device/results/s-mutants*.json), a survivor has no decision (equivalent or deferred,
+//     DECISIONS in mutants.js), or a decision names a mutant that is not a survivor.
+const { existsSync, readdirSync, readFileSync } = require('fs');
 const { join } = require('path');
 const { CASES, K_CASES } = require('./cases');
 const { parseUiSelector } = require('../../lib/uiselector');
+const { SCREENS } = require('../device/screens');
+const { caseMutants, mutantState, DECISIONS } = require('../device/mutants');
+
+const RESULTS = join(__dirname, '..', 'device', 'results');
 
 const REF_DIR = join(__dirname, '..', '..', 'reference');
 
@@ -24,6 +31,39 @@ function referenceIds() {
     }
   }
   return ids;
+}
+
+// the newest S mutant run (by date, then name), or null
+function mutantRun() {
+  const files = existsSync(RESULTS) ? readdirSync(RESULTS).filter(f => /^s-mutants(-[\w.-]+)?\.json$/.test(f)) : [];
+  const runs = files.map(f => ({ f, doc: JSON.parse(readFileSync(join(RESULTS, f), 'utf8')) }));
+  runs.sort((a, b) => (a.doc.date + a.f < b.doc.date + b.f ? 1 : -1));
+  return runs[0] || null;
+}
+
+// mutants of the exact and close S cases with no run on the current screens, survivors without a decision, decisions
+// without a survivor
+function checkMutants(problems) {
+  const run = mutantRun();
+  const rerun = 'run `node audit/device/run.js --mutants --resume --out <name>` on the emulator';
+  if (!run) { problems.push(`no S mutant run in audit/device/results/: ${rerun}`); return 0; }
+  const survivors = new Set();
+  let n = 0;
+  for (const c of CASES) {
+    const missing = [];
+    for (const m of caseMutants(c)) {
+      n++;
+      const st = mutantState(run.doc, m, SCREENS).state;
+      if (st === 'not run') missing.push(m.kind);
+      if (st === 'survived') {
+        survivors.add(m.key);
+        if (!DECISIONS[m.key]) problems.push(`${m.key}: the mutant survives (${m.ui}) and has no decision: add a trap to audit/device/screens.js or a DECISIONS entry in audit/device/mutants.js`);
+      }
+    }
+    if (missing.length) problems.push(`${c.id}: ${missing.length} mutant${missing.length > 1 ? 's' : ''} with no result on the current S screens in ${run.f} (${missing.join(', ')}): ${rerun}`);
+  }
+  for (const key of Object.keys(DECISIONS)) if (!survivors.has(key)) problems.push(`DECISIONS ${key}: no such survivor in ${run.f}; remove the entry`);
+  return n;
 }
 
 function check() {
@@ -59,10 +99,12 @@ function check() {
     if (!cited.has(id)) problems.push(`reference ${id} (${file}) is not cited by any S case`);
   }
 
+  const mutants = checkMutants(problems);
+
   const count = kind => CASES.filter(c => c.expect === kind).length;
   return {
     problems,
-    summary: `${CASES.length} S cases (${count('exact')} exact, ${count('close')} close, ${count('skip')} skip) and ${K_CASES.length} K cases (Compose), ${ids.size} reference rows, all cited`,
+    summary: `${CASES.length} S cases (${count('exact')} exact, ${count('close')} close, ${count('skip')} skip) and ${K_CASES.length} K cases (Compose), ${ids.size} reference rows, all cited; ${mutants} S mutants, each run on the current screens`,
   };
 }
 

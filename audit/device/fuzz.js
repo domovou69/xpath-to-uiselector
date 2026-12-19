@@ -28,6 +28,7 @@ const crypto = require('node:crypto');
 const { Session, UI, launch, requirePower, device, stack } = require('./wd');
 const { SEED, currentItems, generate, form } = require('./fuzz-screens');
 const corpus = require('../corpus/android-locators.json');
+const { FUZZ_KINDS, mutantsOf: mutate } = require('./mutants');
 
 const args = process.argv.slice(2);
 const opt = k => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : undefined; };
@@ -137,37 +138,10 @@ const transient = r => [r?.x?.error, r?.u?.error].some(e => /timeout|could not p
 const strict = it => it.outcome === 'exact' || it.warnings.every(w => RUNTIME_ONLY.has(w));
 
 // Mutants (--mutants): wrong UiSelectors made from an exact item's own, run on its own screen. A mutant the
-// screen tells apart from the XPath is killed; the share killed shows how strong the traps are.
-const STR = String.raw`"((?:[^"\\]|\\.)*)"`;
-const MUTANTS = [
-  // the case-insensitive methods the converter never emits (SEL-02)
-  ['contains → *Contains', u => {
-    const re = /\.(text|description|resourceId)Matches\("\(\?s\)\.\*([\w ]+)\.\*"\)/, m = re.exec(u);
-    // only where a letter has a case: *Contains differs from the regex by its case folding (an equivalent mutant otherwise)
-    return m && m[2].toLowerCase() !== m[2].toUpperCase() ? u.replace(re, '.$1Contains("$2")') : u;
-  }],
-  ['eq → *StartsWith', u => u.replace(new RegExp(`\\.(text|description)\\(${STR}\\)`), '.$1StartsWith("$2")')],
-  ['eq → *Contains', u => u.replace(new RegExp(`\\.(text|description)\\(${STR}\\)`), '.$1Contains("$2")')],
-  ['no className', u => (/\)\.\w+\(/.test(u.replace(/^new UiSelector\(\)\.className\("[^"]*"\)/, '')) ? u.replace(/^(new UiSelector\(\))\.className\("[^"]*"\)/, '$1') : u)],
-  ['first criterion dropped', u => { const m = /^new UiSelector\(\)(\.\w+\((?:"(?:[^"\\]|\\.)*"|\w+)\))(\.\w+\()/.exec(u); return m ? u.replace(m[1], '') : u; }],
-  ['last criterion dropped', u => { const m = /^(new UiSelector\(\)\.\w+\((?:"(?:[^"\\]|\\.)*"|\w+)\).*)(\.\w+\((?:"(?:[^"\\]|\\.)*"|\w+)\))$/.exec(u); return m && !/childSelector/.test(u) ? m[1] : u; }],
-  ['instance + 1', u => u.replace(/\.instance\((\d+)\)/, (_, n) => `.instance(${+n + 1})`)],
-  ['index + 1', u => u.replace(/\.index\((\d+)\)/, (_, n) => `.index(${+n + 1})`)],
-  ['boolean flipped', u => u.replace(/\.(checked|checkable|clickable|enabled|focusable|focused|longClickable|scrollable|selected)\((true|false)\)/, (_, m, v) => `.${m}(${v === 'true' ? 'false' : 'true'})`)],
-  ['plain → regex, no anchor', u => u.replace(new RegExp(`\\.(text|description|resourceId)\\(${STR}\\)`), (_, m, v) => `.${m}Matches("(?s).*${v.replace(/[\^$.|?*+()[\]{}]/g, '\\$&')}.*")`)],
-  ['text ↔ description', u => u.replace(/\.(text|description)(Matches)?\(/, (_, a, r) => `.${a === 'text' ? 'description' : 'text'}${r || ''}(`)],
-  ['resource id without package', u => u.replace(/\.resourceId\("[^"]*:id\/([^"]*)"\)/, '.resourceId("$1")')],
-  ['regex unescaped', u => (/Matches\(/.test(u) ? u.replace(/\\([.^$|?*+()[\]{}])/g, '$1') : u)],
-  ['plain → unescaped regex', u => u.replace(new RegExp(`\\.(text|description|resourceId)\\(${STR}\\)`), (m0, m, v) => (/[.^$|?*+()[\]{}]/.test(v) ? `.${m}Matches("${v}")` : m0))],
-  // textMatches and descriptionMatches compile with DOTALL (SEL-03): there (?s) changes nothing
-  ['(?s) dropped', u => (/(resourceId|className|packageName)Matches\("\(\?s\)/.test(u) ? u.replace(/((?:resourceId|className|packageName)Matches\(")\(\?s\)/, '$1') : u)],
-  // only where a letter has a case: on other values (?i) changes nothing (an equivalent mutant)
-  ['(?i) added', u => { const m = /Matches\("((?:[^"\\]|\\.)*)"/.exec(u); const body = m && m[1].replace(/\(\?[a-z-]*:?/g, '').replace(/\\./g, ''); return body && body.toLowerCase() !== body.toUpperCase() ? u.replace(/Matches\("/, 'Matches("(?i)') : u; }],
-  ['className → classNameMatches', u => u.replace(/\.className\("(?:[^"]*\.)?([^".]+)"\)/, '.classNameMatches(".*$1")')],
-  ['ends → contains', u => u.replace(/(\w+Matches)\("(\(\?s\)\.\*)((?:[^"\\]|\\.)*)"\)/, (m0, m, a, b) => (b.endsWith('.*') ? m0 : `${m}("${a}${b}.*")`))],
-  ['starts → contains', u => u.replace(/(\w+Matches)\("\(\?s\)((?:[^"\\]|\\.)*)\.\*"\)/, (m0, m, b) => (b.startsWith('.*') || b.startsWith('(?=') ? m0 : `${m}("(?s).*${b}.*")`))],
-];
-const mutantsOf = it => MUTANTS.map(([name, f]) => [name, f(it.uiselector)]).filter(([, u]) => u !== it.uiselector);
+// screen tells apart from the XPath is killed; the share killed shows how strong the traps are. The kinds live in
+// mutants.js, shared with the S mutant run (run.js --mutants); the fuzz runs the kinds it has always run.
+const MUTANTS = FUZZ_KINDS;
+const mutantsOf = it => mutate(it.uiselector, MUTANTS);
 const MUTANTS_PER_KIND = 150;
 // the first MUTANTS_PER_KIND exact items (in key order) that each mutant applies to
 function mutantPlan(items) {
