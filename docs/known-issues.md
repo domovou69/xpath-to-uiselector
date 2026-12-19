@@ -28,6 +28,7 @@ Last reviewed: 2026-12-17 (Appium 4 re-check). Before that: 2026-10-26 (code rev
 | P3 | Python keeps the backslash of `\$ \{ \} \/ \# \`` | `decodeLiteral` drops the backslash of these escapes for every C-escape language; Python keeps it, so `"//*[@text='\$5']"` is converted as text `$5`. From reading the code, not run. | no | When the Python path of `lib/literal.js` is touched |
 | P3 | Web XPath with a class test on a named element still converts | `//button[matches(@class,'btn')]` and `//div[contains(@class,"x")] \| //span[contains(@class,"x")]` become a `classNameMatches` that matches nothing: the element-name check skips neither `matches()` nor a union of names. | no | When the union code or the class check in `lib/converter.js` is touched |
 | P3 | "New capability" ignores DEPTH / TOAST | A skip probe that differs from the XPath only below the 70-level limit or by a toast is not reported (`audit/capabilities.js` needs EQUAL on every screen). | n/a | When `audit/capabilities.js` is touched |
+| P3 | `generate()` in `audit/device/fuzz-screens.js` loops forever on a long absolute path | A 10-step `/hierarchy/...` XPath (`x523` of the corpus sample) never returns from `generate()`. Audit tool only, the converter is not affected. The class-chain stage-0 pilot works around it with a skeleton screen for that id. Fix: an iteration cap, or handle a long absolute path. | yes (1 literal) | When `audit/device/fuzz-screens.js` is touched |
 
 ## Possible new conversions
 
