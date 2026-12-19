@@ -238,6 +238,18 @@ In order:
 4. [optional] Known issues: code review of `lib/` 2026-10-26, the three silent wrong results fixed (PRs #35, #36),
    the rest listed with priorities in [docs/known-issues.md](docs/known-issues.md), fixed when that code is touched.
 
+## Audit 2.x (2026-12-19)
+
+Gaps found after 2.0.0 by an audit of the project (no code). Versions are the newest Sauce Labs image only
+(`audit/upstream.json` `checked`: Appium 4.0.1, driver 10.1.0, server 11.5.0), default driver settings, never npm
+`latest`. Each item has its own branch and PR; update the status here when it changes.
+
+| Item | Status | What | Result |
+| --- | --- | --- | --- |
+| A1 | done | Node 26 in the CI matrix next to 20, 22 and 24 (`engines` stays `>=20`) | `npm test`, `npm run spec:check` and `node site/test.js` pass on Node 26.13.1 locally; CI green on 20, 22, 24, 26 (PR #47) |
+| A2 | todo | Jetpack Compose screen in LocatorLab and its own edge cases (series K): `testTag` with and without `testTagsAsResourceId`, merged semantics, `android.view.View` and null class, `contentDescription`, `LazyColumn`, a `Text` inside a `Button`, an item scrolled out of view | |
+| B | todo | A mutant check per S case (reuse `MUTANTS` of `audit/device/fuzz.js`), two device runs | |
+
 ## Coverage of skipped forms (2026-10-21)
 
 The 475 real-world skips were grouped: convertible forms, rewrite hints, web / iOS attributes, the rest unchanged.

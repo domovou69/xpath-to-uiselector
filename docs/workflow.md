@@ -90,7 +90,7 @@ flowchart LR
 
 ## 5. PR and merge
 
-One branch and one PR per change, from a fresh `main`. CI runs the unit tests (Node 20, 22, 24), `spec:check` and the
+One branch and one PR per change, from a fresh `main`. CI runs the unit tests (Node 20, 22, 24, 26), `spec:check` and the
 playground parity check. The maintainer reviews and merges, then closes the upstream issue. A change to `lib/`
 redeploys the playground.
 

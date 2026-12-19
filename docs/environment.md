@@ -53,7 +53,7 @@ Older versions than Android 16 were not run.
 | --- | --- |
 | Machine | Apple M1 Pro, 16 GB |
 | macOS | 26.6.2 |
-| Node / npm | 24.21.0 / 12.2.0 (the package itself supports Node 20+; CI runs 20, 22 and 24) |
+| Node / npm | 24.21.0 / 12.2.0 (the package itself supports Node 20+; CI runs 20, 22, 24 and 26) |
 | JDK, Android SDK | as in the benchmark: JDK bundled with Android Studio, `~/Library/Android/sdk`; Appium needs `ANDROID_HOME` and `JAVA_HOME` exported |
 
 ## Oracle app
