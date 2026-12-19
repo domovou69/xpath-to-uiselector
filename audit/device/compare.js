@@ -32,6 +32,7 @@ const WHY = {
   'P04|deep': 'same as P04 on attrs',
   'P04|windows': 'the toast (TOAST, SRV-13) lives a few seconds; in the base it was still in the page source, here it was gone. Run right after the screen appears, API 37 also gives 13 and 5 for P04 and H04',
   'H04|windows': 'the toast, as for P04 on windows',
+  'A24|windows': 'the toast, as for P04 on windows: in the 2026-12-19 run (traps screen added) it was gone before the lookup',
   // matrix fuzz: in the base, one attribute of the last element was read back empty (both lookups share one
   // fingerprint read); rerun on API 36 on the same screen (r-fuzz-api36check.json) it reads as on API 37
   'd26b9a5c54cc|m16s1': 'the base read content-desc "Item 7" of the last element as empty once; rerun on API 36 (r-fuzz-api36check.json) it reads "Item 7", as on API 37',

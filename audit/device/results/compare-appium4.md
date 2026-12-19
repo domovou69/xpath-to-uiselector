@@ -7,22 +7,22 @@ content-desc, bounds; in order) agree. "Apart from bounds" means only the bounds
 ## Edge cases
 
 - base: `s-run.json`: AOSP_API_36, Android 16 (API 36), server 10.6.6, 2026-10-24
-- other: `s-run-appium4.json`: AOSP_API_36, Android 16 (API 36), server 11.5.0, 2026-12-17
+- other: `s-run-appium4.json`: AOSP_API_36, Android 16 (API 36), server 11.5.0, 2026-12-19
 
 Verdicts, base: CONFIRMED 103, xpath 49, DIFFERS 15, VACUOUS 3.
-Verdicts, other: CONFIRMED 116, xpath 48, DIFFERS 17, VACUOUS 3.
+Verdicts, other: CONFIRMED 117, xpath 48, DIFFERS 17, VACUOUS 2.
 
-850 edge-case pairs: 781 the same, 26 the same apart from bounds, 43 different, 0 not run on the other side.
+850 edge-case pairs: 780 the same, 26 the same apart from bounds, 44 different, 0 not run on the other side.
 
 | Screen | Same | Same apart from bounds | Different | Not run |
 | --- | --- | --- | --- | --- |
 | attrs | 168 | 0 | 2 | 0 |
 | tree | 168 | 0 | 2 | 0 |
 | deep | 168 | 0 | 2 | 0 |
-| windows | 168 | 0 | 2 | 0 |
+| windows | 167 | 0 | 3 | 0 |
 | nest | 109 | 26 | 35 | 0 |
 
-All 43 differences are explained; none comes from the OS.
+All 44 differences are explained; none comes from the OS.
 
 | Pair | Base counts | Other counts | Differences | Why |
 | --- | --- | --- | --- | --- |
@@ -32,6 +32,7 @@ All 43 differences are explained; none comes from the OS.
 | X02 on tree | 13/4 XPATH_ONLY | 13/13 EQUAL | outcome XPATH_ONLY → EQUAL; probe SET_DIFFERS → not run; UiSelector only on one side; probe only on one side | server 11.5.0 no longer loses elements with classNameMatches (SRV-33): the UiSelector finds all the XPath finds, and the case is converted since 2.0.0 |
 | C06 on deep | 1/1 XPATH_ONLY | 1/1 EQUAL | outcome XPATH_ONLY → EQUAL; probe EQUAL → not run; UiSelector only on one side; probe only on one side | server 11.5.0 no longer loses elements with classNameMatches (SRV-33): the UiSelector finds all the XPath finds, and the case is converted since 2.0.0 |
 | X02 on deep | 1/1 XPATH_ONLY | 1/1 EQUAL | outcome XPATH_ONLY → EQUAL; probe EQUAL → not run; UiSelector only on one side; probe only on one side | server 11.5.0 no longer loses elements with classNameMatches (SRV-33): the UiSelector finds all the XPath finds, and the case is converted since 2.0.0 |
+| A24 on windows | 6/5 SET_DIFFERS | 5/5 EQUAL | outcome SET_DIFFERS → EQUAL; XPath count 6 → 5 | the toast, as for P04 on windows: in the 2026-12-19 run (traps screen added) it was gone before the lookup |
 | C06 on windows | 2/1 XPATH_ONLY | 2/2 EQUAL | outcome XPATH_ONLY → EQUAL; probe SET_DIFFERS → not run; UiSelector only on one side; probe only on one side | server 11.5.0 no longer loses elements with classNameMatches (SRV-33): the UiSelector finds all the XPath finds, and the case is converted since 2.0.0 |
 | X02 on windows | 2/1 XPATH_ONLY | 2/2 EQUAL | outcome XPATH_ONLY → EQUAL; probe SET_DIFFERS → not run; UiSelector only on one side; probe only on one side | server 11.5.0 no longer loses elements with classNameMatches (SRV-33): the UiSelector finds all the XPath finds, and the case is converted since 2.0.0 |
 | A01 on nest | 11/11 EQUAL | 13/13 EQUAL | XPath count 11 → 13; UiSelector count 11 → 13 | the `nest` screen has one more container than in the base run (added 2026-12-18 for E11) |
@@ -199,7 +200,7 @@ Both differences are explained; none comes from the OS.
 | d26b9a5c54cc on m16s1 | 5/5 EQUAL | 5/5 EQUAL | XPath elements differ; UiSelector elements differ | the base read content-desc "Item 7" of the last element as empty once; rerun on API 36 (r-fuzz-api36check.json) it reads "Item 7", as on API 37 |
 | d15848531853 on m16s2 | 4/4 EQUAL | 4/4 EQUAL | XPath elements differ; UiSelector elements differ | the base read text "成专成" of the last element as empty once (the XPath matched it by that text); rerun on API 36 (r-fuzz-api36check.json) it reads "成专成", as on API 37 |
 
-70 edge-case pairs are only in the other run (cases added since the base): see `s-summary-appium4.md`.
+254 edge-case pairs are only in the other run (cases added since the base): see `s-summary-appium4.md`.
 
 ## New capabilities and possible new conversions
 

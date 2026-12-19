@@ -19,7 +19,14 @@
 // written after every case to audit/device/results/s-run.json; --resume skips the case/screen pairs
 // already there. audit/device/results/s-summary.md is rewritten at the end (or with --summary only).
 // --out api37 writes s-run-api37.json and s-summary-api37.md instead (another device or Android version).
-//   node audit/device/run.js [--resume] [--only A01,E01] [--screens attrs,tree] [--summary] [--out api37]
+//
+// --mutants: the mutants of every exact and close case (audit/device/mutants.js) on every screen. A mutant is killed
+// on a screen where its element list differs from the list of the case's own UiSelector (for an exact case the S run
+// checks that this is the XPath's list; for a close case, and on a screen with a documented difference such as
+// DEPTH, it is the list the converter accepts). A failed lookup is no result and runs again with --resume. A killed mutant is not run on the later screens. Results: s-mutants.json (with --out,
+// s-mutants-<out>.json), saved after every case; --resume runs only what is missing or whose UiSelector changed. The
+// S summary gets a mutant column and section; `npm run spec:check` fails when a case has mutants with no run.
+//   node audit/device/run.js [--resume] [--only A01,E01] [--screens attrs,tree] [--summary] [--out api37] [--mutants]
 'use strict';
 
 const fs = require('node:fs');
@@ -29,6 +36,7 @@ const { SCREENS: S_SCREENS, COMPOSE } = require('./screens');
 const { CASES: S_CASES, K_CASES } = require('../spec/cases');
 const { composeForms } = require('./compose-forms');
 const { newCapabilities, possibleText, newText } = require('../capabilities');
+const { MUTANTS, caseMutants, DECISIONS, screenHash, mutantState: stateOn, failed } = require('./mutants');
 
 const args = process.argv.slice(2);
 const opt = k => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : undefined; };
@@ -39,6 +47,7 @@ const SCREENS = K ? [COMPOSE] : S_SCREENS;
 const CASES = K ? [...K_CASES, ...composeForms()] : S_CASES;
 const OUT = path.join(__dirname, 'results', `${K ? 'k' : 's'}-run${SUFFIX}.json`);
 const SUMMARY = path.join(__dirname, 'results', `${K ? 'k' : 's'}-summary${SUFFIX}.md`);
+const MUT_OUT = path.join(__dirname, 'results', `${K ? 'k' : 's'}-mutants${SUFFIX}.json`);
 const U = 'new UiSelector()';
 
 // Deferred conversions and new capabilities go to the end of the output; a new capability fails the run.
@@ -121,6 +130,122 @@ async function runCase(s, c) {
   return row;
 }
 
+// ---------------------------------------------------------------------------
+// Mutants (--mutants)
+// ---------------------------------------------------------------------------
+
+// findElements with fingerprints; an element id the screen has shown already keeps its fingerprint
+async function cachedLookup(s, cache, using, value) {
+  const r = await s.findAll(using, value);
+  if (r.error) return { ms: r.ms, error: r.error };
+  const fp = [];
+  for (const id of r.ids) { if (!cache.has(id)) cache.set(id, await s.fingerprint(id)); fp.push(cache.get(id)); }
+  return { ms: r.ms, n: fp.length, fp };
+}
+
+const mutantState = (doc, m) => stateOn(doc, m, SCREENS);
+
+// the screen that kills the most mutants first; the slow deep chain last
+const MUTANT_ORDER = ['traps', 'attrs', 'nest', 'tree', 'windows', 'deep', 'compose'];
+
+async function runMutants(s, cases, screens, host) {
+  const doc = fs.existsSync(MUT_OUT) && args.includes('--resume') ? JSON.parse(fs.readFileSync(MUT_OUT, 'utf8')) : { mutants: {} };
+  Object.assign(doc, { date: new Date().toISOString().slice(0, 10), host, device: device(), stack: stack(s), settings: await s.settings(),
+    screens: Object.fromEntries(SCREENS.map(sc => [sc.name, screenHash(sc)])) });
+  const save = () => fs.writeFileSync(MUT_OUT, JSON.stringify(doc, null, 1) + '\n');
+  const all = cases.flatMap(c => caseMutants(c).map(m => ({ ...m, c })));
+  // a record made with another UiSelector is dropped, and so is a screen result from another version of the screen
+  for (const m of all) {
+    const r = doc.mutants[m.key];
+    if (r && r.ui !== m.ui) delete doc.mutants[m.key];
+    else if (r) for (const [sc, x] of Object.entries(r.screens)) if (x.hash !== doc.screens[sc]) delete r.screens[sc];
+  }
+  const t0 = Date.now();
+  let done = 0;
+  console.log(`mutants: ${all.length} of ${cases.filter(c => caseMutants(c).length).length} cases`);
+  const order = [...screens].sort((a, b) => MUTANT_ORDER.indexOf(a.name) - MUTANT_ORDER.indexOf(b.name));
+  for (const sc of order) {
+    const todo = all.filter(m => { const st = mutantState(doc, m).state, x = doc.mutants[m.key]?.screens[sc.name]; return (st === 'not run' || st === 'survived') && (!x || failed(x)); });
+    if (!todo.length) continue;
+    await launch(sc);
+    const cache = new Map();
+    console.log(`screen ${sc.name}: ${todo.length} mutants`);
+    for (const id of [...new Set(todo.map(m => m.case))]) {
+      const c = prepare(todo.find(m => m.case === id).c);
+      const own = await cachedLookup(s, cache, UI, c.uiselector);
+      const x = await cachedLookup(s, cache, 'xpath', c.xpath);
+      for (const m of todo.filter(t => t.case === id)) {
+        const u = await cachedLookup(s, cache, UI, c.substituted ? SUBST[id](m.ui) : m.ui);
+        const outcome = own.error ? 'OWN_ERROR' : compare(own, u);
+        const r = doc.mutants[m.key] ||= { case: id, kind: m.kind, ui: m.ui, ...(m.same.length ? { same: m.same } : {}), screens: {} };
+        const cnt = l => (l.error ? 'err' : l.n);
+        r.screens[sc.name] = { hash: doc.screens[sc.name], outcome, x: cnt(x), own: cnt(own), u: cnt(u), ...(u.error ? { error: u.error.slice(0, 160) } : {}) };
+        if (++done % 50 === 0) console.log(`  ${done} lookups, ${Math.round((Date.now() - t0) / 60000)} min`);
+      }
+      save();
+    }
+  }
+  save();
+  const st = all.map(m => mutantState(doc, m).state);
+  console.log(`mutants done in ${Math.round((Date.now() - t0) / 60000)} min: killed ${st.filter(x => x === 'killed').length}, survived ${st.filter(x => x === 'survived').length}, invalid ${st.filter(x => x === 'invalid').length}, not run ${st.filter(x => x === 'not run').length} → ${path.relative(process.cwd(), MUT_OUT)}`);
+}
+
+const caseMutantsAll = doc => CASES.flatMap(c => caseMutants(c).map(m => ({ ...m, ...mutantState(doc, m) })));
+
+// the mutant part of the summary: a cell per case and a section, or nothing when no mutant run exists
+function mutantSummary() {
+  const doc = fs.existsSync(MUT_OUT) ? JSON.parse(fs.readFileSync(MUT_OUT, 'utf8')) : null;
+  if (!doc) return { cell: () => null, lines: [] };
+  // a mutant whose regex the device rejects is left out, like one the parser rejects (mutants.js caseMutants)
+  const per = new Map(CASES.map(c => [c.id, caseMutants(c).map(m => ({ ...m, ...mutantState(doc, m), decision: DECISIONS[m.key] })).filter(m => m.state !== 'invalid')]));
+  const score = ms => {
+    const eq = ms.filter(m => m.state === 'survived' && m.decision?.equivalent).length;
+    const killed = ms.filter(m => m.state === 'killed').length;
+    return { n: ms.length, killed, eq, live: ms.length - eq, run: ms.filter(m => m.state !== 'not run').length };
+  };
+  const pct = (a, b) => (b ? `${((100 * a) / b).toFixed(1)} %` : '—');
+  const cell = id => {
+    const ms = per.get(id);
+    if (!ms.length) return 'none apply';
+    const sc = score(ms);
+    return `${sc.killed}/${sc.live}${sc.eq ? ` +${sc.eq} eq.` : ''}${sc.run < sc.n ? ` (${sc.n - sc.run} not run)` : ''}`;
+  };
+  const all = [...per.values()].flat();
+  const L = ['## Mutants', '',
+    `Generated from \`${path.basename(MUT_OUT)}\` (${doc.date}; stack: appium ${doc.stack.appium}, driver ${doc.stack.uiautomator2Driver}, server ${doc.stack.uiautomator2Server}). Can the`,
+    'screens tell a wrong conversion from the right one? A mutant is a wrong UiSelector made from a case\'s own',
+    '([mutants.js](../mutants.js): the R fuzz kinds and kinds for constructs of the S cases). It is killed when its element',
+    'list differs from the list of the case\'s own UiSelector on some screen: for an exact case the S run checks that this',
+    'is the XPath\'s list; for a close case, and on a screen with a documented difference (DEPTH, TOAST), it is the one the',
+    'converter accepts. A mutant whose regex the device rejects is left out. A survivor',
+    'is a mutant no screen element tells apart; each is either killed by a trap element in `screens.js` or recorded',
+    'as equivalent (it selects the same elements on any screen a real app can show) or deferred, with the reason.',
+    'Score = killed / (mutants − equivalent). The column "Mutants" above reads `killed/scored`.', '',
+    '| Group | Cases | Mutants | Killed | Equivalent | Deferred | Score |', '| --- | --- | --- | --- | --- | --- | --- |'];
+  const groups = [...new Set(CASES.filter(c => per.get(c.id).length).map(c => c.id[0]))];
+  for (const g of [...groups, 'all']) {
+    const ms = all.filter(m => g === 'all' || m.case[0] === g), sc = score(ms);
+    L.push(`| ${g} | ${new Set(ms.map(m => m.case)).size} | ${sc.n} | ${sc.killed} | ${sc.eq} | ${ms.filter(m => m.state === 'survived' && m.decision?.deferred).length} | ${pct(sc.killed, sc.live)} |`);
+  }
+  L.push('', '| Kind | Mutants | Killed | Survived |', '| --- | --- | --- | --- |');
+  for (const [kind] of MUTANTS) {
+    const ms = all.filter(m => m.kind === kind);
+    if (ms.length) L.push(`| ${kind} | ${ms.length} | ${ms.filter(m => m.state === 'killed').length} | ${ms.filter(m => m.state === 'survived').length} |`);
+  }
+  const surv = all.filter(m => m.state === 'survived');
+  L.push('', `Survivors: ${surv.length}${surv.length ? '' : '.'}`);
+  if (surv.length) {
+    L.push('', '| Case | Kind | Mutant | Decision |', '| --- | --- | --- | --- |');
+    const d = m => (m.decision?.equivalent ? `equivalent: ${m.decision.equivalent}` : m.decision?.deferred ? `deferred: ${m.decision.deferred}` : '**undecided**');
+    for (const m of surv) L.push(`| ${m.case} | ${m.kind} | \`${m.ui.replace(/\|/g, '\\|').replace(/\n/g, '\\n')}\` | ${d(m)} |`);
+  }
+  const invalid = caseMutantsAll(doc).filter(m => m.state === 'invalid');
+  if (invalid.length) L.push('', `Left out, the device rejects the regex: ${invalid.map(m => `${m.case} ${m.kind}`).join(', ')}.`);
+  const notRun = all.filter(m => m.state === 'not run');
+  if (notRun.length) L.push('', `Not run: ${notRun.length} (${[...new Set(notRun.map(m => m.case))].join(', ')}).`);
+  return { cell, lines: [...L, ''] };
+}
+
 // a known, documented difference behind SET_DIFFERS, or null:
 //   DEPTH  every XPath element is also found by the UiSelector, in the same order; the extra ones lie
 //          below the 70-level limit of the page source (SRV-12), which UiSelector does not have
@@ -153,6 +278,7 @@ function verdict(c, runs) {
 
 function summary(doc) {
   const by = {};
+  const mut = mutantSummary();
   const lines = [`# ${K ? 'K (Compose)' : 'S'} run on the emulator`, '', `Generated by \`audit/device/run.js\` from \`${path.basename(OUT)}\` (${doc.date}). Stack: appium ${doc.stack.appium},`,
     `uiautomator2 driver ${doc.stack.uiautomator2Driver}, server ${doc.stack.uiautomator2Server}; ${doc.device.avd}, Android ${doc.device.android} (API ${doc.device.sdk}).`,
     '', `Columns per screen (${SCREENS.map(s => s.name).join(', ')}): XPath count / UiSelector count (for a skip case the`,
@@ -160,7 +286,8 @@ function summary(doc) {
     ...(K ? ['The K cases run on the Compose screen only (ComposeActivity.kt); "empty by design" = both sides find nothing.']
       : ['DEPTH: the UiSelector also finds elements below the 70-level page source limit (SRV-12). TOAST: the XPath also finds',
         'the toast (SRV-13). A07 and C07 run with LocatorLab\'s package in place of com.example.app.']), '',
-    `| Case | Expect | ${SCREENS.map(s => s.name).join(' | ')} | Verdict |`, `| --- | --- | ${SCREENS.map(() => '---').join(' | ')} | --- |`];
+    `| Case | Expect | ${SCREENS.map(s => s.name).join(' | ')} | Verdict |${mut.lines.length ? ' Mutants |' : ''}`,
+    `| --- | --- | ${SCREENS.map(() => '---').join(' | ')} | --- |${mut.lines.length ? ' --- |' : ''}`];
   for (const c of CASES) {
     const cells = SCREENS.map(sc => {
       const r = doc.runs[`${c.id}|${sc.name}`];
@@ -171,10 +298,11 @@ function summary(doc) {
     });
     const v = verdict(c, doc.runs);
     { const k = v.split(/[ ,]/)[0]; by[k] = (by[k] || 0) + 1; }
-    lines.push(`| ${c.id} | ${c.expect} | ${cells.join(' | ')} | ${v} |`);
+    lines.push(`| ${c.id} | ${c.expect} | ${cells.join(' | ')} | ${v} |${mut.lines.length ? ` ${c.expect === 'skip' ? '' : mut.cell(c.id)} |` : ''}`);
   }
+  if (mut.lines.length) lines.push('', ...mut.lines);
   lines.splice(lines.findIndex(l => l.startsWith('| Case')), 0, `Verdicts: ${Object.entries(by).map(([k, v]) => `${k} ${v}`).join(', ')}.`, '');
-  return lines.join('\n') + '\n';
+  return lines.join('\n').replace(/\n+$/, '') + '\n';
 }
 
 (async () => {
@@ -185,6 +313,11 @@ function summary(doc) {
   const screens = SCREENS.filter(sc => !opt('--screens') || opt('--screens').split(',').includes(sc.name));
   const cases = CASES.filter(c => !only || only.includes(c.id));
   const s = await Session.open();
+  if (args.includes('--mutants')) {
+    try { await runMutants(s, cases, screens, host); } finally { await s.close(); }
+    if (fs.existsSync(OUT)) fs.writeFileSync(SUMMARY, summary(JSON.parse(fs.readFileSync(OUT, 'utf8'))));
+    return;
+  }
   const out = doc || { date: null, runs: {} };
   Object.assign(out, { date: new Date().toISOString().slice(0, 10), host, device: device(), stack: stack(s), settings: await s.settings() });
   const save = () => { fs.mkdirSync(path.dirname(OUT), { recursive: true }); fs.writeFileSync(OUT, JSON.stringify(out, null, 1) + '\n'); };
