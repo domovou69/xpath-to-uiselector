@@ -133,6 +133,7 @@ const EQ = {
   c28: 'className("android.widget.ImageButton") already fixes the class: classNameMatches(".*Button.*") adds nothing',
   iClass: 'no class differs from these class names only by case',
   dotPkg: 'an unescaped . in a dotted Java or resource name matches another character only in names no app has',
+  lead: 'the regex already starts with .* after its flags: another .* in front adds nothing',
   bracket: '] outside a character class is a literal in Java regex: the same regex',
 };
 const DEF = {
@@ -144,6 +145,8 @@ const DEF = {
 //   deferred    a trap is possible but not added; docs/known-issues.md has the row
 // `npm run spec:check` fails on a survivor with no entry here and on an entry whose mutant is not a survivor.
 const DECISIONS = {
+  'C30|starts → contains': { equivalent: EQ.lead },
+  'H06|starts → contains': { equivalent: EQ.lead },
   'A05|plain → unescaped regex': { equivalent: EQ.dotPkg },
   'A21|ends → contains': { equivalent: EQ.dotdot },
   'A22|(?s) dropped': { equivalent: EQ.noLT },

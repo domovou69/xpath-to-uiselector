@@ -16,7 +16,7 @@ Verdicts: CONFIRMED 116, xpath 48, DIFFERS 17, VACUOUS 3.
 | A02 | exact | 1/1 | 0/0 | 0/0 | 0/0 | 0/0 | CONFIRMED | 1/6 |
 | A03 | exact | 1/1 | 1/1 | 1/1 | 1/1 | 0/0 | CONFIRMED | 7/9 |
 | A04 | exact | 1/1 | 0/0 | 0/0 | 0/0 | 0/0 | CONFIRMED | 1/6 |
-| A05 | exact | 1/1 | 0/0 | 0/0 | 0/0 | 0/0 | CONFIRMED | 3/5 |
+| A05 | exact | 1/1 | 0/0 | 0/0 | 0/0 | 0/0 | CONFIRMED | 3/4 +1 eq. |
 | A06 | exact | 2/2 | 0/0 | 0/0 | 0/0 | 3/3 | CONFIRMED | 0/1 |
 | A07 | exact | 127/127 | 49/49 | 79/120 DEPTH | 12/12 | 65/65 | CONFIRMED, except DEPTH | none apply |
 | A08 | skip | 38/2 probe SET_DIFFERS | 21/0 probe SET_DIFFERS | 71/0 probe SET_DIFFERS | 7/0 probe SET_DIFFERS | 34/4 probe SET_DIFFERS | xpath 38/21/71/7/34; probe SET_DIFFERS |  |
@@ -32,13 +32,13 @@ Verdicts: CONFIRMED 116, xpath 48, DIFFERS 17, VACUOUS 3.
 | A17 | exact | 1/1 | 0/0 | 0/0 | 0/0 | 0/0 | CONFIRMED | 1/3 |
 | A18 | skip | 0/2 probe SET_DIFFERS | 0/1 probe SET_DIFFERS | 0/0 | 0/1 probe SET_DIFFERS | 0/0 | xpath 0/0/0/0/0; probe SET_DIFFERS, EQUAL |  |
 | A20 | exact | 2/2 | 0/0 | 0/0 | 0/0 | 3/3 | CONFIRMED | 0/1 |
-| A21 | exact | 9/9 | 0/0 | 0/0 | 0/0 | 3/3 | CONFIRMED | 1/2 |
-| A22 | exact | 4/4 | 5/5 | 65/101 DEPTH | 1/1 | 9/9 | CONFIRMED, except DEPTH | 0/1 |
+| A21 | exact | 9/9 | 0/0 | 0/0 | 0/0 | 3/3 | CONFIRMED | 1/1 +1 eq. |
+| A22 | exact | 4/4 | 5/5 | 65/101 DEPTH | 1/1 | 9/9 | CONFIRMED, except DEPTH | 0/0 +1 eq. |
 | A23 | exact | 8/8 | 0/0 | 0/0 | 0/0 | 2/2 | CONFIRMED | 1/1 |
 | A24 | close | 89/85 SET_DIFFERS | 28/28 | 8/13 DEPTH | 6/5 TOAST | 31/30 SET_DIFFERS | DIFFERS (attrs: SET_DIFFERS; nest: SET_DIFFERS) | 1/1 |
 | A25 | close | 1/1 | 1/1 | 1/1 | 1/1 | 1/1 | CONFIRMED | 5/6 |
 | A26 | exact | 2/2 | 0/0 | 0/0 | 0/0 | 2/2 | CONFIRMED | 3/3 |
-| A27 | exact | 1/1 | 0/0 | 0/0 | 0/0 | 1/1 | CONFIRMED | 3/4 |
+| A27 | exact | 1/1 | 0/0 | 0/0 | 0/0 | 1/1 | CONFIRMED | 3/3 +1 eq. |
 | A19 | skip | 0 | 0 | 0 | 0 | 0 | xpath 0/0/0/0/0 |  |
 | B01 | exact | 1/1 | 0/0 | 0/0 | 0/0 | 0/0 | CONFIRMED | 1/1 |
 | B02 | exact | 1/1 | 1/1 | 0/0 | 0/0 | 0/0 | CONFIRMED | 3/4 |
@@ -62,9 +62,9 @@ Verdicts: CONFIRMED 116, xpath 48, DIFFERS 17, VACUOUS 3.
 | C02 | exact | 7/7 | 1/1 | 1/1 | 1/1 | 0/0 | CONFIRMED | 3/3 |
 | C03 | exact | 1/1 | 0/0 | 0/0 | 0/0 | 0/0 | CONFIRMED | 1/3 |
 | C04 | exact | 2/2 | 0/0 | 0/0 | 0/0 | 2/2 | CONFIRMED | 3/3 |
-| C05 | exact | 2/2 | 0/0 | 0/0 | 0/0 | 0/0 | CONFIRMED | 0/2 |
-| C06 | close | 8/8 | 13/13 | 1/1 | 2/2 | 13/13 | CONFIRMED | 0/2 |
-| C07 | exact | 127/127 | 49/49 | 79/120 DEPTH | 12/12 | 65/65 | CONFIRMED, except DEPTH | 0/4 |
+| C05 | exact | 2/2 | 0/0 | 0/0 | 0/0 | 0/0 | CONFIRMED | 0/1 +1 eq. |
+| C06 | close | 8/8 | 13/13 | 1/1 | 2/2 | 13/13 | CONFIRMED | 0/1 +1 eq. |
+| C07 | exact | 127/127 | 49/49 | 79/120 DEPTH | 12/12 | 65/65 | CONFIRMED, except DEPTH | 0/3 +1 eq. |
 | C08 | exact | 127/127 probe SET_DIFFERS | 49/49 probe SET_DIFFERS | 79/120 DEPTH probe SET_DIFFERS | 12/12 probe SET_DIFFERS | 65/65 probe SET_DIFFERS | CONFIRMED, except DEPTH | none apply |
 | C09 | close | 3/1 SET_DIFFERS | 0/0 | 0/0 | 0/0 | 0/0 | DIFFERS (attrs: SET_DIFFERS) | 2/2 |
 | C10 | skip | 1/0 probe SET_DIFFERS | 0/0 | 0/0 | 0/0 | 0/0 | xpath 1/0/0/0/0; probe SET_DIFFERS, EQUAL |  |
@@ -80,23 +80,23 @@ Verdicts: CONFIRMED 116, xpath 48, DIFFERS 17, VACUOUS 3.
 | C20 | skip | 0 | 0 | 0 | 0 | 0 | xpath 0/0/0/0/0 |  |
 | C21 | exact | 10/10 | 1/1 | 0/0 | 1/1 | 0/0 | CONFIRMED | 1/1 |
 | C22 | skip | 38 | 21 | 71 | 7 | 34 | xpath 38/21/71/7/34 |  |
-| C23 | close | 4/4 | 1/1 | 0/0 | 0/0 | 0/0 | CONFIRMED | 0/4 |
-| C24 | close | 8/8 | 13/13 | 1/1 | 2/2 | 13/13 | CONFIRMED | 0/3 |
-| C25 | close | 4/4 | 1/1 | 0/0 | 0/0 | 0/0 | CONFIRMED | 0/1 |
-| C26 | close | 7/7 | 13/13 | 1/1 | 2/2 | 13/13 | CONFIRMED | 1/3 |
-| C27 | close | 5/5 | 12/12 | 1/1 | 2/2 | 13/13 | CONFIRMED | 4/6 |
-| C28 | close | 2/2 | 1/1 | 0/0 | 0/0 | 0/0 | CONFIRMED | 2/5 |
-| C29 | close | 2/2 | 8/8 | 1/1 | 1/1 | 12/12 | CONFIRMED | 2/10 |
-| C30 | close | 2/2 | 1/1 | 0/0 | 0/0 | 0/0 | CONFIRMED | 0/3 |
-| C31 | close | 1/1 | 1/1 | 0/0 | 1/1 | 1/1 | CONFIRMED | 4/6 |
-| C32 | close | 0/0 | 7/3 SET_DIFFERS | 0/0 | 0/0 | 10/5 SET_DIFFERS | DIFFERS (tree: SET_DIFFERS; nest: SET_DIFFERS) | 2/5 |
+| C23 | close | 4/4 | 1/1 | 0/0 | 0/0 | 0/0 | CONFIRMED | 0/1 +3 eq. |
+| C24 | close | 8/8 | 13/13 | 1/1 | 2/2 | 13/13 | CONFIRMED | 0/1 +2 eq. |
+| C25 | close | 4/4 | 1/1 | 0/0 | 0/0 | 0/0 | CONFIRMED | 0/0 +1 eq. |
+| C26 | close | 7/7 | 13/13 | 1/1 | 2/2 | 13/13 | CONFIRMED | 1/1 +2 eq. |
+| C27 | close | 5/5 | 12/12 | 1/1 | 2/2 | 13/13 | CONFIRMED | 4/4 +2 eq. |
+| C28 | close | 2/2 | 1/1 | 0/0 | 0/0 | 0/0 | CONFIRMED | 2/2 +3 eq. |
+| C29 | close | 2/2 | 8/8 | 1/1 | 1/1 | 12/12 | CONFIRMED | 2/9 +1 eq. |
+| C30 | close | 2/2 | 1/1 | 0/0 | 0/0 | 0/0 | CONFIRMED | 0/0 +3 eq. |
+| C31 | close | 1/1 | 1/1 | 0/0 | 1/1 | 1/1 | CONFIRMED | 4/5 +1 eq. |
+| C32 | close | 0/0 | 7/3 SET_DIFFERS | 0/0 | 0/0 | 10/5 SET_DIFFERS | DIFFERS (tree: SET_DIFFERS; nest: SET_DIFFERS) | 2/4 +1 eq. |
 | C33 | skip | 0 | 0 | 0 | 0 | 0 | xpath 0/0/0/0/0 |  |
 | D01 | exact | 1/1 | 1/1 | 0/0 | 1/1 | 0/0 | CONFIRMED | 3/10 |
 | D02 | exact | 1/1 | 0/0 | 0/0 | 0/0 | 0/0 | CONFIRMED | 4/9 |
 | D03 | exact | 3/3 | 1/1 | 0/0 | 1/1 | 0/0 | CONFIRMED | 3/3 |
 | D04 | skip | 3 | 1 | 0 | 1 | 0 | xpath 3/1/0/1/0 |  |
 | D05 | exact | 14/14 | 0/0 | 0/0 | 0/0 | 0/0 | CONFIRMED | 3/3 |
-| D06 | exact | 2/2 | 1/1 | 0/0 | 1/1 | 0/0 | CONFIRMED | 2/3 |
+| D06 | exact | 2/2 | 1/1 | 0/0 | 1/1 | 0/0 | CONFIRMED | 2/2 +1 eq. |
 | D07 | skip | 124 | 41 | 78 | 11 | 53 | xpath 124/41/78/11/53 |  |
 | D08 | skip | 125 | 48 | 79 | 11 | 65 | xpath 125/48/79/11/65 |  |
 | D09 | exact | 1/1 | 0/0 | 0/0 | 0/0 | 0/0 | CONFIRMED | 4/6 |
@@ -120,7 +120,7 @@ Verdicts: CONFIRMED 116, xpath 48, DIFFERS 17, VACUOUS 3.
 | E08 | exact | 1/1 | 1/1 | 0/0 | 0/0 | 1/1 | CONFIRMED | 6/6 |
 | F01 | close | 0/0 | 5/3 SET_DIFFERS | 0/0 | 0/0 | 0/0 | DIFFERS (tree: SET_DIFFERS) | 3/9 |
 | F02 | skip | 0/0 | 0/3 probe SET_DIFFERS | 0/0 | 0/0 | 0/5 probe SET_DIFFERS | xpath 0/0/0/0/0; probe EQUAL, SET_DIFFERS |  |
-| F03 | close | 0/0 | 3/1 SET_DIFFERS | 0/0 | 0/0 | 0/0 | DIFFERS (tree: SET_DIFFERS) | 4/10 |
+| F03 | close | 0/0 | 3/1 SET_DIFFERS | 0/0 | 0/0 | 0/0 | DIFFERS (tree: SET_DIFFERS) | 4/9 +1 eq. |
 | F04 | skip | 6 | 15 | 3 | 4 | 15 | xpath 6/15/3/4/15 |  |
 | F05 | skip | 0 | 2 | 0 | 0 | 0 | xpath 0/2/0/0/0 |  |
 | F06 | skip | 0 | 2 | 0 | 1 | 0 | xpath 0/2/0/1/0 |  |
@@ -133,7 +133,7 @@ Verdicts: CONFIRMED 116, xpath 48, DIFFERS 17, VACUOUS 3.
 | G01 | exact | 1/1 | 0/0 | 0/0 | 0/0 | 0/0 | CONFIRMED | 1/2 |
 | G02 | exact | 1/1 | 0/0 | 0/0 | 0/0 | 0/0 | CONFIRMED | 1/2 |
 | G03 | exact | 1/1 | 0/0 | 0/0 | 0/0 | 0/0 | CONFIRMED | 1/6 |
-| G04 | exact | 1/1 | 0/0 | 0/0 | 0/0 | 0/0 | CONFIRMED | 1/7 |
+| G04 | exact | 1/1 | 0/0 | 0/0 | 0/0 | 0/0 | CONFIRMED | 1/6 +1 eq. |
 | G05 | exact | 1/1 | 0/0 | 0/0 | 0/0 | 0/0 | CONFIRMED | 1/6 |
 | G06 | exact | 1/1 | 0/0 | 0/0 | 0/0 | 0/0 | CONFIRMED | 2/7 |
 | G07 | exact | 1/1 | 0/0 | 0/0 | 0/0 | 0/0 | CONFIRMED | 2/3 |
@@ -148,34 +148,34 @@ Verdicts: CONFIRMED 116, xpath 48, DIFFERS 17, VACUOUS 3.
 | G16 | exact | 1/1 | 0/0 | 0/0 | 0/0 | 0/0 | CONFIRMED | 1/2 |
 | H01 | exact | 2/2 | 0/0 | 0/0 | 0/0 | 0/0 | CONFIRMED | 1/2 |
 | H14 | exact | 6/6 | 1/1 | 1/1 | 1/1 | 0/0 | CONFIRMED | 4/4 |
-| H15 | exact | 6/6 | 1/1 | 0/0 | 1/1 | 0/0 | CONFIRMED | 1/2 |
-| H02 | exact | 13/13 | 1/1 | 1/1 | 1/1 | 0/0 | CONFIRMED | 1/2 |
+| H15 | exact | 6/6 | 1/1 | 0/0 | 1/1 | 0/0 | CONFIRMED | 1/1 +1 eq. |
+| H02 | exact | 13/13 | 1/1 | 1/1 | 1/1 | 0/0 | CONFIRMED | 1/1 +1 eq. |
 | H03 | skip | 127/87 probe SET_DIFFERS | 49/28 probe SET_DIFFERS | 79/13 probe SET_DIFFERS | 12/5 probe SET_DIFFERS | 65/34 probe SET_DIFFERS | xpath 127/49/79/12/65; probe SET_DIFFERS |  |
 | H04 | exact | 70/70 | 25/25 | 8/13 DEPTH | 4/4 | 30/30 | CONFIRMED, except DEPTH | 2/2 |
-| H05 | close | 5/5 | 1/1 | 0/0 | 1/1 | 0/0 | CONFIRMED | 1/2 |
-| H06 | close | 13/13 | 1/1 | 1/1 | 1/1 | 0/0 | CONFIRMED | 1/3 |
+| H05 | close | 5/5 | 1/1 | 0/0 | 1/1 | 0/0 | CONFIRMED | 1/1 +1 eq. |
+| H06 | close | 13/13 | 1/1 | 1/1 | 1/1 | 0/0 | CONFIRMED | 1/1 +2 eq. |
 | H07 | exact | 4/4 probe SET_DIFFERS | 1/1 | 0/0 | 1/1 | 0/0 | CONFIRMED | 2/2 |
-| H13 | exact | 4/4 | 0/0 | 0/0 | 0/0 | 0/0 | CONFIRMED | 1/2 |
+| H13 | exact | 4/4 | 0/0 | 0/0 | 0/0 | 0/0 | CONFIRMED | 1/1 +1 eq. |
 | H08 | skip | 4/5 probe SET_DIFFERS | 1/1 | 0/0 | 1/1 | 0/0 | xpath 4/1/0/1/0; probe SET_DIFFERS, EQUAL |  |
 | H09 | skip | err XPATH_ERROR | err XPATH_ERROR | err XPATH_ERROR | err XPATH_ERROR | err XPATH_ERROR | xpath error/error/error/error/error |  |
 | H10 | exact | 1/1 | 0/0 | 0/0 | 0/0 | 0/0 | CONFIRMED | 2/2 |
 | H11 | exact | 0/0 probe SET_DIFFERS | 0/0 | 0/0 | 0/0 | 0/0 | VACUOUS (no match on any screen) | 1/4 |
-| H12 | exact | 1/1 | 0/0 | 0/0 | 0/0 | 0/0 | CONFIRMED | 1/3 |
+| H12 | exact | 1/1 | 0/0 | 0/0 | 0/0 | 0/0 | CONFIRMED | 1/2 +1 eq. |
 | L01 | close | 10/13 SET_DIFFERS | 1/1 | 1/1 | 1/1 | 0/0 | DIFFERS (attrs: SET_DIFFERS) | 1/1 |
 | L02 | close | 7/9 SET_DIFFERS | 1/1 | 1/1 | 1/1 | 0/0 | DIFFERS (attrs: SET_DIFFERS) | 1/1 |
 | L03 | close | 2/3 SET_DIFFERS | 0/0 | 0/0 | 0/0 | 2/2 | DIFFERS (attrs: SET_DIFFERS) | 1/1 |
 | L04 | close | 1/1 | 0/0 | 0/0 | 0/0 | 0/1 SET_DIFFERS | DIFFERS (nest: SET_DIFFERS) | 1/1 |
 | L05 | close | 0/0 | 0/3 SET_DIFFERS | 0/0 | 0/0 | 0/5 SET_DIFFERS | DIFFERS (tree: SET_DIFFERS; nest: SET_DIFFERS) | 2/3 |
-| L06 | close | 4/5 SET_DIFFERS | 1/1 | 0/0 | 1/1 | 0/0 | DIFFERS (attrs: SET_DIFFERS) | 1/2 |
+| L06 | close | 4/5 SET_DIFFERS | 1/1 | 0/0 | 1/1 | 0/0 | DIFFERS (attrs: SET_DIFFERS) | 1/1 +1 eq. |
 | X01 | exact | 4/4 | 2/2 | 0/0 | 0/0 | 0/0 | CONFIRMED | 2/3 |
-| X02 | close | 7/7 | 13/13 | 1/1 | 2/2 | 13/13 | CONFIRMED | 1/3 |
+| X02 | close | 7/7 | 13/13 | 1/1 | 2/2 | 13/13 | CONFIRMED | 1/1 +2 eq. |
 | X03 | skip | 3 | 1 | 0 | 0 | 0 | xpath 3/1/0/0/0 |  |
 | X04 | exact | 4/4 | 2/2 | 0/0 | 0/0 | 0/0 | CONFIRMED | 2/3 |
-| X05 | exact | 2/2 | 0/0 | 0/0 | 0/0 | 0/0 | CONFIRMED | 1/3 |
+| X05 | exact | 2/2 | 0/0 | 0/0 | 0/0 | 0/0 | CONFIRMED | 1/2 +1 eq. |
 | X06 | exact | 1/1 | 1/1 | 1/1 | 1/1 | 0/0 | CONFIRMED | 6/6 |
-| X07 | close | 5/5 | 12/12 | 1/1 | 2/2 | 13/13 | CONFIRMED | 4/6 |
-| X08 | close | 2/1 SET_DIFFERS | 0/0 | 0/0 | 0/0 | 0/0 | DIFFERS (attrs: SET_DIFFERS) | 8/11 |
-| X09 | close | 7/7 | 13/13 | 1/1 | 2/2 | 13/13 | CONFIRMED | 1/3 |
+| X07 | close | 5/5 | 12/12 | 1/1 | 2/2 | 13/13 | CONFIRMED | 4/4 +2 eq. |
+| X08 | close | 2/1 SET_DIFFERS | 0/0 | 0/0 | 0/0 | 0/0 | DIFFERS (attrs: SET_DIFFERS) | 8/9 +2 eq. |
+| X09 | close | 7/7 | 13/13 | 1/1 | 2/2 | 13/13 | CONFIRMED | 1/1 +2 eq. |
 | P01 | skip | 0 | 0 | 0 | 0 | 0 | xpath 0/0/0/0/0 |  |
 | P02 | skip | 0 | 0 | 0 | 0 | 0 | xpath 0/0/0/0/0 |  |
 | P03 | skip | 0/0 | 0/0 | 0/0 | 1/0 probe SET_DIFFERS | 0/0 | xpath 0/0/0/1/0; probe EQUAL, SET_DIFFERS |  |
@@ -210,21 +210,21 @@ Score = killed / (mutants − equivalent). The column "Mutants" above reads `kil
 
 | Group | Cases | Mutants | Killed | Equivalent | Deferred | Score |
 | --- | --- | --- | --- | --- | --- | --- |
-| A | 18 | 65 | 37 | 0 | 0 | 56.9 % |
+| A | 18 | 65 | 37 | 4 | 0 | 60.7 % |
 | B | 15 | 22 | 19 | 0 | 0 | 86.4 % |
-| C | 24 | 82 | 39 | 0 | 0 | 47.6 % |
-| D | 7 | 44 | 22 | 0 | 0 | 50.0 % |
+| C | 24 | 82 | 39 | 22 | 3 | 65.0 % |
+| D | 7 | 44 | 22 | 1 | 0 | 51.2 % |
 | E | 8 | 52 | 36 | 0 | 0 | 69.2 % |
-| F | 6 | 28 | 13 | 0 | 0 | 46.4 % |
-| G | 15 | 75 | 19 | 0 | 0 | 25.3 % |
-| H | 12 | 30 | 18 | 0 | 0 | 60.0 % |
-| L | 6 | 9 | 7 | 0 | 0 | 77.8 % |
-| X | 8 | 38 | 25 | 0 | 0 | 65.8 % |
+| F | 6 | 28 | 13 | 1 | 0 | 48.1 % |
+| G | 15 | 75 | 19 | 1 | 0 | 25.7 % |
+| H | 12 | 30 | 18 | 7 | 0 | 78.3 % |
+| L | 6 | 9 | 7 | 1 | 0 | 87.5 % |
+| X | 8 | 38 | 25 | 9 | 0 | 86.2 % |
 | P | 1 | 1 | 1 | 0 | 0 | 100.0 % |
 | T | 3 | 13 | 2 | 0 | 0 | 15.4 % |
 | V | 8 | 37 | 26 | 0 | 0 | 70.3 % |
 | O | 1 | 11 | 4 | 0 | 0 | 36.4 % |
-| all | 132 | 507 | 268 | 0 | 0 | 52.9 % |
+| all | 132 | 507 | 268 | 46 | 3 | 58.1 % |
 
 | Kind | Mutants | Killed | Survived |
 | --- | --- | --- | --- |
@@ -275,7 +275,7 @@ Survivors: 239
 | A04 | plain → regex, no anchor | `new UiSelector().descriptionMatches("(?s).*Open menu.*")` | **undecided** |
 | A04 | eq → regex starts-with | `new UiSelector().descriptionMatches("(?s)Open menu.*")` | **undecided** |
 | A04 | eq → case-insensitive | `new UiSelector().descriptionMatches("(?i)Open menu")` | **undecided** |
-| A05 | plain → unescaped regex | `new UiSelector().resourceIdMatches("com.example.app:id/login")` | **undecided** |
+| A05 | plain → unescaped regex | `new UiSelector().resourceIdMatches("com.example.app:id/login")` | equivalent: an unescaped . in a dotted Java or resource name matches another character only in names no app has |
 | A05 | eq → case-insensitive | `new UiSelector().resourceIdMatches("(?i)com\.example\.app:id/login")` | **undecided** |
 | A06 | className → classNameMatches | `new UiSelector().classNameMatches(".*EditText")` | **undecided** |
 | A16 | eq → *StartsWith | `new UiSelector().className("android.view.View").textStartsWith("x")` | **undecided** |
@@ -287,54 +287,54 @@ Survivors: 239
 | A17 | eq → regex starts-with | `new UiSelector().resourceIdMatches("(?s)login.*")` | **undecided** |
 | A17 | eq → case-insensitive | `new UiSelector().resourceIdMatches("(?i)login")` | **undecided** |
 | A20 | className → classNameMatches | `new UiSelector().classNameMatches(".*EditText")` | **undecided** |
-| A21 | ends → contains | `new UiSelector().descriptionMatches("(?s).*.*")` | **undecided** |
-| A22 | (?s) dropped | `new UiSelector().resourceIdMatches(".+")` | **undecided** |
+| A21 | ends → contains | `new UiSelector().descriptionMatches("(?s).*.*")` | equivalent: (?s).*.* is (?s).* |
+| A22 | (?s) dropped | `new UiSelector().resourceIdMatches(".+")` | equivalent: a resource id, class name or package name holds no line terminator, so (?s) changes nothing |
 | A25 | className → classNameMatches | `new UiSelector().classNameMatches(".*TextView").textMatches("(?s).+").instance(1)` | **undecided** |
-| A27 | (?s) dropped | `new UiSelector().resourceIdMatches(".+").clickable(true)` | **undecided** |
+| A27 | (?s) dropped | `new UiSelector().resourceIdMatches(".+").clickable(true)` | equivalent: a resource id, class name or package name holds no line terminator, so (?s) changes nothing |
 | B02 | className → classNameMatches | `new UiSelector().classNameMatches(".*CheckBox").checked(false)` | **undecided** |
 | B15 | className → classNameMatches | `new UiSelector().classNameMatches(".*TextView").index(0)` | **undecided** |
 | B18 | className → classNameMatches | `new UiSelector().classNameMatches(".*TextView")` | **undecided** |
 | C03 | (?i) added | `new UiSelector().textMatches("(?i)(?s).*USD")` | **undecided** |
 | C03 | ends → contains | `new UiSelector().textMatches("(?s).*USD.*")` | **undecided** |
-| C05 | (?s) dropped | `new UiSelector().resourceIdMatches(".*:id/login.*")` | **undecided** |
+| C05 | (?s) dropped | `new UiSelector().resourceIdMatches(".*:id/login.*")` | equivalent: a resource id, class name or package name holds no line terminator, so (?s) changes nothing |
 | C05 | (?i) added | `new UiSelector().resourceIdMatches("(?i)(?s).*:id/login.*")` | **undecided** |
-| C06 | (?s) dropped | `new UiSelector().classNameMatches(".*Button.*")` | **undecided** |
+| C06 | (?s) dropped | `new UiSelector().classNameMatches(".*Button.*")` | equivalent: a resource id, class name or package name holds no line terminator, so (?s) changes nothing |
 | C06 | (?i) added | `new UiSelector().classNameMatches("(?i)(?s).*Button.*")` | **undecided** |
-| C07 | regex unescaped | `new UiSelector().packageNameMatches("(?s)com.example.*")` | **undecided** |
-| C07 | (?s) dropped | `new UiSelector().packageNameMatches("com\.example.*")` | **undecided** |
-| C07 | (?i) added | `new UiSelector().packageNameMatches("(?i)(?s)com\.example.*")` | **undecided** |
-| C07 | starts → contains | `new UiSelector().packageNameMatches("(?s).*com\.example.*")` | **undecided** |
+| C07 | regex unescaped | `new UiSelector().packageNameMatches("(?s)com.example.*")` | deferred: LocatorLab cannot set a node's package (the framework overwrites it): no screen can hold another package |
+| C07 | (?s) dropped | `new UiSelector().packageNameMatches("com\.example.*")` | equivalent: a resource id, class name or package name holds no line terminator, so (?s) changes nothing |
+| C07 | (?i) added | `new UiSelector().packageNameMatches("(?i)(?s)com\.example.*")` | deferred: LocatorLab cannot set a node's package (the framework overwrites it): no screen can hold another package |
+| C07 | starts → contains | `new UiSelector().packageNameMatches("(?s).*com\.example.*")` | deferred: LocatorLab cannot set a node's package (the framework overwrites it): no screen can hold another package |
 | C18 | starts → contains | `new UiSelector().textMatches("(?s).*21.*")` | **undecided** |
 | C19 | (?i) added | `new UiSelector().textMatches("(?i)[ \t\n\r]*To[ \t\n\r]+tal[ \t\n\r]*")` | **undecided** |
-| C23 | regex unescaped | `new UiSelector().classNameMatches("(?s)android.widget.Image.*")` | **undecided** |
-| C23 | (?s) dropped | `new UiSelector().classNameMatches("android\.widget\.Image.*")` | **undecided** |
-| C23 | (?i) added | `new UiSelector().classNameMatches("(?i)(?s)android\.widget\.Image.*")` | **undecided** |
+| C23 | regex unescaped | `new UiSelector().classNameMatches("(?s)android.widget.Image.*")` | equivalent: an unescaped . in a dotted Java or resource name matches another character only in names no app has |
+| C23 | (?s) dropped | `new UiSelector().classNameMatches("android\.widget\.Image.*")` | equivalent: a resource id, class name or package name holds no line terminator, so (?s) changes nothing |
+| C23 | (?i) added | `new UiSelector().classNameMatches("(?i)(?s)android\.widget\.Image.*")` | equivalent: no class differs from these class names only by case |
 | C23 | starts → contains | `new UiSelector().classNameMatches("(?s).*android\.widget\.Image.*")` | **undecided** |
-| C24 | (?s) dropped | `new UiSelector().classNameMatches(".*Button")` | **undecided** |
-| C24 | (?i) added | `new UiSelector().classNameMatches("(?i)(?s).*Button")` | **undecided** |
+| C24 | (?s) dropped | `new UiSelector().classNameMatches(".*Button")` | equivalent: a resource id, class name or package name holds no line terminator, so (?s) changes nothing |
+| C24 | (?i) added | `new UiSelector().classNameMatches("(?i)(?s).*Button")` | equivalent: no class differs from these class names only by case |
 | C24 | ends → contains | `new UiSelector().classNameMatches("(?s).*Button.*")` | **undecided** |
-| C25 | (?i) added | `new UiSelector().classNameMatches("(?i)(?d)(?s:.*)(?-s:Image(Button\|View)$)(?s:.*)")` | **undecided** |
-| C26 | regex unescaped | `new UiSelector().classNameMatches("android.widget.Button\|android.widget.ImageButton")` | **undecided** |
-| C26 | (?i) added | `new UiSelector().classNameMatches("(?i)android\.widget\.Button\|android\.widget\.ImageButton")` | **undecided** |
-| C27 | regex unescaped | `new UiSelector().classNameMatches("android.widget.Button\|android.widget.ImageButton").enabled(true)` | **undecided** |
-| C27 | (?i) added | `new UiSelector().classNameMatches("(?i)android\.widget\.Button\|android\.widget\.ImageButton").enabled(true)` | **undecided** |
-| C28 | last criterion dropped | `new UiSelector().className("android.widget.ImageButton")` | **undecided** |
-| C28 | (?s) dropped | `new UiSelector().className("android.widget.ImageButton").classNameMatches(".*Button.*")` | **undecided** |
-| C28 | (?i) added | `new UiSelector().className("android.widget.ImageButton").classNameMatches("(?i)(?s).*Button.*")` | **undecided** |
+| C25 | (?i) added | `new UiSelector().classNameMatches("(?i)(?d)(?s:.*)(?-s:Image(Button\|View)$)(?s:.*)")` | equivalent: no class differs from these class names only by case |
+| C26 | regex unescaped | `new UiSelector().classNameMatches("android.widget.Button\|android.widget.ImageButton")` | equivalent: an unescaped . in a dotted Java or resource name matches another character only in names no app has |
+| C26 | (?i) added | `new UiSelector().classNameMatches("(?i)android\.widget\.Button\|android\.widget\.ImageButton")` | equivalent: no class differs from these class names only by case |
+| C27 | regex unescaped | `new UiSelector().classNameMatches("android.widget.Button\|android.widget.ImageButton").enabled(true)` | equivalent: an unescaped . in a dotted Java or resource name matches another character only in names no app has |
+| C27 | (?i) added | `new UiSelector().classNameMatches("(?i)android\.widget\.Button\|android\.widget\.ImageButton").enabled(true)` | equivalent: no class differs from these class names only by case |
+| C28 | last criterion dropped | `new UiSelector().className("android.widget.ImageButton")` | equivalent: className("android.widget.ImageButton") already fixes the class: classNameMatches(".*Button.*") adds nothing |
+| C28 | (?s) dropped | `new UiSelector().className("android.widget.ImageButton").classNameMatches(".*Button.*")` | equivalent: a resource id, class name or package name holds no line terminator, so (?s) changes nothing |
+| C28 | (?i) added | `new UiSelector().className("android.widget.ImageButton").classNameMatches("(?i)(?s).*Button.*")` | equivalent: className("android.widget.ImageButton") already fixes the class: classNameMatches(".*Button.*") adds nothing |
 | C29 | eq → *StartsWith | `new UiSelector().classNameMatches("(?s).*Button.*").textStartsWith("Add")` | **undecided** |
 | C29 | eq → *Contains | `new UiSelector().classNameMatches("(?s).*Button.*").textContains("Add")` | **undecided** |
 | C29 | first criterion dropped | `new UiSelector().text("Add")` | **undecided** |
 | C29 | plain → regex, no anchor | `new UiSelector().classNameMatches("(?s).*Button.*").textMatches("(?s).*Add.*")` | **undecided** |
-| C29 | (?s) dropped | `new UiSelector().classNameMatches(".*Button.*").text("Add")` | **undecided** |
+| C29 | (?s) dropped | `new UiSelector().classNameMatches(".*Button.*").text("Add")` | equivalent: a resource id, class name or package name holds no line terminator, so (?s) changes nothing |
 | C29 | (?i) added | `new UiSelector().classNameMatches("(?i)(?s).*Button.*").text("Add")` | **undecided** |
 | C29 | eq → regex starts-with | `new UiSelector().classNameMatches("(?s).*Button.*").textMatches("(?s)Add.*")` | **undecided** |
 | C29 | eq → case-insensitive | `new UiSelector().classNameMatches("(?s).*Button.*").textMatches("(?i)Add")` | **undecided** |
-| C30 | (?s) dropped | `new UiSelector().classNameMatches("(?i).*imagebutton.*")` | **undecided** |
-| C30 | (?i) added | `new UiSelector().classNameMatches("(?i)(?s)(?i).*imagebutton.*")` | **undecided** |
-| C30 | starts → contains | `new UiSelector().classNameMatches("(?s).*(?i).*imagebutton.*")` | **undecided** |
-| C31 | (?s) dropped | `new UiSelector().classNameMatches(".*Button.*").instance(1)` | **undecided** |
+| C30 | (?s) dropped | `new UiSelector().classNameMatches("(?i).*imagebutton.*")` | equivalent: a resource id, class name or package name holds no line terminator, so (?s) changes nothing |
+| C30 | (?i) added | `new UiSelector().classNameMatches("(?i)(?s)(?i).*imagebutton.*")` | equivalent: every letter of the regex is already case-insensitive ((?i), (?i-s:…) or a class such as [aA]) |
+| C30 | starts → contains | `new UiSelector().classNameMatches("(?s).*(?i).*imagebutton.*")` | equivalent: the regex already starts with .* after its flags: another .* in front adds nothing |
+| C31 | (?s) dropped | `new UiSelector().classNameMatches(".*Button.*").instance(1)` | equivalent: a resource id, class name or package name holds no line terminator, so (?s) changes nothing |
 | C31 | (?i) added | `new UiSelector().classNameMatches("(?i)(?s).*Button.*").instance(1)` | **undecided** |
-| C32 | (?s) dropped | `new UiSelector().classNameMatches(".*ListView.*").childSelector(new UiSelector().className("android.widget.TextView"))` | **undecided** |
+| C32 | (?s) dropped | `new UiSelector().classNameMatches(".*ListView.*").childSelector(new UiSelector().className("android.widget.TextView"))` | equivalent: a resource id, class name or package name holds no line terminator, so (?s) changes nothing |
 | C32 | (?i) added | `new UiSelector().classNameMatches("(?i)(?s).*ListView.*").childSelector(new UiSelector().className("android.widget.TextView"))` | **undecided** |
 | C32 | className → classNameMatches | `new UiSelector().classNameMatches("(?s).*ListView.*").childSelector(new UiSelector().classNameMatches(".*TextView"))` | **undecided** |
 | D01 | eq → *StartsWith | `new UiSelector().className("android.widget.Button").textStartsWith("OK").enabled(true)` | **undecided** |
@@ -349,7 +349,7 @@ Survivors: 239
 | D02 | plain → regex, no anchor | `new UiSelector().textMatches("(?s).*OK.*").clickable(true)` | **undecided** |
 | D02 | eq → regex starts-with | `new UiSelector().textMatches("(?s)OK.*").clickable(true)` | **undecided** |
 | D02 | eq → case-insensitive | `new UiSelector().textMatches("(?i)OK").clickable(true)` | **undecided** |
-| D06 | lookahead dropped | `new UiSelector().textMatches("(?s)OK")` | **undecided** |
+| D06 | lookahead dropped | `new UiSelector().textMatches("(?s)OK")` | equivalent: the text equals "OK", which always contains "O": the lookahead adds nothing |
 | D09 | (?i) added | `new UiSelector().clickable(true).textMatches("(?i)A\|B")` | **undecided** |
 | D09 | last branch dropped | `new UiSelector().clickable(true).textMatches("A")` | **undecided** |
 | D10 | eq → *StartsWith | `new UiSelector().textMatches("A\|B").descriptionStartsWith("c")` | **undecided** |
@@ -384,7 +384,7 @@ Survivors: 239
 | F03 | eq → *StartsWith | `new UiSelector().resourceId("com.example.app:id/list").childSelector(new UiSelector().textStartsWith("Item"))` | **undecided** |
 | F03 | eq → *Contains | `new UiSelector().resourceId("com.example.app:id/list").childSelector(new UiSelector().textContains("Item"))` | **undecided** |
 | F03 | plain → regex, no anchor | `new UiSelector().resourceIdMatches("(?s).*com\.example\.app:id/list.*").childSelector(new UiSelector().text("Item"))` | **undecided** |
-| F03 | plain → unescaped regex | `new UiSelector().resourceIdMatches("com.example.app:id/list").childSelector(new UiSelector().text("Item"))` | **undecided** |
+| F03 | plain → unescaped regex | `new UiSelector().resourceIdMatches("com.example.app:id/list").childSelector(new UiSelector().text("Item"))` | equivalent: an unescaped . in a dotted Java or resource name matches another character only in names no app has |
 | F03 | eq → regex starts-with | `new UiSelector().resourceIdMatches("(?s)com\.example\.app:id/list.*").childSelector(new UiSelector().text("Item"))` | **undecided** |
 | F03 | eq → case-insensitive | `new UiSelector().resourceIdMatches("(?i)com\.example\.app:id/list").childSelector(new UiSelector().text("Item"))` | **undecided** |
 | F10 | className → classNameMatches | `new UiSelector().classNameMatches(".*ListView").childSelector(new UiSelector().className("android.widget.LinearLayout").childSelector(new UiSelector().className("android.widget.TextView")))` | **undecided** |
@@ -400,7 +400,7 @@ Survivors: 239
 | G04 | eq → *StartsWith | `new UiSelector().textStartsWith("a]b")` | **undecided** |
 | G04 | eq → *Contains | `new UiSelector().textContains("a]b")` | **undecided** |
 | G04 | plain → regex, no anchor | `new UiSelector().textMatches("(?s).*a\]b.*")` | **undecided** |
-| G04 | plain → unescaped regex | `new UiSelector().textMatches("a]b")` | **undecided** |
+| G04 | plain → unescaped regex | `new UiSelector().textMatches("a]b")` | equivalent: ] outside a character class is a literal in Java regex: the same regex |
 | G04 | eq → regex starts-with | `new UiSelector().textMatches("(?s)a\]b.*")` | **undecided** |
 | G04 | eq → case-insensitive | `new UiSelector().textMatches("(?i)a\]b")` | **undecided** |
 | G05 | eq → *StartsWith | `new UiSelector().textStartsWith("a/b")` | **undecided** |
@@ -447,32 +447,32 @@ Survivors: 239
 | G15 | eq → case-insensitive | `new UiSelector().textMatches("(?i)\$\{name\}")` | **undecided** |
 | G16 | (?i) added | `new UiSelector().textMatches("(?i)(?s).*a\x5cb.*")` | **undecided** |
 | H01 | (?i) added | `new UiSelector().textMatches("(?i)(?d)Total: \d+\n?")` | **undecided** |
-| H15 | (?i) added | `new UiSelector().textMatches("(?i)(?d)(?i-s:ok)\n?")` | **undecided** |
-| H02 | (?i) added | `new UiSelector().textMatches("(?i)(?d)(?s:.*)(?i-s:total)(?s:.*)")` | **undecided** |
-| H05 | (?i) added | `new UiSelector().textMatches("(?i)(?i)ok")` | **undecided** |
-| H06 | (?i) added | `new UiSelector().textMatches("(?i)(?s)(?i).*total.*")` | **undecided** |
-| H06 | starts → contains | `new UiSelector().textMatches("(?s).*(?i).*total.*")` | **undecided** |
-| H13 | (?i) added | `new UiSelector().textMatches("(?i)[\-]*[aA][\-]*[bB][\-]*")` | **undecided** |
+| H15 | (?i) added | `new UiSelector().textMatches("(?i)(?d)(?i-s:ok)\n?")` | equivalent: every letter of the regex is already case-insensitive ((?i), (?i-s:…) or a class such as [aA]) |
+| H02 | (?i) added | `new UiSelector().textMatches("(?i)(?d)(?s:.*)(?i-s:total)(?s:.*)")` | equivalent: every letter of the regex is already case-insensitive ((?i), (?i-s:…) or a class such as [aA]) |
+| H05 | (?i) added | `new UiSelector().textMatches("(?i)(?i)ok")` | equivalent: every letter of the regex is already case-insensitive ((?i), (?i-s:…) or a class such as [aA]) |
+| H06 | (?i) added | `new UiSelector().textMatches("(?i)(?s)(?i).*total.*")` | equivalent: every letter of the regex is already case-insensitive ((?i), (?i-s:…) or a class such as [aA]) |
+| H06 | starts → contains | `new UiSelector().textMatches("(?s).*(?i).*total.*")` | equivalent: the regex already starts with .* after its flags: another .* in front adds nothing |
+| H13 | (?i) added | `new UiSelector().textMatches("(?i)[\-]*[aA][\-]*[bB][\-]*")` | equivalent: every letter of the regex is already case-insensitive ((?i), (?i-s:…) or a class such as [aA]) |
 | H11 | text ↔ description | `new UiSelector().descriptionMatches("(?d)(?s:.*)(?-s:Line 1.Line 2)(?s:.*)")` | **undecided** |
 | H11 | (?i) added | `new UiSelector().textMatches("(?i)(?d)(?s:.*)(?-s:Line 1.Line 2)(?s:.*)")` | **undecided** |
 | H11 | (?d) dropped | `new UiSelector().textMatches("(?s:.*)(?-s:Line 1.Line 2)(?s:.*)")` | **undecided** |
 | H12 | (?i) added | `new UiSelector().textMatches("(?i)(?d)(?s:.*)(?s:Line 1.Line 2)(?s:.*)")` | **undecided** |
-| H12 | (?d) dropped | `new UiSelector().textMatches("(?s:.*)(?s:Line 1.Line 2)(?s:.*)")` | **undecided** |
+| H12 | (?d) dropped | `new UiSelector().textMatches("(?s:.*)(?s:Line 1.Line 2)(?s:.*)")` | equivalent: every . of the regex is inside a (?s:…) group and it has no $, so UNIX_LINES changes nothing |
 | L05 | className → classNameMatches | `new UiSelector().classNameMatches(".*ListView").childSelector(new UiSelector().className("android.widget.TextView"))` | **undecided** |
-| L06 | (?i) added | `new UiSelector().textMatches("(?i)(?i)ok")` | **undecided** |
+| L06 | (?i) added | `new UiSelector().textMatches("(?i)(?i)ok")` | equivalent: every letter of the regex is already case-insensitive ((?i), (?i-s:…) or a class such as [aA]) |
 | X01 | (?i) added | `new UiSelector().textMatches("(?i)A\|B")` | **undecided** |
-| X02 | regex unescaped | `new UiSelector().classNameMatches("android.widget.Button\|android.widget.ImageButton")` | **undecided** |
-| X02 | (?i) added | `new UiSelector().classNameMatches("(?i)android\.widget\.Button\|android\.widget\.ImageButton")` | **undecided** |
+| X02 | regex unescaped | `new UiSelector().classNameMatches("android.widget.Button\|android.widget.ImageButton")` | equivalent: an unescaped . in a dotted Java or resource name matches another character only in names no app has |
+| X02 | (?i) added | `new UiSelector().classNameMatches("(?i)android\.widget\.Button\|android\.widget\.ImageButton")` | equivalent: no class differs from these class names only by case |
 | X04 | (?i) added | `new UiSelector().textMatches("(?i)A\|B")` | **undecided** |
-| X05 | regex unescaped | `new UiSelector().resourceIdMatches("com.example.app:id/login\|login")` | **undecided** |
+| X05 | regex unescaped | `new UiSelector().resourceIdMatches("com.example.app:id/login\|login")` | equivalent: an unescaped . in a dotted Java or resource name matches another character only in names no app has |
 | X05 | (?i) added | `new UiSelector().resourceIdMatches("(?i)com\.example\.app:id/login\|login")` | **undecided** |
-| X07 | regex unescaped | `new UiSelector().classNameMatches("android.widget.Button\|android.widget.ImageButton").enabled(true)` | **undecided** |
-| X07 | (?i) added | `new UiSelector().classNameMatches("(?i)android\.widget\.Button\|android\.widget\.ImageButton").enabled(true)` | **undecided** |
-| X08 | regex unescaped | `new UiSelector().classNameMatches("android.widget.TextView\|android.view.View").text("x")` | **undecided** |
-| X08 | (?i) added | `new UiSelector().classNameMatches("(?i)android\.widget\.TextView\|android\.view\.View").text("x")` | **undecided** |
+| X07 | regex unescaped | `new UiSelector().classNameMatches("android.widget.Button\|android.widget.ImageButton").enabled(true)` | equivalent: an unescaped . in a dotted Java or resource name matches another character only in names no app has |
+| X07 | (?i) added | `new UiSelector().classNameMatches("(?i)android\.widget\.Button\|android\.widget\.ImageButton").enabled(true)` | equivalent: no class differs from these class names only by case |
+| X08 | regex unescaped | `new UiSelector().classNameMatches("android.widget.TextView\|android.view.View").text("x")` | equivalent: an unescaped . in a dotted Java or resource name matches another character only in names no app has |
+| X08 | (?i) added | `new UiSelector().classNameMatches("(?i)android\.widget\.TextView\|android\.view\.View").text("x")` | equivalent: no class differs from these class names only by case |
 | X08 | eq → case-insensitive | `new UiSelector().classNameMatches("android\.widget\.TextView\|android\.view\.View").textMatches("(?i)x")` | **undecided** |
-| X09 | regex unescaped | `new UiSelector().classNameMatches("android.widget.ImageButton\|android.widget.Button")` | **undecided** |
-| X09 | (?i) added | `new UiSelector().classNameMatches("(?i)android\.widget\.ImageButton\|android\.widget\.Button")` | **undecided** |
+| X09 | regex unescaped | `new UiSelector().classNameMatches("android.widget.ImageButton\|android.widget.Button")` | equivalent: an unescaped . in a dotted Java or resource name matches another character only in names no app has |
+| X09 | (?i) added | `new UiSelector().classNameMatches("(?i)android\.widget\.ImageButton\|android\.widget\.Button")` | equivalent: no class differs from these class names only by case |
 | T02 | eq → *StartsWith | `new UiSelector().textStartsWith("Deep marker")` | **undecided** |
 | T02 | eq → *Contains | `new UiSelector().textContains("Deep marker")` | **undecided** |
 | T02 | plain → regex, no anchor | `new UiSelector().textMatches("(?s).*Deep marker.*")` | **undecided** |
