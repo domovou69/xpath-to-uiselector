@@ -246,7 +246,7 @@ Gaps found after 2.0.0 by an audit of the project (no code). Versions are the ne
 
 | Item | Status | What | Result |
 | --- | --- | --- | --- |
-| A1 | doing | Node 26 in the CI matrix next to 20, 22 and 24 (`engines` stays `>=20`) | `npm test`, `npm run spec:check` and `node site/test.js` pass on Node 26.13.1 locally |
+| A1 | done | Node 26 in the CI matrix next to 20, 22 and 24 (`engines` stays `>=20`) | `npm test`, `npm run spec:check` and `node site/test.js` pass on Node 26.13.1 locally; CI green on 20, 22, 24, 26 (PR #47) |
 | A2 | todo | Jetpack Compose screen in LocatorLab and its own edge cases (series K): `testTag` with and without `testTagsAsResourceId`, merged semantics, `android.view.View` and null class, `contentDescription`, `LazyColumn`, a `Text` inside a `Button`, an item scrolled out of view | |
 | B | todo | A mutant check per S case (reuse `MUTANTS` of `audit/device/fuzz.js`), two device runs | |
 
