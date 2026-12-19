@@ -110,7 +110,7 @@ README is the npm page, so a README change reaches npm only with the next releas
 | S cases (about 170) | emulator | after a stack or converter change | XPath and UiSelector return the same elements in the same order on five trap screens |
 | Skip probes | emulator | the same run | a skipped form that now agrees with the XPath is reported as a new capability |
 | R fuzz (1170 real XPaths) | emulator | the same run | each real-world form on screens built from itself: targets, near misses, position n+1 |
-| Mutants (18 kinds, on the R fuzz screens) | emulator | the same run | the screens can tell a wrong conversion from a right one: a matching count alone is not proof; per S case this is still open (PLAN.md, Audit 2.x) |
+| Mutants (18 kinds, on the R fuzz screens) | emulator | the same run | the screens can tell a wrong conversion from a right one: a matching count alone is not proof; per S case this is not done yet |
 | Offline corpus | local | after a converter change | how many of the 1884 real literals convert, by form |
 
 The five S screens (`audit/device/screens.js`): `attrs` (near misses: case, `""` against null, the Kelvin sign,
