@@ -16,7 +16,7 @@ npx xpath-to-uiselector ./tests --json     # xpath-to-uiselector.report.json in 
 npm install -g xpath-to-uiselector         # then: xpath-to-uiselector ./tests
 ```
 
-Node.js 20 or newer, no dependencies. The path is a folder or one file; with no path the preview scans `./tests`.
+Node.js 24 or newer, no dependencies. The path is a folder or one file; with no path the preview scans `./tests`.
 
 | Flag | Effect |
 | --- | --- |
