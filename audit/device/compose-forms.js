@@ -4,8 +4,7 @@
 // converter returns, so a wrong conversion shows as a difference on the device.
 'use strict';
 
-const { convertXpathToUiSelector } = require('../../lib/converter');
-const STATUS = require('../../lib/status');
+const { convertXpathToUiSelector, STATUS } = require('../legacy');
 
 const FORMS = [
   ['KR01', '@resource-id (35.5 % of the literals)', '//*[@resource-id="item_text"]'],

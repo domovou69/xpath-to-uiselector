@@ -2,6 +2,30 @@
 
 Releases before 2.0.0 are described in the [GitHub releases](https://github.com/domovou69/xpath-to-uiselector/releases).
 
+## 3.0.0 (not released)
+
+The result format, the flags and the function names are now the same as in xpath-to-class-chain and
+xpath-to-android-class-chain. The `UiSelector`s themselves did not change.
+
+### Breaking
+
+- `--write` changes only **exact** locators. `--loose` also changes close ones (2.x wrote both by default; `--exact` is
+  removed). A close locator that is not written is reported with its `UiSelector` and the code `needs-loose`.
+- `--loose` no longer replaces an exact locator with a wider one: `contains(@text,"Total")` stays `textMatches(…)`. A direct
+  child `//A/B` is now reported as close without the flag too.
+- `--json` prints the report on stdout, in a new format ([contract/README.md](https://github.com/domovou69/xpath-to-uiselector/blob/main/contract/README.md)):
+  one `records` list with line numbers.
+- `--dry-run`, `--quiet`, `-V` and the default path `./tests` are removed. Without `--write` nothing is written, as before.
+- A file that is not valid UTF-8 is listed in `errors`, and the exit code is 2.
+- Library: `convert()` replaces `convertXpathToUiSelector()` and returns `exact` / `close` / `unsupported` / `ignored`, a
+  `warnings` list and `reason: { code, message }`. `scanText()` and `scanPath()` are new. `STATUS`, `main`, `parseFlags`,
+  `isLikelyXpathLocator` and the option `loose` of the converter are removed.
+
+### Added
+
+- The status depends on the call: `//A//B` and class patterns are exact in `findElement`, `$()`, a single-element expected
+  condition and `@AndroidFindBy` on one element, because there the first element is the XPath's.
+
 ## 2.0.0
 
 ### Breaking

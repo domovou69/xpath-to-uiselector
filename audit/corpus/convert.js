@@ -10,8 +10,7 @@
 const { writeFileSync } = require('fs');
 const { join } = require('path');
 const corpus = require('./android-locators.json');
-const STATUS = require('../../lib/status');
-const { convertXpathToUiSelector } = require('../../lib/converter');
+const { convertXpathToUiSelector, STATUS } = require('../legacy');
 const { literalKind, decodeLiteral, decrementHoles } = require('../../lib/literal');
 const { rewriteStrategy } = require('../../lib/strategy');
 
@@ -133,8 +132,8 @@ function run() {
   out.push('');
 
   out.push('## With --loose', '');
-  out.push('Loose mode adds wider forms, each with a warning (lib/converter.js). Literals whose outcome changes:', '');
-  const looseRows = rows.map(r => ({ ...r, loose: convertEntry(r.e, true) }));
+  out.push('A literal with no other UiSelector can have a wider, loose form: `convert()` returns it as close (lib/converter.js). The', 'tables above count such a literal as a skip; `--loose` writes it.', '');
+  const looseRows = rows.map(r => ({ ...r, loose: r.outcome === 'skip' ? convertEntry(r.e, true) : r }));
   const looseLabel = w => (w.startsWith('loose: textContains') ? 'case-insensitive textContains / textStartsWith'
     : w.startsWith('loose: a direct child') ? 'direct child → childSelector' : w.startsWith('loose: (?i)') ? 'translate() → (?i)' : null);
   const byLoose = new Map();

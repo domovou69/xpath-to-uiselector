@@ -1,6 +1,6 @@
 # Refactoring playbook for skipped locators
 
-Use this when `scripts/convert.js` reports a status other than `success`. Every suggestion stays within `UiSelector`
+Use this when `scripts/convert.js` reports `unsupported` or `blocked`. Every suggestion stays within `UiSelector`
 or keeps the XPath. Code samples are illustrative: write them in the language and framework of the user's test code.
 
 ## Order of preference
@@ -36,8 +36,8 @@ or keeps the XPath. Code samples are illustrative: write them in the language an
 | `text()` | Replace `text()` with `@text` and run the engine again. |
 | `a runtime value outside a string literal`, `a runtime position in this kind of string literal` | Move the runtime part into a string value, or build the `UiSelector` in code (`"new UiSelector().….instance(" + (i - 1) + ")"`). |
 | `not a valid XPath` | Show the error and the likely fix; the XPath already fails at runtime. |
-| `skipped_unknown_strategy` (constant, `String.format`) | Use the `uiselector` where the string is passed and switch that call to the UiAutomator strategy. |
-| `skipped_xpath_strategy` (Selenium `@FindBy`, `findElementByXPath`) | Switch to `@AndroidFindBy(uiAutomator = "…")` or `AppiumBy.androidUIAutomator("…")`; quote the `UiSelector` for the language. |
+| `no-call` (constant, `String.format`) | Use the `locator` where the string is passed and switch that call to the UiAutomator strategy. |
+| `call-not-supported` (Selenium `@FindBy`, `findElementByXPath`) | Switch to `@AndroidFindBy(uiAutomator = "…")` or `AppiumBy.androidUIAutomator("…")`; quote the `UiSelector` for the language. |
 
 ## Strategy per client
 

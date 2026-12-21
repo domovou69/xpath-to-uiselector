@@ -4,7 +4,7 @@
 [![npm](https://img.shields.io/npm/v/xpath-to-uiselector)](https://www.npmjs.com/package/xpath-to-uiselector)
 
 Converts Appium XPath locators in your Android tests to UiAutomator2 `UiSelector` locators
-(`-android uiautomator`), and refuses to convert the ones that have no exact `UiSelector`.
+(`-android uiautomator`), and by default changes only the ones that have an exact `UiSelector`.
 `UiSelector` was faster than XPath in 30 of 30 benchmark cases and has no 70-level depth limit
 ([benchmark](https://github.com/domovou69/appium-android-locator-benchmark)).
 
@@ -26,29 +26,28 @@ Nothing to install. The bare command only previews; review the diff, then add `-
 
 ```bash
 npx xpath-to-uiselector ./tests            # preview
-npx xpath-to-uiselector ./tests --write    # save it
-npx xpath-to-uiselector ./tests --json     # report with every skip and warning
+npx xpath-to-uiselector ./tests --write    # save it; run it on a clean git tree
+npx xpath-to-uiselector ./tests --json     # the same as JSON, on stdout
 ```
 
-Three modes, from strictest to widest; each previews until you add `--write`:
+`--write` changes the exact locators. Add `--loose` to change the close ones too. Every locator is reported as:
 
-| Mode | Command | Writes | Converts* |
-| --- | --- | --- | --- |
-| Exact only | `npx xpath-to-uiselector ./tests --exact` | only conversions that find the same elements as the XPath | 64 % |
-| Default | `npx xpath-to-uiselector ./tests` | exact ones, and close ones with a warning (`//A//B` → `childSelector`) | 73 % |
-| Loose | `npx xpath-to-uiselector ./tests --loose` | also simpler, wider forms with a warning: case-insensitive `textContains` / `textStartsWith`, `//A/B` → `childSelector` | 77 % |
+| Status | Meaning | Share* |
+| --- | --- | --- |
+| **exact** | the `UiSelector` finds the same elements in the same order; in a `findElement` call, the same element | 64 % |
+| **close** | there is a `UiSelector`, with a warning that says what can differ (`//A/B` → `childSelector`); written only with `--loose` | 13 % |
+| **unsupported** | left as it is, with the reason and mostly a `hint` for a rewrite by hand | 23 % |
+| **ignored** | an iOS locator; left out of the percentages | |
 
-\* of 1645 real Android XPaths. The rest is skipped with a reason. `--exact` wins over `--loose`.
+\* of 1645 real Android XPaths, taken without the call around them.
 
 ### Appium 3
 
 Class patterns (`contains(@class, …)`, `@class="A" or @class="B"`, `//Button | //ImageButton`) convert to
 `classNameMatches`, with a warning. It is correct on Appium 4; with the UiAutomator2 server of Appium 3,
-`findElements` returns only some of the matches. `--appium3` (library: `{ appium3: true }`) skips them instead, as
-1.x did. `--exact` leaves them alone too.
+`findElements` returns only some of the matches. With `--appium3` (library: `{ appium3: true }`) they are not converted.
 
-Or try XPaths in the [playground](https://domovou69.github.io/xpath-to-uiselector/), in the browser (the `loose` box
-switches the mode).
+Or try XPaths in the [playground](https://domovou69.github.io/xpath-to-uiselector/), in the browser.
 
 Point it at your Android Appium tests (Java, Kotlin, Python, JS/TS, C#, Ruby, JSON, YAML…). Node.js 20+, no
 dependencies. The strategy call is rewritten together with the string:
@@ -59,24 +58,23 @@ dependencies. The strategy call is rewritten together with the string:
 
 - (AppiumBy.XPATH, '//*[@content-desc="Cart" and contains(@text, "USD")]')
 + (AppiumBy.ANDROID_UIAUTOMATOR, 'new UiSelector().description("Cart").textMatches("(?s).*USD.*")')
-
-[skip] UiSelector has no direct-child criterion: //android.widget.ListView/android.widget.TextView[1]
 ```
 
 ## What it does
 
 - **Converts** what has an exact `UiSelector`: attributes, booleans, `@index`, `contains()` / `starts-with()` /
   `ends-with()` / `matches()`, `or` on one attribute, `(//X)[n]`, `(//A//B)[1]`, existence tests such as `[@text]`.
-- **Warns** where only a close form exists, such as `//A//B` → `childSelector`, and on class patterns
-  (`classNameMatches`, see [Appium 3](#appium-3)). `--exact` leaves these alone.
-- **Strict by default:** `contains(@text,"Total")` becomes `textMatches("(?s).*Total.*")`, case-sensitive like the
-  XPath. `--loose` writes `textContains` instead, which ignores case (see the modes above).
-- **Skips** the rest with a reason, and most with a `hint` on how to rewrite it by hand: direct child `//A/B`, sibling
-  positions, `/hierarchy/…` paths, parent and sibling axes, and more.
+- **Reports as close** what has only a near form: `//A/B` and `//A//B` → `childSelector`, class patterns
+  (`classNameMatches`, see [Appium 3](#appium-3)), runtime values. `--loose` writes these.
+- **Looks at the call:** `//A//B` differs from its `UiSelector` only in `findElements`, so in `findElement` or `$()` it is
+  exact.
+- **Keeps the case:** `contains(@text,"Total")` becomes `textMatches("(?s).*Total.*")`, not `textContains`, which ignores
+  case.
+- **Leaves alone** the rest with a reason: sibling positions, `/hierarchy/…` paths, parent and sibling axes, and more.
 
-Checked on 1645 real Android XPaths from 20 open-source projects: 73 % convert (64 % with no warning), and every
-converted one (1170 distinct XPaths, a few through edge cases of the same shape) ran on an Android emulator with **0 wrong** results. `--write` changes 54 % in
-place; the other converted ones have no strategy call around the string (a constant, a data file) and are only
+Checked on 1645 real Android XPaths from 20 open-source projects: 77 % convert (64 % exact), and every
+converted one except the 58 direct-child paths (1170 distinct XPaths, a few through edge cases of the same shape) ran on an Android emulator with **0 wrong** results. `--write` changes 49 % in
+place, with `--loose` 58 %; the other converted ones have no strategy call around the string (a constant, a data file) and are only
 reported, with their `UiSelector`.
 
 ## Limits
@@ -101,7 +99,7 @@ write them yet. XPath locators are not affected.
 - [How it works](docs/how-it-works.md): diagrams of the converter, how it was checked, and the quarterly upstream watch
 - [Workflow](docs/workflow.md): how the project is kept correct when Appium changes, what each check proves, where the rules live
 - [Results](docs/results.md): scores, versions checked, the [coverage report](audit/coverage-report.md)
-- [Claude Code skill](.claude/skills/xpath-to-uiselector/SKILL.md): runs the converter and reviews the skips
+- [Claude Code skill](.claude/skills/xpath-to-uiselector/SKILL.md): runs the converter and reviews what it cannot convert
 - [Article](https://dev.to/mikhail_yesipchuk/xpath-to-android-uiselector-can-claude-55-replace-a-converter-g75) on dev.to: the converter and Claude 5.5 against it ([source](docs/articles/README.md))
 
 iOS counterpart: [xpath-to-class-chain](https://github.com/domovou69/xpath-to-class-chain).

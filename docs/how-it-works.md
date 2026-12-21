@@ -15,17 +15,17 @@ flowchart TD
   parse --> rules{"Conversion rules"}
   rules -->|exact| exact["UiSelector"]
   rules -->|close| close["UiSelector + warning"]
-  rules -->|skip| skip["Leave the XPath<br/>report the reason"]
+  rules -->|unsupported| skip["Leave the XPath<br/>report the reason"]
   exact --> call{"XPath strategy call<br/>around the string?"}
   close --> call
-  call -->|"yes, or a JS/TS string"| write["Rewrite the string and the call<br/>preview, or save with --write"]
+  call -->|"yes, or a JS/TS string"| write["Rewrite the string and the call<br/>preview, or save with --write<br/>close ones only with --loose"]
   call -->|no| report["Leave the file<br/>report the UiSelector to use"]
 ```
 
 - **Exact:** the `UiSelector` finds the same elements in the same order as the XPath.
-- **Close:** the same first element, but not always the same list (for example `//A//B` → `childSelector`); the
-  warning says how it differs.
-- **Skip:** no exact `UiSelector` exists, such as a direct child `//A/B` or a sibling position `//X[2]`.
+- **Close:** it can find something else, and the warning says what. Some differ only in the list (`//A//B` →
+  `childSelector`), so in a `findElement` call they are exact. Written only with `--loose`.
+- **Unsupported** (a skip in the edge cases): no `UiSelector`, such as a sibling position `//X[2]`.
 - The string and its strategy call change together (`AppiumBy.xpath` → `AppiumBy.androidUIAutomator`), because a
   `UiSelector` passed to an XPath strategy fails at runtime. A JS/TS string with no call becomes
   `android=new UiSelector()…` (WebdriverIO). Anything else is only reported.

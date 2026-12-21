@@ -8,9 +8,12 @@
 //   node convert.js --stdin < locators.txt  same, from stdin
 //   node convert.js --scan ./src            source files, as the main CLI sees them
 //
+// Statuses and codes are those of contract/README.md: exact, close, unsupported, ignored. A scanned locator also has
+// `edit` (what --write would save) or `blocked` (why the file is left alone).
+//
 // Exit codes: 0 report printed, 2 bad usage, 3 engine not found (the skill then
 // falls back to the rules in references/uiselector-rules.md).
-const { existsSync, readFileSync, statSync } = require('fs');
+const { existsSync, readFileSync } = require('fs');
 const { dirname, join, resolve } = require('path');
 
 const USAGE = `Usage: convert.js [--loose] [--appium3] [--file <list> | --stdin | --scan <file-or-dir>] [locator ...]`;
@@ -44,6 +47,8 @@ function check(c) {
   const pkgPath = join(c.root, 'package.json');
   if (!existsSync(join(c.root, 'lib', 'converter.js')) || !existsSync(pkgPath)) return null;
   const pkg = JSON.parse(readFileSync(pkgPath, 'utf8'));
+  // the result format of this script came with 3.0
+  if (!existsSync(join(c.root, 'contract')) && Number(pkg.version.split('.')[0]) < 3) return null;
   return pkg.name === NAME ? { ...c, version: pkg.version } : null;
 }
 
@@ -55,52 +60,19 @@ function unquote(s) {
 }
 
 function convertOne(input, lib, uiselector) {
-  const { STATUS, convertXpathToUiSelector } = lib;
-  const entry = { input };
+  const none = (status, code, message) => ({ input, status, reason: { code, message } });
   const bare = input.replace(/^android=/, '');
   if (bare.startsWith('new UiSelector()')) {
     const v = uiselector.parseUiSelector(bare);
-    return v.ok
-      ? { ...entry, status: STATUS.SKIPPED_NO_CHANGE, uiselector: bare, note: 'already a UiSelector' }
-      : { ...entry, status: STATUS.SKIPPED_VALIDATION_FAILED, reason: `the UiSelector would not parse: ${v.error}` };
+    return v.ok ? none('ignored', 'already-converted', 'already a UiSelector')
+      : none('unsupported', 'check-failed', `the UiSelector would not parse: ${v.error}`);
   }
-  if (!/^\(?\/\/|^\(?\/hierarchy/.test(input)) {
-    return { ...entry, status: STATUS.SKIPPED_NOT_XPATH, reason: 'not an XPath starting with //, (// or /hierarchy' };
-  }
-  if (input.includes('XCUIElementType')) {
-    return { ...entry, status: STATUS.SKIPPED_IOS, reason: 'iOS locator' };
-  }
-  const r = convertXpathToUiSelector(input, { loose: LOOSE, appium3: APPIUM3 });
-  const out = { ...entry, status: r.status };
-  if (r.status === STATUS.SUCCESS) out.uiselector = r.locator;
-  if (r.reason) out.reason = r.reason;
-  if (r.hint) out.hint = r.hint;
-  if (r.warning) out.warning = r.warning;
-  return out;
+  if (!/^\(?\/\/|^\(?\/hierarchy/.test(input)) return none('ignored', 'not-xpath', 'not an XPath starting with //, (// or /hierarchy');
+  if (input.includes('XCUIElementType')) return none('ignored', 'other-platform', 'an iOS locator');
+  return { input, ...lib.convert(input, { appium3: APPIUM3 }) };
 }
 
-function scan(target, scanner) {
-  const records = [];
-  const stats = scanner.makeStats();
-  const opts = { dryRun: true, quiet: true, loose: LOOSE, appium3: APPIUM3 };
-  if (statSync(target).isDirectory()) {
-    scanner.walkDir(target, f => scanner.processFile(f, { ...opts, rootDir: target }, records, stats));
-  } else {
-    scanner.processFile(target, { ...opts, rootDir: dirname(target) }, records, stats);
-  }
-  return records.map(r => {
-    const out = { file: r.file, input: r.old, status: r.status };
-    if (r.changed) out.written = r.new;
-    if (r.uiselector) out.uiselector = r.uiselector;
-    if (r.strategy) out.strategy = r.strategy;
-    if (r.reason) out.reason = r.reason;
-    if (r.hint) out.hint = r.hint;
-    if (r.warning) out.warning = r.warning;
-    return out;
-  });
-}
-
-// --loose: the engine's loose mode (wider forms, each with a warning); only when the user asks for it
+// --loose: with --scan, `close` locators count as written too; only when the user asks for it
 let LOOSE = false;
 // --appium3: the project runs Appium 3, so what needs classNameMatches is skipped
 let APPIUM3 = false;
@@ -142,23 +114,21 @@ function main(argv) {
   const uiselector = require(join(engine.root, 'lib', 'uiselector.js'));
 
   const results = inputs.map(i => convertOne(i, lib, uiselector));
+  const errors = [];
   if (scanTarget) {
     const target = resolve(scanTarget);
     if (!existsSync(target)) { console.error(`Not found: ${target}`); return 2; }
-    results.push(...scan(target, require(join(engine.root, 'lib', 'scanner.js'))));
+    const report = lib.scanPath(target, { loose: LOOSE, appium3: APPIUM3 });
+    results.push(...report.records);
+    errors.push(...report.errors);
   }
 
-  const summary = { total: results.length, converted: 0, withWarning: 0, notWritten: 0, unchanged: 0, skipped: 0 };
-  const { STATUS } = lib;
-  for (const r of results) {
-    if (r.status === STATUS.SUCCESS) {
-      summary.converted++;
-      if (r.warning) summary.withWarning++;
-    } else if (r.status === STATUS.SKIPPED_UNKNOWN_STRATEGY || r.status === STATUS.SKIPPED_XPATH_STRATEGY) summary.notWritten++;
-    else if (r.status === STATUS.SKIPPED_NO_CHANGE) summary.unchanged++;
-    else summary.skipped++;
-  }
-  console.log(JSON.stringify({ engine: { source: engine.source, version: engine.version, root: engine.root }, summary, results }, null, 2));
+  const n = of => results.filter(of).length;
+  const summary = {
+    ...Object.fromEntries(['exact', 'close', 'unsupported', 'ignored'].map(status => [status, n(r => r.status === status)])),
+    edits: n(r => r.edit), blocked: n(r => r.blocked),
+  };
+  console.log(JSON.stringify({ engine: { source: engine.source, version: engine.version, root: engine.root }, summary, results, errors }, null, 2));
   return 0;
 }
 

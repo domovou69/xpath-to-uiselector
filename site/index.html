@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>XPath to UiSelector</title>
-<meta name="description" content="Try xpath-to-uiselector in the browser: Android XPath in, UiAutomator2 UiSelector out, or the reason it was skipped.">
+<meta name="description" content="Try xpath-to-uiselector in the browser: Android XPath in, UiAutomator2 UiSelector out, or the reason there is none.">
 <style>
 :root {
   --bg: #f7f8fa; --panel: #fff; --text: #1b1f24; --muted: #5a6572; --line: #d8dde4;
@@ -36,14 +36,14 @@ button { font: inherit; cursor: pointer; }
 .chip:hover, .copy:hover { border-color: var(--accent); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .card { background: var(--panel); border: 1px solid var(--line); border-left-width: 4px; border-radius: 8px; padding: 10px 12px; margin-bottom: 10px; }
-.card.exact { border-left-color: var(--exact); } .card.close { border-left-color: var(--close); } .card.skip { border-left-color: var(--skip); }
+.card.exact { border-left-color: var(--exact); } .card.close { border-left-color: var(--close); } .card.unsupported, .card.ignored { border-left-color: var(--skip); }
 .head > *, .out > * { min-width: 0; }
 .head, .out { display: flex; gap: 10px; align-items: flex-start; }
 .out { margin-top: 8px; justify-content: space-between; }
 code { font: 13px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap: anywhere; }
 .ui { background: var(--code-bg); padding: 6px 8px; border-radius: 6px; flex: 1; }
 .badge { flex: none; font-size: 12px; font-weight: 700; text-transform: uppercase; padding: 1px 8px; border-radius: 999px; }
-.badge.exact { color: var(--exact); background: var(--exact-bg); } .badge.close { color: var(--close); background: var(--close-bg); } .badge.skip { color: var(--skip); background: var(--skip-bg); }
+.badge.exact { color: var(--exact); background: var(--exact-bg); } .badge.close { color: var(--close); background: var(--close-bg); } .badge.unsupported, .badge.ignored { color: var(--skip); background: var(--skip-bg); }
 .note { margin: 8px 0 0; font-size: 14px; color: var(--muted); }
 footer { margin-top: 28px; color: var(--muted); font-size: 14px; }
 </style>
@@ -59,12 +59,12 @@ footer { margin-top: 28px; color: var(--muted); font-size: 14px; }
   </nav>
   <label for="input">XPath locators, one per line</label>
   <textarea id="input" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
-  <div class="bar"><span>Examples:</span><span id="examples"></span><label class="opt"><input type="checkbox" id="loose"> loose</label><label class="opt"><input type="checkbox" id="appium3"> Appium 3</label><span class="sum" id="summary" aria-live="polite"></span></div>
+  <div class="bar"><span>Examples:</span><span id="examples"></span><label class="opt"><input type="checkbox" id="appium3"> Appium 3</label><span class="sum" id="summary" aria-live="polite"></span></div>
   <section id="results" aria-label="Results"></section>
   <footer>
-    <strong>exact</strong>: same elements, same order. <strong>close</strong>: converts, with a warning about a difference. <strong>skipped</strong>: no exact <code>UiSelector</code>; the hint says how to rewrite it by hand.
-    <strong>loose</strong>: simpler, wider forms, each with a warning: <code>textContains</code> / <code>textStartsWith</code> ignore case, a direct child becomes <code>childSelector</code>, <code>translate()</code> becomes <code>(?i)</code>.
-    <strong>Appium 3</strong>: class patterns such as <code>contains(@class, …)</code> are skipped, because <code>classNameMatches</code> loses elements there. Unchecked (Appium 4) they convert, with a warning.
+    <strong>exact</strong>: same elements, same order. <strong>close</strong>: converts, with a warning about a difference. <strong>unsupported</strong>: no <code>UiSelector</code>; the hint says how to rewrite it by hand. <strong>ignored</strong>: an iOS locator.
+    The command line writes exact locators; <code>--loose</code> also writes close ones.
+    <strong>Appium 3</strong>: class patterns such as <code>contains(@class, …)</code> are not converted, because <code>classNameMatches</code> loses elements there. Unchecked (Appium 4) they convert, with a warning.
     Exact for the default UiAutomator2 driver settings only. <code>UiSelector</code> is <a href="https://github.com/domovou69/xpath-to-uiselector#future-of-uiselector">planned for removal</a> upstream.
   </footer>
 </main>

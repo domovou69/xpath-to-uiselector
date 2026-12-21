@@ -9,10 +9,11 @@
 const { mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync, symlinkSync, chmodSync, statSync, readdirSync } = require('fs');
 const { tmpdir } = require('os');
 const { join } = require('path');
-const { execFileSync } = require('child_process');
-const { isLikelyXpathLocator, parseFlags, convertXpathToUiSelector } = require('./xpath-to-uiselector');
-const { makeStats, walkDir, processFile } = require('./lib/scanner');
-const STATUS = require('./lib/status');
+const { execFileSync, spawnSync } = require('child_process');
+const { convert, scanText, scanPath } = require('./xpath-to-uiselector');
+const { attempt, STRATEGY } = require('./lib/converter');
+const { isLikelyXpathLocator, walkDir } = require('./lib/scanner');
+const { checkReport, checkResult } = require('./contract/check');
 
 let passed = 0;
 let failed = 0;
@@ -22,30 +23,21 @@ const fail = msg => { failed++; console.log(`  ✗ ${msg}`); };
 const CLI = join(__dirname, 'xpath-to-uiselector.js');
 const OUT = 'new UiSelector().className("android.widget.Button").text("OK")';
 // Converts everything to OUT; a grouped position gets a warning.
-const FAKE = xpath => ({
-  locator: OUT,
-  status: STATUS.SUCCESS,
-  ...(xpath.startsWith('(') ? { warning: 'close form' } : {}),
-});
+const FAKE = xpath => {
+  const warnings = xpath.startsWith('(') ? ['close form'] : [];
+  return { status: warnings.length ? 'close' : 'exact', strategy: STRATEGY, locator: OUT, warnings, findElement: !warnings.length };
+};
 
 function makeTempRoot(prefix = 'uisel-test-') {
   return mkdtempSync(join(tmpdir(), prefix));
 }
 
-// Writes `source` to `name` in a fresh folder, runs processFile, cleans up.
+// The records of `source` and the text after it. `r` is the first record.
 function scan(name, source, opts = {}) {
-  const root = makeTempRoot();
-  try {
-    const file = join(root, name);
-    writeFileSync(file, source);
-    const records = [];
-    const stats = makeStats();
-    processFile(file, { dryRun: false, quiet: true, convert: FAKE, ...opts }, records, stats);
-    return { records, stats, after: readFileSync(file, 'utf8') };
-  } finally {
-    rmSync(root, { recursive: true, force: true });
-  }
+  const { records, output } = scanText(source, name.slice(name.lastIndexOf('.')), { file: name, convert: FAKE, ...opts });
+  return { records, after: output, r: records[0] || {}, edits: records.filter(x => x.edit).length };
 }
+const check = (good, label, got) => (good ? ok() : fail(`${label}\n     got: ${JSON.stringify(got)}`));
 
 // =====================================================================
 // DETECT — isLikelyXpathLocator: the scanner's pre-filter. [string, match]
@@ -80,43 +72,6 @@ for (const [str, want] of DETECT_CASES) {
   const got = isLikelyXpathLocator(str);
   if (got === want) ok();
   else fail(`DETECT ${str}\n     expected: ${want}\n     got:      ${got}`);
-}
-
-// =====================================================================
-// FLAGS — parseFlags. { argv, expect: subset to match }
-// =====================================================================
-const FLAGS_CASES = [
-  { argv: ['./src'], expect: { positionals: ['./src'], dryRun: true, json: false, quiet: false } },
-  { argv: ['./src', '--write'], expect: { dryRun: false } },
-  { argv: ['./src', '--dry-run'], expect: { positionals: ['./src'], dryRun: true } },
-  { argv: ['--write'], expect: { dryRun: false } },
-  { argv: ['--dry-run', '--write'], expect: { dryRun: true } }, // --dry-run wins
-  { argv: ['--json'], expect: { json: true, quiet: true } }, // --json implies --quiet
-  { argv: ['--quiet'], expect: { quiet: true, json: false } },
-  { argv: ['--help'], expect: { help: true, version: false, unknown: [] } },
-  { argv: ['-h'], expect: { help: true } },
-  { argv: ['--version'], expect: { version: true, help: false } },
-  { argv: ['-V'], expect: { version: true } },
-  // Unknown flags are collected, never silently ignored.
-  { argv: ['--wirte'], expect: { unknown: ['--wirte'] } },
-  { argv: ['./src', '--optimize'], expect: { unknown: ['--optimize'], positionals: ['./src'] } },
-  { argv: ['--nope', '-x'], expect: { unknown: ['--nope', '-x'] } },
-  { argv: ['./src', '-h'], expect: { positionals: ['./src'] } },
-  { argv: ['./src', '--write', '--json'], expect: { unknown: [] } },
-  { argv: ['./src'], expect: { exact: false } },
-  { argv: ['./src', '--write', '--exact'], expect: { exact: true, dryRun: false, unknown: [] } },
-  { argv: ['./src'], expect: { loose: false } },
-  { argv: ['./src', '--loose', '--exact'], expect: { loose: true, exact: true, unknown: [] } },
-  { argv: ['./src'], expect: { appium3: false } },
-  { argv: ['./src', '--appium3', '--write'], expect: { appium3: true, unknown: [] } },
-];
-
-console.log('— FLAGS —');
-for (const { argv, expect } of FLAGS_CASES) {
-  const got = parseFlags(argv);
-  const mismatch = Object.keys(expect).find(k => JSON.stringify(got[k]) !== JSON.stringify(expect[k]));
-  if (!mismatch) ok();
-  else fail(`FLAGS ${JSON.stringify(argv)}\n     key '${mismatch}' expected: ${JSON.stringify(expect[mismatch])}\n     got:      ${JSON.stringify(got[mismatch])}`);
 }
 
 // =====================================================================
@@ -307,16 +262,31 @@ console.log('— CONVERTER: more rows —');
     ['//*[contains(@class,"XCUIElementType")]', null],
   ];
   for (const [xpath, want, warn, opts] of CONVERT_CASES) {
-    const res = convertXpathToUiSelector(xpath, opts);
+    const res = attempt(xpath, opts);
     const good = want === null
-      ? res.status !== STATUS.SUCCESS && res.reason && res.locator === xpath
-      : res.status === STATUS.SUCCESS && res.locator === want && Boolean(res.warning) === Boolean(warn);
-    if (good) ok();
-    else fail(`CONVERT ${xpath}\n     expected: ${want === null ? 'skip' : want}${warn ? ' (warning)' : ''}\n     got:      ${res.status} ${res.locator}${res.reason ? ` (${res.reason})` : ''}${res.warning ? ` ! ${res.warning}` : ''}`);
+      ? !res.locator && res.reason.message
+      : res.locator === want && res.status === (warn ? 'close' : 'exact');
+    if (good && !checkResult(res).length) ok();
+    else fail(`CONVERT ${xpath}\n     expected: ${want === null ? 'none' : want}${warn ? ' (close)' : ''}\n     got:      ${JSON.stringify(res)}`);
   }
   // iOS element types are their own status
-  if (convertXpathToUiSelector('//XCUIElementTypeButton').status === STATUS.SKIPPED_IOS) ok();
-  else fail('CONVERT XCUIElementType: expected skipped_ios');
+  check(convert('//XCUIElementTypeButton').reason?.code === 'other-platform', 'CONVERT XCUIElementType', convert('//XCUIElementTypeButton'));
+  // convert(): the exact form when there is one, else the loose one as close; `findElement` is about the first element
+  // [xpath, status, findElement | reason code, locator, opts]
+  const CONVERT_API = [
+    ['//*[contains(@text,"Total")]', 'exact', true, `${U}.textMatches("(?s).*Total.*")`],
+    ['//A/B', 'close', false, `${U}.className("A").childSelector(${U}.className("B"))`],
+    ['//A//B', 'close', true, `${U}.className("A").childSelector(${U}.className("B"))`],
+    ['//*[contains(@class,"Button")]', 'close', true, `${U}.classNameMatches("(?s).*Button.*")`],
+    ['//*[contains(@class,"Button")]', 'unsupported', 'no-equivalent', undefined, APPIUM3],
+    ['//android.view.View//B', 'close', false, `${U}.className("android.view.View").childSelector(${U}.className("B"))`],
+    ['//A/B[2]', 'unsupported', 'no-equivalent'],
+    ['//*[', 'unsupported', 'invalid-xpath'],
+  ];
+  for (const [xpath, status, detail, locator, opts] of CONVERT_API) {
+    const res = convert(xpath, opts);
+    check(res.status === status && (res.locator ? res.findElement : res.reason.code) === detail && res.locator === locator && !checkResult(res).length, `convert(${xpath})`, res);
+  }
   // a skip with a manual rewrite carries it as hint; web / iOS attributes get their own reason
   const HINT_CASES = [
     ['//android.widget.ListView/android.widget.TextView', /^A\.childSelector\(B\)/],
@@ -331,19 +301,18 @@ console.log('— CONVERTER: more rows —');
     ['//*[@text="a"][@checked="TRUE"]', null],
   ];
   for (const [xpath, want] of HINT_CASES) {
-    const res = convertXpathToUiSelector(xpath);
-    if (res.status !== STATUS.SUCCESS && (want ? want.test(res.hint || '') : !res.hint)) ok();
+    const res = attempt(xpath);
+    if (!res.locator && (want ? want.test(res.hint || '') : !res.hint)) ok();
     else fail(`HINT ${xpath}: expected ${want || 'no hint'}, got ${res.status} ${res.hint}`);
   }
   for (const attr of ['label', 'value', 'id', 'data-testid', 'aria-label']) {
-    const res = convertXpathToUiSelector(`//*[@${attr}="a"]`);
-    if (res.reason === `${attr} is a web or iOS attribute: the Android page source has no ${attr}`) ok();
-    else fail(`WEB/IOS @${attr}: got ${res.reason}`);
+    const res = convert(`//*[@${attr}="a"]`);
+    if (res.reason.message === `${attr} is a web or iOS attribute: the Android page source has no ${attr}`) ok();
+    else fail(`WEB/IOS @${attr}: got ${res.reason.message}`);
   }
   {
-    const { records } = scan('a.ts', "const e = $('//android.widget.ListView/android.widget.TextView');", { convert: undefined });
-    if (records.length === 1 && /^A\.childSelector/.test(records[0].hint || '')) ok();
-    else fail(`HINT in the scan record: ${JSON.stringify(records)}`);
+    const { r } = scan('a.ts', "const e = $('//android.widget.Button[2]');", { convert: undefined });
+    check(/^\(\/\/X\)\[n\]/.test(r.hint || ''), 'HINT in the scan record', r);
   }
 }
 
@@ -495,18 +464,8 @@ console.log('— SPEC CHECK —');
 }
 
 // =====================================================================
-// SCANNER — makeStats, walkDir, processFile against on-disk fixtures.
+// SCANNER — walkDir, scanText, scanPath.
 // =====================================================================
-console.log('— SCANNER: makeStats —');
-{
-  const a = makeStats();
-  const b = makeStats();
-  a.filesScanned++;
-  a.skipped.ios++;
-  if (b.filesScanned === 0 && b.skipped.ios === 0 && b.skipped.notXpath === 0) ok();
-  else fail(`makeStats: instances share state ${JSON.stringify(b)}`);
-}
-
 console.log('— SCANNER: walkDir —');
 {
   const root = makeTempRoot('uisel-walk-');
@@ -543,13 +502,7 @@ console.log('— SCANNER: walkDir —');
     if (locked) {
       const visited = [];
       const errors = [];
-      const log = console.error;
-      console.error = () => {};
-      try {
-        walkDir(root, p => visited.push(p), (path, error) => errors.push({ path, error }));
-      } finally {
-        console.error = log;
-      }
+      walkDir(root, p => visited.push(p), (path, error) => errors.push({ path, error }));
       if (visited.length === 1 && errors.length === 1 && errors[0].path === join(root, 'locked')
         && errors[0].error.startsWith('cannot read directory')) ok();
       else fail(`walkDir onError: visited ${JSON.stringify(visited)}, errors ${JSON.stringify(errors)}`);
@@ -560,53 +513,81 @@ console.log('— SCANNER: walkDir —');
   }
 }
 
-console.log('— SCANNER: processFile —');
+console.log('— SCANNER: scanText —');
 {
-  // --loose and --appium3 reach the converter
+  // --appium3 and the strategy marker reach the converter
   const seen = [];
-  scan('a.js', `const a = '//android.widget.Button';\n`, { loose: true, appium3: true, convert: (x, o) => { seen.push(o.loose, o.appium3); return FAKE(x, o); } });
-  if (seen.join() === 'true,true') ok();
-  else fail(`--loose --appium3: converter saw ${JSON.stringify(seen)}`);
+  scan('a.py', `e = d.find_element(By.XPATH, '//android.widget.Button')\n`, { appium3: true, convert: (x, o) => { seen.push(o.appium3, o.marker); return FAKE(x); } });
+  check(seen.join() === 'true,By.XPATH', 'converter options', seen);
 }
 {
-  // --exact: a conversion with a warning is reported with its UiSelector, not written
+  // by default a close conversion is reported with its UiSelector, not written; --loose writes it too
   const source = `const a = '(//android.widget.Button)[2]';\nconst b = '//android.widget.Button';\n`;
-  const { records, stats, after } = scan('a.js', source, { exact: true });
-  const skip = records.find(r => !r.changed);
-  if (stats.locatorsUpdated === 1 && stats.skipped.notExact === 1 && stats.warnings === 0
-    && after.includes(`'(//android.widget.Button)[2]'`) && !after.includes(`'//android.widget.Button'`)
-    && skip && skip.status === STATUS.SKIPPED_NOT_EXACT && skip.uiselector === OUT && skip.warning === 'close form') ok();
-  else fail(`--exact: stats ${JSON.stringify(stats)}, records ${JSON.stringify(records)}`);
+  const strict = scan('a.js', source), loose = scan('a.js', source, { loose: true });
+  check(strict.edits === 1 && strict.after.includes(`'(//android.widget.Button)[2]'`) && !strict.after.includes(`'//android.widget.Button'`)
+    && strict.r.status === 'close' && strict.r.blocked.code === 'needs-loose' && strict.r.locator === OUT && strict.r.warnings[0] === 'close form'
+    && strict.records[1].line === 2, 'default: exact only', strict);
+  check(loose.edits === 2 && loose.r.edit.string === `'android=${OUT}'` && loose.r.locator === OUT && !loose.r.edit.call, '--loose', loose);
 }
 {
-  // --write goes through a temporary file: the mode is kept and nothing is left behind
-  const root = makeTempRoot();
-  try {
-    const file = join(root, 'a.js');
-    writeFileSync(file, `const a = '//android.widget.Button';\n`);
-    chmodSync(file, 0o640);
-    const before = statSync(file).mode & 0o777;
-    processFile(file, { dryRun: false, quiet: true, convert: FAKE }, [], makeStats());
-    const files = readdirSync(root);
-    if (readFileSync(file, 'utf8').includes(OUT) && (statSync(file).mode & 0o777) === before
-      && files.length === 1) ok();
-    else fail(`atomic write: files ${JSON.stringify(files)}, mode ${(statSync(file).mode & 0o777).toString(8)}`);
-  } finally {
-    rmSync(root, { recursive: true, force: true });
+  // needs-loose only when nothing else blocks the record
+  for (const [name, source, code] of [
+    ['A.java', 'String s = "(//android.widget.Button)[2]";', 'no-call'],
+    ['a.json', '{ "s": "(//android.widget.Button)[2]" }', 'no-call'],
+    ['A.java', '@FindBy(xpath = "(//android.widget.Button)[2]")\nWebElement e;', 'call-not-supported'],
+    ['a.php', "$driver->findElement(WebDriverBy::xpath('(//android.widget.Button)[2]'));", 'client-not-supported'],
+    ['A.java', 'driver.findElement(By.xpath("(//android.widget.Button)[2]"));', 'needs-loose'],
+  ]) {
+    for (const loose of [false, true]) {
+      const { r, after } = scan(name, source, { loose });
+      check(code === 'needs-loose' && loose ? r.edit : r.blocked?.code === code && after === source, `blocked ${code}, loose ${loose}: ${source}`, r);
+    }
   }
 }
 {
-  // dry-run: the file stays untouched even when locators convert
-  const source = `const loc = '//android.widget.Button[@text="OK"]';`;
-  const { records, stats, after } = scan('a.js', source, { dryRun: true });
-  if (after === source) ok();
-  else fail(`dry-run: file changed on disk\n     after: ${after}`);
-  if (stats.filesScanned === 1 && stats.locatorsFound === 1 && stats.locatorsUpdated === 1) ok();
-  else fail(`dry-run: stats wrong ${JSON.stringify(stats)}`);
-  if (records.length === 1 && records[0].changed && records[0].status === STATUS.SUCCESS) ok();
-  else fail(`dry-run: records wrong ${JSON.stringify(records)}`);
+  // `close` depends on the call: //A//B gives the right first element. [file, before the string, after it, exact, call]
+  const X = '//android.widget.ListView//android.widget.TextView';
+  const CALL_CASES = [
+    ['A.java', 'driver.findElement(AppiumBy.xpath(', '));', true, 'findElement'],
+    ['A.java', 'driver.findElements(AppiumBy.xpath(', '));', false, 'findElements'],
+    ['A.java', 'getDriver().findElement(By.xpath(', '));', true, 'findElement'],
+    ['A.java', 'this.driver\n  .findElement(\n    By.xpath(', '));', true, 'findElement'],
+    ['A.java', 'WebElement e = findElement(By.xpath(', '));', true, 'findElement'],
+    ['A.java', 'row.findElement(By.xpath(', '));', false, 'findElement'], // can be an element
+    ['A.java', 'driver.findElement(By.id("a")).findElement(By.xpath(', '));', false, 'findElement'],
+    ['A.java', 'wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath(', ')));', true, 'visibilityOfElementLocated'],
+    ['A.java', 'wait.until(ExpectedConditions.numberOfElementsToBe(By.xpath(', '), 2));', false, 'numberOfElementsToBe'],
+    ['A.java', 'By row = AppiumBy.xpath(', ');', false],
+    ['A.java', 'click(AppiumBy.xpath(', '));', false],
+    ['A.java', '@AndroidFindBy(xpath = ', ')\nprivate WebElement e;', true, 'findElement'],
+    ['A.java', '@AndroidFindBy(xpath = ', ')\n@iOSXCUITFindBy(accessibility = "a(b")\nprivate WebElement e;', true, 'findElement'],
+    ['A.java', '@AndroidFindBy(xpath = ', ')\nprivate List<WebElement> e;', false, 'findElements'],
+    ['A.java', '@AndroidFindBy(id = "a")\n@AndroidFindBy(xpath = ', ')\nWebElement e;', false, 'findElement'],
+    ['A.java', 'class Row extends Widget {\n@AndroidFindBy(xpath = ', ')\nWebElement e; }', false, 'findElement'],
+    ['A.java', '@AndroidFindBys({@AndroidBy(xpath = ', ')})\nWebElement e;', false],
+    ['A.kt', '@AndroidFindBy(xpath = ', ')\nlateinit var e: WebElement', true, 'findElement'],
+    ['A.kt', '@AndroidFindBy(xpath = ', ')\nlateinit var e: MutableList<WebElement>', false, 'findElements'],
+    ['a.py', 'self.driver.find_element(by=AppiumBy.XPATH, value=', ')', true, 'find_element'],
+    ['a.py', 'driver.find_elements(AppiumBy.XPATH, ', ')', false, 'find_elements'],
+    ['a.py', 'wait.until(EC.presence_of_element_located((AppiumBy.XPATH, ', ')))', true, 'presence_of_element_located'],
+    ['a.py', 'LIST = (AppiumBy.XPATH, ', ')', false],
+    ['a.rb', 'driver.find_element :xpath, ', '', true, 'find_element'],
+    ['A.cs', 'driver.FindElement(MobileBy.XPath(', '));', true, 'FindElement'],
+    ['a.ts', 'await $(', ').click();', true, '$'],
+    ['a.ts', 'await browser.$(', ').click();', true, '$'],
+    ['a.ts', 'await $$(', ').length;', false, '$$'],
+    ['a.ts', 'const list = ', ';', false],
+  ];
+  for (const [name, head, tail, exact, call] of CALL_CASES) {
+    const source = `${head}"${X}"${tail}`;
+    const { r, after } = scan(name, source, { convert: undefined });
+    check(r.status === (exact ? 'exact' : 'close') && r.call === call && (exact ? r.edit && after !== source : r.blocked.code === 'needs-loose' && after === source),
+      `call (${name}) ${source}`, r);
+  }
+  // a warning that concerns the first element too stays in every call
+  const { r } = scan('a.ts', "$('//android.view.View//android.widget.TextView')", { convert: undefined });
+  check(r.status === 'close' && r.warnings.length === 2, 'close in $()', r);
 }
-
 {
   // write mode, per quote kind: the UiSelector's `"` is escaped only where the
   // string itself is double-quoted. A JS/TS string with no strategy call is a
@@ -618,8 +599,8 @@ console.log('— SCANNER: processFile —');
     ['A.java', `e = driver.findElement(AppiumBy.xpath("//android.widget.Button[@text='OK']"));`, `e = driver.findElement(AppiumBy.androidUIAutomator("${OUT.replace(/"/g, '\\"')}"));`],
   ];
   for (const [name, source, expected] of cases) {
-    const { after, stats } = scan(name, source);
-    if (after === expected && stats.locatorsUpdated === 1) ok();
+    const { after, edits } = scan(name, source);
+    if (after === expected && edits === 1) ok();
     else fail(`write (${name})\n     expected: ${expected}\n     got:      ${after}`);
   }
 }
@@ -639,28 +620,16 @@ console.log('— SCANNER: processFile —');
     [`const LIST = ${L};\nconst t = LIST_TITLE + 'x';`, true],
   ];
   for (const [source, converted] of cases) {
-    const { after, records } = scan('a.ts', source);
-    const r = records[0] || {};
-    const good = converted ? r.changed === true : after === source && r.status === STATUS.SKIPPED_UNSUPPORTED_LOGIC;
-    if (good) ok();
-    else fail(`joined JS constant ${JSON.stringify(source)}\n     expected: ${converted ? 'converted' : 'untouched'}\n     got:      ${JSON.stringify(records)}`);
+    const { after, r } = scan('a.ts', source);
+    check(converted ? r.edit : after === source && r.blocked?.code === 'no-call' && /base path/.test(r.blocked.message), `joined JS constant ${source}`, r);
   }
 }
 
 {
-  // unsupported extension: no stats, no records
-  const { stats, records } = scan('a.unknown', `const loc = '//android.widget.Button';`);
-  if (stats.filesScanned === 0 && records.length === 0) ok();
-  else fail(`unsupported extension scanned: ${JSON.stringify(stats)}`);
-}
-
-{
-  // the real converter: a skip keeps the file and records the reason
+  // the real converter: no UiSelector keeps the file and records the reason
   const source = `const loc = '//android.widget.Button[2]';`;
-  const { after, stats, records } = scan('a.js', source, { convert: undefined });
-  if (after === source && stats.locatorsFound === 1 && stats.skipped.unsupportedLogic === 1
-    && records[0].reason === 'a position among siblings has no UiSelector form') ok();
-  else fail(`real converter skip via scanner: ${JSON.stringify({ after, stats, records })}`);
+  const { after, r } = scan('a.js', source, { convert: undefined });
+  check(after === source && r.status === 'unsupported' && r.reason.message === 'a position among siblings has no UiSelector form', 'unsupported via scanner', r);
 }
 
 {
@@ -670,40 +639,27 @@ console.log('— SCANNER: processFile —');
     ['a.json', `{ "login": "//android.widget.Button[@text='OK']" }`],
     ['a.yaml', `login: "//android.widget.Button[@text='OK']"`],
   ]) {
-    const { after, stats, records } = scan(name, source);
-    if (after === source && stats.skipped.unknownStrategy === 1 && records[0].status === STATUS.SKIPPED_UNKNOWN_STRATEGY
-      && records[0].uiselector === OUT) ok();
-    else fail(`unknown strategy (${name}): ${JSON.stringify({ after, stats, records })}`);
+    const { after, r } = scan(name, source);
+    check(after === source && r.status === 'exact' && r.blocked.code === 'no-call' && r.locator === OUT, `no call (${name})`, r);
   }
 }
 
 {
-  // grouped positions and absolute paths are captured; a warning is counted
-  const { after, stats, records } = scan('a.js', [
-    `const a = '(//android.widget.Button)[2]';`,
-    `const b = '/hierarchy/android.widget.FrameLayout/android.widget.Button';`,
-  ].join('\n'));
-  if (stats.locatorsFound === 2 && stats.locatorsUpdated === 2 && stats.warnings === 1
-    && records[0].warning === 'close form' && !records[1].warning && after.split(OUT).length === 3) ok();
-  else fail(`grouped / absolute: ${JSON.stringify({ stats, records })}`);
+  // absolute paths are captured; a URL is not a locator
+  const { records } = scan('a.js', "const b = '/hierarchy/android.widget.FrameLayout/android.widget.Button';\nconst u = '//cdn.example.com/lib.js';");
+  check(records.length === 1 && records[0].edit, 'absolute path and URL', records);
 }
 
 {
-  // iOS: an `ios:` key or an XCUIElementType step is skipped and counted;
-  // `android:` and unkeyed strings convert
-  const { stats } = scan('a.js', [
+  // iOS: an `ios:` key or an XCUIElementType step is ignored; `android:` and unkeyed strings convert
+  const statuses = (...lines) => scan('a.js', lines.join('\n')).records.map(r => r.status).join();
+  const pair = statuses(
     `const p = { ios: '//XCUIElementTypeButton[@name="OK"]', android: '//android.widget.Button[@text="OK"]' };`,
     `const q = '//XCUIElementTypeStaticText[@label="Hi"]';`,
-    `const r = '//*[@text="Hi"]';`,
-    `const u = '//cdn.example.com/lib.js';`, // not a locator: ignored entirely
-  ].join('\n'));
-  if (stats.locatorsFound === 4 && stats.locatorsUpdated === 2 && stats.skipped.ios === 2) ok();
-  else fail(`ios skip: ${JSON.stringify(stats)}`);
-}
-
-{
+    `const r = '//*[@text="Hi"]';`);
+  check(pair === 'ignored,exact,ignored,exact', 'ios', pair);
   // `ios:` inside a ternary and on the previous line; `android:` on the same line is not affected
-  const { stats } = scan('a.js', [
+  const ternary = statuses(
     `const loc = {`,
     `  ios: single ? someCode : '//*[@name="OK"]',`,
     `  android: '//*[@text="OK"]',`,
@@ -711,24 +667,17 @@ console.log('— SCANNER: processFile —');
     `    ios:`,
     `      '//*[@name="Hello"]',`,
     `  },`,
-    `};`,
-  ].join('\n'));
-  if (stats.locatorsFound === 3 && stats.locatorsUpdated === 1 && stats.skipped.ios === 2) ok();
-  else fail(`ios ternary / previous line: ${JSON.stringify(stats)}`);
-}
-
-{
+    `};`);
+  check(ternary === 'ignored,exact,ignored', 'ios ternary / previous line', ternary);
   // 'XCUIElementType' inside a quoted value is text, not an iOS step
-  const { stats } = scan('a.js', `const loc = '//*[@text="XCUIElementTypeButton docs"]';`);
-  if (stats.skipped.ios === 0 && stats.locatorsUpdated === 1) ok();
-  else fail(`ios text in value: ${JSON.stringify(stats)}`);
+  const value = statuses(`const loc = '//*[@text="XCUIElementTypeButton docs"]';`);
+  check(value === 'exact', 'ios text in value', value);
 }
 
 {
   // a multi-line template literal is matched
-  const { stats } = scan('a.js', 'const loc = `//android.widget.TextView\n  [@text="hello"]`;', { dryRun: true });
-  if (stats.locatorsFound === 1) ok();
-  else fail(`multiline: locatorsFound=${stats.locatorsFound}`);
+  const { records } = scan('a.js', 'const loc = `//android.widget.TextView\n  [@text="hello"]`;');
+  check(records.length === 1, 'multiline', records);
 }
 
 // =====================================================================
@@ -797,19 +746,16 @@ console.log('— SCANNER: xpath strategies —');
   ];
 
   for (const [name, source, marker, from, to] of XPATH_STRATEGY_CASES) {
-    const { records, stats, after } = scan(name, source);
-    const r = records[0] || {};
+    const { records, after, r } = scan(name, source);
+    const plain = text => text.replace(/\($/, '');
     if (to) {
       const i = source.lastIndexOf(from, source.indexOf('//android'));
       const expected = (source.slice(0, i) + to + source.slice(i + from.length))
         .replace(`"${DQ}"`, `"${OUT_DQ}"`).replace(`'${SQ}'`, `'${OUT}'`);
-      if (after === expected && stats.locatorsUpdated === 1 && records.length === 1 && r.strategy === marker) ok();
-      else fail(`strategy rewrite (${name}) ${JSON.stringify(source)}\n     expected: ${expected}\n     got:      ${after}  records=${JSON.stringify(records)}`);
+      check(after === expected && records.length === 1 && r.edit.call.from === plain(marker) && r.edit.call.to.endsWith(plain(to)), `strategy rewrite (${name}) ${source}\n     expected: ${expected}`, { after, r });
     } else {
-      const reason = `xpath strategy: ${marker} has no UiAutomator form`;
-      if (after === source && stats.locatorsUpdated === 0 && stats.skipped.xpathStrategy === 1
-        && records.length === 1 && r.status === STATUS.SKIPPED_XPATH_STRATEGY && r.reason === reason && r.uiselector === OUT) ok();
-      else fail(`xpath strategy kept (${name}) ${JSON.stringify(source)}\n     expected: untouched, reason ${JSON.stringify(reason)}\n     got:      ${after === source ? 'untouched' : 'REWRITTEN'}, records=${JSON.stringify(records)}`);
+      const want = name === 'a.php' ? ['client-not-supported', 'PHP calls are not rewritten'] : ['call-not-supported', `${marker} has no UiAutomator form`];
+      check(after === source && records.length === 1 && r.blocked?.code === want[0] && r.blocked.message === want[1] && r.locator === OUT, `xpath strategy kept (${name}) ${source}`, r);
     }
   }
 
@@ -828,39 +774,32 @@ console.log('— SCANNER: xpath strategies —');
     ['a.rb', `LOC = '${SQ}'`, false],
   ];
   for (const [name, source, converts] of NO_STRATEGY_CASES) {
-    const { stats, after } = scan(name, source);
-    const good = converts
-      ? after !== source && after.includes('android=new UiSelector()') && stats.locatorsUpdated === 1
-      : after === source && stats.skipped.unknownStrategy === 1;
-    if (good && !stats.skipped.xpathStrategy) ok();
-    else fail(`no xpath strategy (${name}) ${JSON.stringify(source)}\n     expected: ${converts ? 'android=…' : 'unknown strategy'}\n     got:      ${after}  stats=${JSON.stringify(stats)}`);
+    const { r, after } = scan(name, source);
+    check(converts ? after.includes('android=new UiSelector()') && r.edit : after === source && r.blocked?.code === 'no-call', `no xpath strategy (${name}) ${source}`, r);
   }
 
-  // iOS detection runs first: an iOS locator under an XPath strategy stays an iOS skip.
+  // iOS detection runs first: an iOS locator under an XPath strategy is ignored.
   {
-    const { stats } = scan('A.java', `@iOSXCUITFindBy(xpath = "//XCUIElementTypeButton[@name='OK']")\nWebElement e;`);
-    if (stats.skipped.ios === 1 && !stats.skipped.xpathStrategy) ok();
-    else fail(`xpath strategy ios: expected ios=1 xpathStrategy=0, got ${JSON.stringify(stats.skipped)}`);
+    const { r } = scan('A.java', `@iOSXCUITFindBy(xpath = "//XCUIElementTypeButton[@name='OK']")\nWebElement e;`);
+    check(r.status === 'ignored' && r.reason.code === 'other-platform', 'xpath strategy ios', r);
   }
 
   // Only the call the string is passed to counts: an XPath call that closed
   // earlier on the same line does not affect the next string.
   {
-    const source = `driver.findElement(By.xpath("//a")); String loc = "${DQ}";`;
-    const { stats, records } = scan('A.java', source);
-    if (stats.skipped.unknownStrategy === 1 && records[0].strategy === null) ok();
-    else fail(`xpath strategy closed call: records=${JSON.stringify(records)}`);
+    const { r } = scan('A.java', `driver.findElement(By.xpath("//a")); String loc = "${DQ}";`);
+    check(r.blocked?.code === 'no-call', 'xpath strategy closed call', r);
   }
 }
 
 // =====================================================================
 // SCANNER: runtime values — placeholders and concatenation, with the real
-// converter. [file, source, expected file after | null (untouched), warning]
+// converter and --loose. [file, source, expected file after | null (untouched), close]; a close one stays without --loose
 // =====================================================================
 console.log('— SCANNER: runtime values —');
 {
   const U = 'new UiSelector()';
-  const real = { convert: undefined };
+  const real = { convert: undefined, loose: true };
   const RUNTIME_CASES = [
     ['a.ts', 'const d = (name) => $(`//*[@text="${name}"]`);', `const d = (name) => $(\`android=${U}.text("\${name}")\`);`, true],
     ['a.ts', 'const d = (name) => $(`//*[contains(@text,"${name}")]`);', `const d = (name) => $(\`android=${U}.textMatches("(?s).*\\\\Q\${name}\\\\E.*")\`);`, true],
@@ -907,12 +846,11 @@ console.log('— SCANNER: runtime values —');
     ['A.java', 'e = driver.findElement(AppiumBy.xpath("//*[@text=\'C:\\\\Temp\']"));', `e = driver.findElement(AppiumBy.androidUIAutomator("${U}.textMatches(\\"C:\\\\x5cTemp\\")"));`, false],
   ];
   for (const [name, source, want, warn] of RUNTIME_CASES) {
-    const { after, records } = scan(name, source, real);
-    const r = records[0] || {};
-    const good = want === null ? after === source && records.length === 1 && !r.changed
-      : after === want && Boolean(r.warning) === Boolean(warn);
+    const { after, records, r } = scan(name, source, real);
+    const good = want === null ? after === source && records.length === 1 && !r.edit
+      : after === want && r.status === (warn ? 'close' : 'exact') && (scan(name, source, { convert: undefined }).after === source) === Boolean(warn);
     if (good) ok();
-    else fail(`runtime (${name}) ${source}\n     expected: ${want === null ? 'untouched' : want}${warn ? ' (warning)' : ''}\n     got:      ${after}  records=${JSON.stringify(records)}`);
+    else fail(`runtime (${name}) ${source}\n     expected: ${want === null ? 'untouched' : want}${warn ? ' (close)' : ''}\n     got:      ${after}  records=${JSON.stringify(records)}`);
   }
 }
 
@@ -932,11 +870,9 @@ console.log('— SCANNER: refusals —');
       Buffer.from('"]\n'),
     ]);
     writeFileSync(file, before);
-    const records = [];
-    const stats = makeStats();
-    processFile(file, { dryRun: false, quiet: true, convert: FAKE }, records, stats);
-    if (readFileSync(file).equals(before) && stats.filesScanned === 0 && records.length === 0) ok();
-    else fail(`non-UTF-8: file modified or scanned; stats=${JSON.stringify(stats)}`);
+    const report = scanPath(root, { write: true, convert: FAKE });
+    check(readFileSync(file).equals(before) && report.files === 0 && !report.records.length
+      && report.errors[0]?.file === 'legacy.properties' && report.errors[0].error === 'not valid UTF-8' && !checkReport(report).length, 'non-UTF-8', report);
   } finally {
     rmSync(root, { recursive: true, force: true });
   }
@@ -944,9 +880,8 @@ console.log('— SCANNER: refusals —');
 
 {
   // A UTF-8 file with a BOM is valid and still processed.
-  const { stats } = scan('a.js', '﻿' + `const l = '//android.widget.Button[@text="OK"]';`);
-  if (stats.locatorsUpdated === 1) ok();
-  else fail(`BOM: expected the file to be processed; stats=${JSON.stringify(stats)}`);
+  const { edits } = scan('a.js', '\uFEFF' + `const l = '//android.widget.Button[@text="OK"]';`);
+  check(edits === 1, 'BOM', edits);
 }
 
 {
@@ -987,18 +922,24 @@ console.log('— SCANNER: refusals —');
 }
 
 {
-  // Records name files relative to the scan root; the bare name without one.
-  const root = makeTempRoot('uisel-relpath-');
+  // scanPath: files by their path in the scan root, other extensions left out; write goes through a temporary file, so the
+  // mode is kept and nothing is left behind; preview writes nothing.
+  const root = makeTempRoot('uisel-scan-');
   try {
+    const SOURCE = `const l = '//android.widget.Button[@text="OK"]';`;
     mkdirSync(join(root, 'pages'));
     const file = join(root, 'pages', 'index.ts');
-    writeFileSync(file, `const l = '//android.widget.Button[@text="OK"]';`);
-    const rel = [];
-    processFile(file, { dryRun: true, quiet: true, rootDir: root, convert: FAKE }, rel, makeStats());
-    const bare = [];
-    processFile(file, { dryRun: true, quiet: true, convert: FAKE }, bare, makeStats());
-    if (rel[0] && rel[0].file === 'pages/index.ts' && bare[0] && bare[0].file === 'index.ts') ok();
-    else fail(`relative paths: got ${JSON.stringify([rel[0], bare[0]])}`);
+    writeFileSync(file, SOURCE);
+    writeFileSync(join(root, 'a.unknown'), SOURCE);
+    chmodSync(file, 0o640);
+    const mode = statSync(file).mode;
+    const preview = scanPath(root, { convert: FAKE });
+    check(readFileSync(file, 'utf8') === SOURCE && preview.mode === 'preview' && preview.files === 1 && preview.summary.edits === 1
+      && preview.records[0].file === 'pages/index.ts' && !checkReport(preview).length, 'scanPath preview', preview);
+    check(scanPath(file, { convert: FAKE }).records[0].file === 'index.ts', 'scanPath on one file', null);
+    const written = scanPath(root, { convert: FAKE, write: true, appium3: true });
+    check(readFileSync(file, 'utf8').includes(OUT) && statSync(file).mode === mode && readdirSync(join(root, 'pages')).length === 1
+      && written.mode === 'write' && written.options.appium3 === true && !checkReport(written).length, 'scanPath write', written);
   } finally {
     rmSync(root, { recursive: true, force: true });
   }
@@ -1009,112 +950,79 @@ console.log('— SCANNER: refusals —');
 // =====================================================================
 console.log('— CLI —');
 {
-  const SOURCE = 'const a = "//android.widget.Button[@text=\'Go\']";\n';
-  const runInFixture = args => {
+  const EXACT = 'const a = "//android.widget.Button[@text=\'Go\']";\n';
+  const CLOSE = 'const b = "//*[@resource-id=\'com.app:id/list\']//android.widget.CheckBox";\n';
+  const run = (args, prepare = () => true) => {
     const root = makeTempRoot('uisel-cli-');
+    const file = join(root, 'tests', 'spec.js');
     try {
       mkdirSync(join(root, 'tests'));
-      const file = join(root, 'tests', 'spec.js');
-      writeFileSync(file, SOURCE);
-      let status = 0;
-      let stdout = '';
-      try {
-        stdout = execFileSync(process.execPath, [CLI, ...args], { cwd: root, stdio: 'pipe', timeout: 20000 }).toString();
-      } catch (e) {
-        status = e.status === undefined ? -1 : e.status;
-      }
+      writeFileSync(file, EXACT + CLOSE);
+      if (!prepare(root)) return null;
+      const { status, stdout, stderr } = spawnSync(process.execPath, [CLI, ...args], { cwd: root, encoding: 'utf8', timeout: 20000 });
       let report = null;
-      try {
-        report = JSON.parse(readFileSync(join(root, 'xpath-to-uiselector.report.json'), 'utf8'));
-      } catch {}
-      return { status, stdout, report, untouched: readFileSync(file, 'utf8') === SOURCE };
-    } finally {
-      rmSync(root, { recursive: true, force: true });
-    }
-  };
-
-  // The bare command previews the default folder: safe to type.
-  {
-    const { status, untouched } = runInFixture([]);
-    if (status === 0 && untouched) ok();
-    else fail(`CLI bare command: exit ${status}, ${untouched ? 'untouched' : 'MODIFIED'}`);
-  }
-  // --write with no path is refused outright.
-  {
-    const { status, untouched } = runInFixture(['--write']);
-    if (status === 1 && untouched) ok();
-    else fail(`CLI bare --write: exit ${status}, ${untouched ? 'untouched' : 'MODIFIED'} (expected exit 1)`);
-  }
-  // An explicit path is accepted and written.
-  {
-    const { status, untouched } = runInFixture(['./tests', '--write']);
-    if (status === 0 && !untouched) ok();
-    else fail(`CLI explicit --write: exit ${status}, ${untouched ? 'untouched' : 'written'}`);
-  }
-  // A single file is a valid target; the report names it relative to its folder.
-  {
-    const { status, report } = runInFixture(['./tests/spec.js', '--json']);
-    if (status === 0 && report && report.stats.filesScanned === 1 && report.stats.locatorsFound === 1
-      && report.updated.length === 1 && report.updated[0].file === 'spec.js'
-      && report.updated[0].new === 'android=new UiSelector().className(\\"android.widget.Button\\").text(\\"Go\\")') ok();
-    else fail(`CLI single file --json: exit ${status}, report=${JSON.stringify(report)}`);
-  }
-  // Unknown flags and missing paths exit 1.
-  {
-    const a = runInFixture(['./tests', '--wirte']);
-    const b = runInFixture(['./missing']);
-    if (a.status === 1 && b.status === 1) ok();
-    else fail(`CLI refusals: unknown flag exit ${a.status}, missing path exit ${b.status}`);
-  }
-  // --exact keeps a close form and lists it in the report.
-  {
-    const root = makeTempRoot('uisel-cli-exact-');
-    try {
-      mkdirSync(join(root, 'tests'));
-      const file = join(root, 'tests', 'spec.js');
-      const src = 'const a = "//*[@resource-id=\'com.app:id/list\']//android.widget.CheckBox";\n';
-      writeFileSync(file, src);
-      execFileSync(process.execPath, [CLI, './tests', '--write', '--exact', '--json'], { cwd: root, stdio: 'pipe', timeout: 20000 });
-      const report = JSON.parse(readFileSync(join(root, 'xpath-to-uiselector.report.json'), 'utf8'));
-      if (readFileSync(file, 'utf8') === src && report.exact === true && report.updated.length === 0
-        && report.skipped[0].status === 'skipped_not_exact' && report.skipped[0].uiselector && report.errors.length === 0) ok();
-      else fail(`CLI --exact: report ${JSON.stringify(report)}`);
-    } finally {
-      rmSync(root, { recursive: true, force: true });
-    }
-  }
-  // An unreadable file: the rest is still scanned, the report lists it, exit 2.
-  {
-    const root = makeTempRoot('uisel-cli-err-');
-    try {
-      mkdirSync(join(root, 'tests'));
-      writeFileSync(join(root, 'tests', 'a.js'), SOURCE);
-      writeFileSync(join(root, 'tests', 'b.js'), SOURCE);
-      chmodSync(join(root, 'tests', 'b.js'), 0o000);
-      let locked = true;
-      try { readFileSync(join(root, 'tests', 'b.js')); locked = false; } catch {}
-      if (locked) {
-        let status = 0;
-        try {
-          execFileSync(process.execPath, [CLI, './tests', '--json'], { cwd: root, stdio: 'pipe', timeout: 20000 });
-        } catch (e) {
-          status = e.status;
-        }
-        const report = JSON.parse(readFileSync(join(root, 'xpath-to-uiselector.report.json'), 'utf8'));
-        if (status === 2 && report.stats.filesScanned === 1 && report.errors.length === 1
-          && report.errors[0].path.endsWith('b.js') && report.errors[0].error.startsWith('cannot read')) ok();
-        else fail(`CLI unreadable file: exit ${status}, report ${JSON.stringify(report)}`);
-      }
+      if (args.includes('--json')) try { report = JSON.parse(stdout); } catch {}
+      const [a, b] = readFileSync(file, 'utf8').split('\n');
+      return { status, stdout, stderr, report, exact: `${a}\n` !== EXACT, close: `${b}\n` !== CLOSE, left: readdirSync(root).length };
     } finally {
       try { chmodSync(join(root, 'tests', 'b.js'), 0o644); } catch {}
       rmSync(root, { recursive: true, force: true });
     }
+  };
+  const cli = (label, args, good) => { const got = run(args); check(good(got), `CLI ${label}`, got); };
+
+  cli('preview', ['./tests'], r => r.status === 0 && !r.exact && !r.close && /would change: 1\n/.test(r.stdout) && /needs-loose/.test(r.stdout));
+  cli('--write', ['./tests', '--write'], r => r.status === 0 && r.exact && !r.close);
+  cli('--write --loose', ['./tests', '--write', '--loose'], r => r.status === 0 && r.exact && r.close);
+  // --json: the report on stdout, no file next to it
+  cli('--json', ['./tests/spec.js', '--json', '--appium3'], r => r.status === 0 && r.left === 1 && r.report && !checkReport(r.report).length
+    && r.report.options.appium3 && r.report.records[0].file === 'spec.js' && r.report.records[1].blocked.code === 'needs-loose'
+    && r.report.records[0].edit.string === '"android=new UiSelector().className(\\"android.widget.Button\\").text(\\"Go\\")"');
+  // wrong arguments: exit 1, nothing written. The flags removed in 3.0 are among them.
+  for (const args of [[], ['--write'], ['./tests', './tests', '--write'], ['./missing', '--write'], ['./tests', '--wirte'],
+    ['./tests', '--write', '--exact'], ['./tests', '--write', '--dry-run'], ['./tests', '--write', '--quiet']]) {
+    cli(args.join(' ') || 'with no arguments', args, r => r.status === 1 && !r.exact && !r.close && r.stderr);
   }
-  // --version prints the package version.
+  cli('--version', ['--version'], r => r.status === 0 && r.stdout.trim() === require('./package.json').version);
+  cli('--help', ['--help'], r => r.status === 0 && ['--write', '--loose', '--appium3', '--json'].every(f => r.stdout.includes(f)));
+  // An unreadable file: the rest is still scanned, the report lists it, exit 2.
   {
-    const { status, stdout } = runInFixture(['--version']);
-    if (status === 0 && stdout.trim() === require('./package.json').version) ok();
-    else fail(`CLI --version: exit ${status}, got ${JSON.stringify(stdout)}`);
+    const r = run(['./tests', '--json'], root => {
+      const locked = join(root, 'tests', 'b.js');
+      writeFileSync(locked, EXACT);
+      chmodSync(locked, 0o000);
+      try { readFileSync(locked); return false; } catch { return true; }
+    });
+    if (r) check(r.status === 2 && r.report.files === 1 && r.report.errors[0].file === 'b.js' && r.report.errors[0].error.startsWith('cannot read') && !checkReport(r.report).length, 'CLI unreadable file', r);
+  }
+}
+
+// =====================================================================
+// CONTRACT — contract/README.md: the schema accepts the right examples and rejects the wrong ones; the scanner gives
+// the status and code of every case, in a report the schema accepts.
+// =====================================================================
+console.log('— CONTRACT —');
+{
+  const { valid, invalid } = require('./contract/examples.json');
+  const { cases } = require('./contract/cases.json');
+  const problems = e => (e.report ? checkReport(e.report) : checkResult(e.result));
+  for (const e of valid) check(!problems(e).length, `accepts: ${e.name}`, problems(e));
+  for (const e of invalid) check(problems(e).length, `rejects: ${e.name}`, []);
+
+  // {own}: an Android class; {other}: an iOS one; {attr}: an attribute that converts exactly
+  const fill = text => text.replaceAll('{own}', 'android.widget.Button').replaceAll('{other}', 'XCUIElementTypeButton').replaceAll('{attr}', 'text');
+  const root = makeTempRoot('uisel-contract-');
+  try {
+    for (const c of cases) for (const loose of [false, true]) {
+      const file = join(root, `case${c.ext}`);
+      writeFileSync(file, fill(c.source));
+      const report = scanPath(file, { loose });
+      const [r] = report.records;
+      check(!checkReport(report).length && report.records.length === (c.records ?? 1) && (!r || (r.status === c.status
+        && r.reason?.code === c.reason && r.blocked?.code === c.blocked && Boolean(r.edit) === Boolean(c.edit))), `case: ${c.name}, loose ${loose}`, report);
+    }
+  } finally {
+    rmSync(root, { recursive: true, force: true });
   }
 }
 
@@ -1127,18 +1035,8 @@ console.log('— REGEX SAFETY —');
 {
   const budgetMs = 5000;
   const script = `
-    const { processFile, makeStats } = require(${JSON.stringify(join(__dirname, 'lib', 'scanner'))});
-    const { mkdtempSync, writeFileSync, rmSync } = require('fs');
-    const { tmpdir } = require('os');
-    const { join } = require('path');
-    const root = mkdtempSync(join(tmpdir(), 'uisel-redos-'));
-    try {
-      const f = join(root, 'a.js');
-      writeFileSync(f, 'const l = "//android.widget.Button' + '\\\\'.repeat(200));
-      processFile(f, { dryRun: true, quiet: true }, [], makeStats());
-    } finally {
-      rmSync(root, { recursive: true, force: true });
-    }
+    const { scanText } = require(${JSON.stringify(join(__dirname, 'lib', 'scanner'))});
+    scanText('const l = "//android.widget.Button' + '\\\\'.repeat(200), '.js');
   `;
   try {
     execFileSync(process.execPath, ['-e', script], { timeout: budgetMs, stdio: 'pipe' });
@@ -1189,12 +1087,10 @@ console.log('— CORPUS —');
   const dir = join(__dirname, 'audit/corpus/contexts');
   const expected = require('./audit/corpus/contexts/expected.json');
   for (const [file, want] of Object.entries(expected)) {
-    const records = [];
-    processFile(join(dir, file), { dryRun: true, quiet: true, convert: FAKE }, records, makeStats());
+    // the strategy calls the scanner sees, from what it passes to the converter
     const strategies = {};
-    for (const r of records) {
-      if (r.strategy) strategies[r.strategy] = (strategies[r.strategy] || 0) + 1;
-    }
+    const seen = (x, o) => { if (o.marker) strategies[o.marker] = (strategies[o.marker] || 0) + 1; return FAKE(x); };
+    const { records } = scan(file, readFileSync(join(dir, file), 'utf8'), { convert: seen });
     if (records.length === want.found && JSON.stringify(strategies) === JSON.stringify(want.strategies)) ok();
     else fail(`context ${file}: found ${records.length}, strategies ${JSON.stringify(strategies)}; want ${want.found}, ${JSON.stringify(want.strategies)}`);
   }
@@ -1236,11 +1132,11 @@ console.log('— SKILL —');
   const run = (...args) => JSON.parse(execFileSync(process.execPath, [SKILL, ...args], { stdio: 'pipe', timeout: 20000 }).toString());
   const r = run('//*[@text="OK"]', '//a/b', '"new UiSelector().text(\\"x\\")"', 'android=new UiSelector().text("x")', '//XCUIElementTypeButton', 'id=login');
   const got = r.results.map(x => x.status).join(',');
-  if (got === 'success,skipped_unsupported_logic,skipped_validation_failed,skipped_no_change,skipped_ios,skipped_not_xpath') ok();
+  if (got === 'exact,close,unsupported,ignored,ignored,ignored') ok();
   else fail(`skill: statuses ${got}`);
-  if (r.engine.source === 'repository' && r.results[0].uiselector === 'new UiSelector().text("OK")') ok();
-  else fail(`skill: engine ${r.engine.source}, uiselector ${r.results[0].uiselector}`);
-  if (r.summary.total === 6 && r.summary.converted === 1 && r.summary.unchanged === 1) ok();
+  if (r.engine.source === 'repository' && r.results[0].locator === 'new UiSelector().text("OK")') ok();
+  else fail(`skill: engine ${r.engine.source}, locator ${r.results[0].locator}`);
+  if (JSON.stringify(r.summary) === '{"exact":1,"close":1,"unsupported":1,"ignored":3,"edits":0,"blocked":0}') ok();
   else fail(`skill: summary ${JSON.stringify(r.summary)}`);
 }
 

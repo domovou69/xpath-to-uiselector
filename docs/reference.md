@@ -11,29 +11,26 @@ emulator ([how it was checked](how-it-works.md#2-how-it-was-built-and-checked)).
 ```bash
 npx xpath-to-uiselector ./tests            # preview, writes nothing
 npx xpath-to-uiselector ./tests --write    # save it in place
-npx xpath-to-uiselector ./tests --json     # xpath-to-uiselector.report.json in the current folder
+npx xpath-to-uiselector ./tests --json     # the report as JSON, on stdout
 
 npm install -g xpath-to-uiselector         # then: xpath-to-uiselector ./tests
 ```
 
-Node.js 20 or newer, no dependencies. The path is a folder or one file; with no path the preview scans `./tests`.
+Node.js 20 or newer, no dependencies. The path is one folder or one file. Without `--write` nothing is written.
 
 | Flag | Effect |
 | --- | --- |
-| `--dry-run` | Preview only, the default. Wins over `--write` |
-| `--write` | Rewrite the files in place. Needs an explicit path. There is no undo: run it on a clean working tree and let `git diff` be the undo. Each file is written to a temporary file and renamed over the original, so an interrupted write leaves it whole |
-| `--exact` | Change only locators converted with no warning. Close forms and runtime values are left as they are and reported with their `UiSelector` (`skipped_not_exact`) |
-| `--loose` | Simpler, wider forms, each with a warning: see [Loose mode](#loose-mode). Off by default. `--exact` still leaves them alone |
-| `--appium3` | For Appium 3 (UiAutomator2 server 10.x): skip [class patterns](#class-patterns), whose `classNameMatches` loses elements there. Default: convert them, with a warning (Appium 4) |
-| `--json` | Write `xpath-to-uiselector.report.json` in the current directory. Implies `--quiet` |
-| `--quiet` | No per-match diff and banner; the summary still prints |
-| `-h`, `--help` / `-V`, `--version` | Help / version |
+| `--write` | Rewrite the files in place. There is no undo: run it on a clean working tree and let `git diff` be the undo. Each file is written to a temporary file and renamed over the original, so an interrupted write leaves it whole |
+| `--loose` | Also change the [close](#conversion-rules) locators. By default only exact ones are changed, and a close one is reported with its `UiSelector` (`needs-loose`). An exact locator is never replaced with a wider one |
+| `--appium3` | For Appium 3 (UiAutomator2 server 10.x): do not convert [class patterns](#class-patterns), whose `classNameMatches` loses elements there. Default: they are close, or exact in a `findElement` call |
+| `--json` | Print the [report](#json-report) as JSON on stdout |
+| `-h`, `--help` / `--version` | Help / version |
 
-An unknown flag is an error, so a typo such as `--wirte` does not silently preview.
+An unknown flag is an error, so a typo such as `--wirte` does not silently preview. `--exact`, `--dry-run` and `--quiet` of 2.x are gone.
 
-Exit code: `0` done, `1` bad arguments or a missing path, `2` some files or folders could not be read or written.
-They are printed on stderr as `[error]` and listed under `errors` in the JSON report; the rest of the tree is still
-scanned. A file that is not valid UTF-8 and a symlink are skipped on purpose and do not count as errors.
+Exit code: `0` done, `1` wrong arguments or a missing path, `2` some files or folders could not be read or written, or are
+not valid UTF-8. They are listed as `not processed` and under `errors` in the JSON report; the rest of the tree is still
+scanned. A symlink is not followed, which is not an error.
 
 ## What it scans
 
@@ -43,7 +40,7 @@ scanned. A file that is not valid UTF-8 and a symlink are skipped on purpose and
 - **Strings:** quoted literals that start with `//`, `(//` or `/hierarchy` and carry an XPath signal (a predicate, a
   dotted class name step such as `android.widget.Button`), so URLs and comments stay untouched.
 - **iOS:** a literal naming `XCUIElementType…` (also as a class value or in `self::`) or under an `ios:` key of a
-  dual-platform page object is skipped (`skipped_ios`).
+  dual-platform page object is `ignored`.
 - **Web XPaths are not detected.** A Selenium or WebView XPath such as `//div[@id="x"]` is converted like any other.
   Point the tool at your Android tests and review the preview; revert what is not Android.
 
@@ -94,25 +91,43 @@ Examples, as `--write` saves them:
 ```
 
 ```text
-[skip] UiSelector has no direct-child criterion: //android.widget.ListView/android.widget.TextView[1]
-[skip] sibling axes are not converted: //*[@text="Saved"]/following-sibling::*
-[skip] no strategy call around the string: use the UiSelector with the UiAutomator strategy where the string is used: //*[@text='%s']
-       UiSelector: new UiSelector().text("%s")
+  12  close, not changed
+    //*[@text='%s']
+    UiSelector: new UiSelector().text("%s")
+    warning: a runtime value goes into a string literal: a " or a trailing \ in it breaks the UiSelector
+    no-call: no XPath call around the string: change the strategy where the string is used
+  20  unsupported
+    //*[@text="Saved"]/following-sibling::*
+    reason: sibling axes are not converted
 ```
 
+The Python examples above are close, so they are written with `--loose`.
+
 Left as they are, with the `UiSelector` in the report: strings with no strategy call outside JS/TS
-(`skipped_unknown_strategy`, e.g. a constant or a `String.format` result), data files, and calls whose client has no
-UiAutomator strategy (`skipped_xpath_strategy`): Selenium `@FindBy(xpath = …)`, `How.XPATH`,
+(`no-call`, e.g. a constant or a `String.format` result), data files, and calls whose client has no
+UiAutomator strategy (`call-not-supported`, `client-not-supported` for PHP): Selenium `@FindBy(xpath = …)`, `How.XPATH`,
 `findElementByXPath(…)`, `find_element_by_xpath(…)`, CodeceptJS `{ xpath: … }`, selenium-webdriver `By.xpath`,
 appium_lib `xpath(…)`, PHP `WebDriverBy::xpath`. A JS/TS string whose name the same file joins with other text
 (`LIST + '…'`, `` `${LIST}…` ``) is a base path, not a whole selector, and is left alone too
-(`skipped_unsupported_logic`); a join in another file is not seen.
+(`no-call`); a join in another file is not seen.
+
+### The status depends on the call
+
+Some conversions differ from the XPath only in `findElements`: `//A//B` and [class patterns](#class-patterns). Where the
+call uses the first element, they are **exact** and are written without `--loose`:
+
+- `driver.findElement(…)`, `find_element`, `FindElement`, WebdriverIO `$(…)`;
+- the expected conditions that call `findElement` once, such as `visibilityOfElementLocated`;
+- `@AndroidFindBy` on one element (not on a `List`, not two of them on one field, not in a `Widget`).
+
+They stay **close** in `findElements` and `$$`, in a constant, in a call the tool does not know, and in a search that can start
+from an element (`row.findElement(…)`). `call` in the report is the search the tool saw.
 
 ### Literals and runtime values
 
 The scanner reads the literal as the language does (backslash escapes, Python raw strings, C# verbatim `@"…"`,
 JSON) and writes the `UiSelector` back with the same quotes and escapes. If the result cannot be written in that
-kind of literal, the locator is skipped (`skipped_validation_failed`).
+kind of literal, the file is left alone (`string-not-writable`).
 
 Runtime parts are kept: `String.format` `%s` / `%d` / `%1$s`, `{0}` / `{name}` (C#, Python `format`, f-strings),
 `${x}` / `$x` (JS, Kotlin, Groovy), `#{x}` (Ruby), and concatenation `"…" + x + "…"` when the pieces join inside
@@ -123,9 +138,9 @@ attribute name) is a skip.
 
 ## Conversion rules
 
-**Exact** means the `UiSelector` finds the same elements in the same order as the XPath with `findElements`, at the
-default settings. **Close** converts with a `warning` (printed with `!`, in the report, counted as "with warning").
-**Skip** leaves the XPath as it is, with a `reason`.
+**Exact** means the `UiSelector` finds the same elements in the same order as the XPath, at the default settings.
+**Close** can find something else, and `warnings` say what; [the call](#the-status-depends-on-the-call) can make it exact.
+**Unsupported** leaves the XPath as it is, with a `reason`. The class in the tables is the one for `findElements`.
 
 ### Steps and attributes
 
@@ -159,7 +174,8 @@ Output order: `className`, `classNameMatches`, then the criteria in XPath order,
 A test on `@class` other than one `=`, and a choice between classes, becomes `classNameMatches`, one regex for the
 whole value as below (SEL-03). Every one is **close**, with a warning: it is correct with the UiAutomator2 server
 11.5.0 (Appium 4), and with 10.6.6 (Appium 3) `findElements` returns only some of the matches (SRV-33; the version
-between that fixed it was not checked). `--appium3` / `{ appium3: true }` skips all of them.
+between that fixed it was not checked). The first element is right on both. `--appium3` / `{ appium3: true }` converts none
+of them.
 
 | XPath | UiSelector |
 | --- | --- |
@@ -177,8 +193,8 @@ skipped.
 ### String functions and regexes
 
 `textContains`, `textStartsWith`, `descriptionContains`, `descriptionStartsWith` are **case-insensitive** (SEL-02),
-XPath's `contains()` and `starts-with()` are not, so the default mode never emits them ([Loose mode](#loose-mode)
-does). String functions become a `…Matches`
+XPath's `contains()` and `starts-with()` are not, so they appear only in
+[loose forms](#loose-forms). String functions become a `…Matches`
 regex (`textMatches`, `descriptionMatches`, `resourceIdMatches`, `packageNameMatches`), which must match the
 whole value (SEL-03). Every regex metacharacter of the value is escaped; `(?s)` leads a regex that adds `.*`, so it
 also crosses line breaks.
@@ -232,11 +248,11 @@ must have the right shape.
 | `//X[@index='$i']` | `index($i)` | the value must be a whole number | SEL-09 |
 | `(//X)[${i}]` | `instance(${i - 1})` | the host expression is rewritten minus one (`${this.index + 1}` → `${this.index}`) where the string syntax computes it: JS/TS `${}`, Kotlin `$i` / `${}`, Ruby `#{}`, Python f-strings, C# `$"{}"`. With `%d`, `.format()` or concatenation it is skipped with a hint | SEL-10 |
 
-### Skipped, with the reason
+### Unsupported, with the reason
 
 | XPath | Why | Rows |
 | --- | --- | --- |
-| `//A/B` (direct child), `//X[n]` (position among siblings), `last()`, `position()<3` | `UiSelector` has no direct-child criterion and no sibling position | SEL-13, XP-08 |
+| `//X[n]` (position among siblings), `last()`, `position()<3` | `UiSelector` has no sibling position | SEL-13, XP-08 |
 | `(//A//B)[n]` with n ≥ 2, `(//A)[n]//B` | `UiSelector` counts `instance` within each container, so it agrees only when one A matches; `A.instance(n-1).childSelector(B)` returns one B and goes on to the next A | SEL-14 |
 | `/hierarchy/…/X` (absolute path from Appium Inspector), `//hierarchy` | Absolute from the page source root; the root is not an element on screen | SRV-02 |
 | `[.//B]`, `..`, `parent::`, `ancestor::`, `following-sibling::`, `preceding-sibling::` | No has-descendant filter; parent and sibling axes are not converted (`fromParent` searches the parent's whole subtree) | SEL-12, SEL-13 |
@@ -259,32 +275,28 @@ must have the right shape.
 | `matches()` with a pattern that matches `""` | XPath also matches elements without the attribute | XP-03 |
 | syntax errors, anything outside the parser's whitelist | `not a valid XPath` / no `UiSelector` form | SRV-01 |
 
-Most skips carry a `hint` (in the console and in the JSON report): how to rewrite the locator by hand, and how the
-nearest `UiSelector` form differs. For example, `//A/B` → `A.childSelector(B)` finds deeper B too; `//X[n]` → `(//X)[n]`
+Most of them carry a `hint` (in the console and in the JSON report): how to rewrite the locator by hand, and how the
+nearest `UiSelector` form differs. For example, `//X[n]` → `(//X)[n]`
 counts over the whole screen; `X/..//Y` → `X.fromParent(Y)` searches the parent's whole subtree; `/hierarchy/…` →
 locate the element by its resource id, text or content description; `text()` → `@text`; `@resourceId` →
 `@resource-id`; an `or` across attributes → one lookup per side.
 
 The full list of skip reasons with their frequencies on real projects: [convert-summary.md](../audit/corpus/convert-summary.md).
 
-## Loose mode
+## Loose forms
 
-The default mode converts only what finds the same elements as the XPath. `--loose` (library: `{ loose: true }`)
-trades that for simpler, more tolerant locators. Every loose form is a close form with a warning, so `--exact` leaves
-it alone and the JSON report lists it under `warnings`.
+An XPath with no exact and no other close `UiSelector` can still have a wider one. `convert()` returns it as close, and
+`--loose` writes it. An XPath that converts without them never gets a loose form.
 
-| XPath | Default | `--loose` | How it is wider |
-| --- | --- | --- | --- |
-| `contains(@text,"Total")` | `textMatches("(?s).*Total.*")` | `textContains("Total")` | ignores case: also finds "TOTAL" |
-| `starts-with(@text,"Tot")` | `textMatches("(?s)Tot.*")` | `textStartsWith("Tot")` | ignores case |
-| the same on `@content-desc` | `descriptionMatches(…)` | `descriptionContains(…)`, `descriptionStartsWith(…)` | ignores case |
-| `//A/B` | skipped | `A.childSelector(B)` | any descendant B, not only a direct child; one match per container with `findElements` |
-| `translate(@text,"A…Z","a…z")="ok"` | `textMatches("[oO][kK]")` | `textMatches("(?i)ok")` | also folds non-ASCII letters and the Kelvin sign |
+| XPath | Loose form | How it is wider |
+| --- | --- | --- |
+| `//A/B` | `A.childSelector(B)` | any descendant B, not only a direct child, so the first element can differ too; one match per container with `findElements` |
+| in such a path: `contains(@text,"Total")`, `starts-with(@text,"Tot")`, the same on `@content-desc` | `textContains("Total")`, `textStartsWith("Tot")`, `descriptionContains(…)`, `descriptionStartsWith(…)` | ignores case: also finds "TOTAL" |
+| in such a path: `translate(@text,"A…Z","a…z")="ok"` | `textMatches("(?i)ok")` | also folds non-ASCII letters and the Kelvin sign |
 
-`ends-with()` has no case-insensitive criterion and stays `textMatches`; so do a value with `"` or `\`, two tests
-on one attribute, and `contains()` on `@resource-id` and `@package`. A direct child with a sibling position
-(`//A/B[2]`) and absolute `/hierarchy/…` paths stay skipped. On the real-world locators `--loose` converts 76.8 %
-instead of 73.3 % ([convert-summary.md](../audit/corpus/convert-summary.md#with---loose)).
+A direct child with a sibling position (`//A/B[2]`) and absolute `/hierarchy/…` paths have no loose form. Loose forms raise
+the share of converted real-world locators from 73.3 % to 76.8 %
+([convert-summary.md](../audit/corpus/convert-summary.md#with---loose)).
 
 ## What the device showed
 
@@ -335,77 +347,72 @@ no converter change; [k-summary.md](../audit/device/results/k-summary.md)). What
 
 ## JSON report
 
-`--json` writes `xpath-to-uiselector.report.json` in the current directory:
+`--json` prints the report on stdout. The format is shared with xpath-to-class-chain and xpath-to-android-class-chain:
+[contract/README.md](../contract/README.md) has every status and code, [report.schema.json](../contract/report.schema.json)
+the JSON Schema.
 
 ```json
 {
-  "mode": "dry-run",
-  "exact": false,
-  "loose": false,
-  "appium3": false,
-  "path": "/abs/path/tests",
-  "stats": { "filesScanned": 5, "locatorsFound": 13, "locatorsUpdated": 10, "warnings": 3,
-             "skipped": { "ios": 0, "xpathStrategy": 0, "unknownStrategy": 1, "validationFailed": 0,
-                          "unsupportedLogic": 2, "notXpath": 0, "noChangeNeeded": 0,
-                          "notExact": 0 } },
-  "updated": [
-    { "file": "test_cart.py", "old": "//*[@resource-id=\"com.shop:id/list\"]//android.widget.CheckBox",
-      "new": "new UiSelector().resourceId(\"com.shop:id/list\").childSelector(new UiSelector().className(\"android.widget.CheckBox\"))",
-      "strategy": "AppiumBy.XPATH", "warning": "findElements returns at most one match per container" }
+  "format": 1,
+  "tool": "xpath-to-uiselector",
+  "version": "3.0.0",
+  "mode": "preview",
+  "options": { "loose": false, "appium3": false },
+  "files": 2,
+  "summary": { "exact": 1, "close": 1, "unsupported": 1, "ignored": 0, "edits": 1, "blocked": 1 },
+  "records": [
+    { "file": "LoginPage.java", "line": 12, "xpath": "//*[@text='OK']", "status": "exact",
+      "strategy": "-android uiautomator", "locator": "new UiSelector().text(\"OK\")", "warnings": [], "call": "findElement",
+      "edit": { "string": "\"new UiSelector().text(\\\"OK\\\")\"",
+                "call": { "from": "AppiumBy.xpath", "to": "AppiumBy.androidUIAutomator" } } },
+    { "file": "LoginPage.java", "line": 20, "xpath": "//*[@text='OK'][2]", "status": "unsupported",
+      "reason": { "code": "no-equivalent", "message": "a position among siblings has no UiSelector form" },
+      "hint": "(//X)[n] counts over the whole screen and converts to instance(n-1); …" },
+    { "file": "test_cart.py", "line": 7, "xpath": "//*[@resource-id=\"com.shop:id/list\"]//android.widget.CheckBox",
+      "status": "close", "strategy": "-android uiautomator",
+      "locator": "new UiSelector().resourceId(\"com.shop:id/list\").childSelector(new UiSelector().className(\"android.widget.CheckBox\"))",
+      "warnings": ["findElements returns at most one match per container"], "call": "find_elements",
+      "blocked": { "code": "needs-loose", "message": "close: the UiSelector can differ from the XPath; add --loose to write it" } }
   ],
-  "skipped": [
-    { "file": "LoginPage.java", "locator": "//android.widget.ListView/android.widget.TextView[1]",
-      "status": "skipped_unsupported_logic", "reason": "UiSelector has no direct-child criterion",
-      "hint": "A.childSelector(B) is the closest form, but it also finds B deeper below A: …", "strategy": "AppiumBy.xpath(" },
-    { "file": "LoginPage.java", "locator": "//*[@text='%s']", "status": "skipped_unknown_strategy",
-      "reason": "no strategy call around the string: …", "uiselector": "new UiSelector().text(\"%s\")",
-      "warning": "a runtime value goes into a string literal: a \" or a trailing \\ in it breaks the UiSelector" }
-  ],
-  "errors": [
-    { "path": "/abs/path/tests/private", "error": "cannot read directory: EACCES" }
-  ]
+  "errors": []
 }
 ```
 
-| Status | Meaning |
+| `blocked` | Why the file is left alone |
 | --- | --- |
-| `success` | Converted (in `updated`); `warning` when close |
-| `skipped_unsupported_logic` | No exact `UiSelector`; `reason` says why, `hint` (when there is one) how to rewrite it by hand |
-| `skipped_unknown_strategy` | Converted, but not written: no strategy call around the string; `uiselector` holds the result |
-| `skipped_xpath_strategy` | Converted, but not written: the call's client has no UiAutomator strategy; `uiselector` holds the result |
-| `skipped_not_exact` | Converted with a `warning`, not written because of `--exact`; `uiselector` holds the result |
-| `skipped_validation_failed` | The `UiSelector` would not parse, or cannot be written in that kind of literal |
-| `skipped_ios` | iOS locator |
-| `skipped_not_xpath` | Not an XPath (listed in the report, not printed) |
-| `skipped_no_change` | Nothing to change (counted only) |
+| `no-call` | no XPath call around the string: a constant, a data file, a JS/TS base path joined with other text |
+| `call-not-supported` | the call has no UiAutomator form, such as `@FindBy(xpath = …)` or `findElementByXPath` |
+| `client-not-supported` | PHP calls are not rewritten |
+| `string-not-writable` | the `UiSelector` cannot be written in this kind of string |
+| `needs-loose` | the locator is close and `--loose` is off; nothing else is in the way |
 
 ## Library
 
 ```js
-const { convertXpathToUiSelector, STATUS } = require('xpath-to-uiselector');
+const { convert, scanText, scanPath } = require('xpath-to-uiselector');
 
-const r = convertXpathToUiSelector('(//android.widget.Button[@enabled="true"])[3]');
-// r.status === STATUS.SUCCESS
-// r.locator === 'new UiSelector().className("android.widget.Button").enabled(true).instance(2)'
+convert('(//android.widget.Button[@enabled="true"])[3]');
+// { status: 'exact', strategy: '-android uiautomator', warnings: [], findElement: true,
+//   locator: 'new UiSelector().className("android.widget.Button").enabled(true).instance(2)' }
 
-convertXpathToUiSelector('//android.widget.ListView/android.widget.TextView');
-// { status: 'skipped_unsupported_logic', reason: 'UiSelector has no direct-child criterion', locator: <the input>,
-//   hint: 'A.childSelector(B) is the closest form, but it also finds B deeper below A: …' }
+convert('//android.widget.ListView//android.widget.TextView');
+// { status: 'close', …, warnings: ['findElements returns at most one match per container'], findElement: true }
+// findElement: the first element is still the right one
 
-convertXpathToUiSelector('//*[contains(@text,"Total")]', { loose: true });
-// { status: 'success', locator: 'new UiSelector().textContains("Total")', warning: 'loose: textContains … ignore case, …' }
+convert('//*[contains(@class,"Button")]', { appium3: true });
+// { status: 'unsupported', reason: { code: 'no-equivalent', message: 'classNameMatches makes findElements …' }, hint: … }
 
-convertXpathToUiSelector('//*[contains(@class,"Button")]', { appium3: true });
-// { status: 'skipped_unsupported_logic', reason: 'classNameMatches makes findElements iterate index(i) …', … }
+scanText(source, '.java', { loose: true });       // { records, output }: output is the text after the changes
+scanPath('./tests', { write: true, loose: true }); // the report above; writes nothing without `write`
 ```
 
 `locator` is the bare `UiSelector` (no `android=` prefix and no source-language escaping). TypeScript declarations:
-[xpath-to-uiselector.d.ts](../xpath-to-uiselector.d.ts). Also exported: `isLikelyXpathLocator`, `parseFlags`, `main`.
+[xpath-to-uiselector.d.ts](../xpath-to-uiselector.d.ts).
 
 ## Tests
 
 ```bash
-npm test               # unit tests: converter, scanner, strategy rewrite, literals per language, CLI
+npm test               # unit tests: converter, scanner, strategy rewrite, literals per language, CLI, report contract
 npm run spec:check     # every reference row has an edge case
 npm run spec:score     # the converter against every edge case; exit 1 on a wrong or missed answer
 npm run corpus:convert # the real-world locators, offline (audit/corpus/convert-summary.md)
@@ -417,7 +424,7 @@ The device runs need an emulator and the local Appium (devDependencies): [audit/
 
 [`.claude/skills/xpath-to-uiselector/`](../.claude/skills/xpath-to-uiselector/SKILL.md) wraps the converter for
 Claude Code. It runs the converter first (`scripts/convert.js`, read-only JSON), uses its `UiSelector`s as they are,
-then explains each skipped locator and suggests a fix: a resource id or content description in the app, a different
+then explains each locator it cannot convert and suggests a fix: a resource id or content description in the app, a different
 single `UiSelector`, two lookups in test code, or keeping the XPath. To use it in another project, copy the folder to
 `~/.claude/skills/` and install the package (`npm i -g xpath-to-uiselector`), or set `XPATH_TO_UISELECTOR_HOME` to a
 clone of this repository.
