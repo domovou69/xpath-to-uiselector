@@ -2,7 +2,7 @@
 //   input.json: [{ id, xpath }]  shuffled, neutral ids, runtime XPath strings, no group
 //   key.json:   { id: { group, ref, xpath, converter, expect?, project?, projects? } }  never shown to a model
 // Edge cases (S): every distinct XPath of audit/spec/cases.js. Real-world locators (R): a sample of the distinct Android
-// XPaths of the corpus, stratified by project and by what the converter does (exact / close / skip), so the
+// XPaths of the corpus, stratified by project and by what the converter does (exact / close / unsupported), so the
 // sample keeps the corpus mix. Runtime values (`%s`, `${x}`, `" + x + "`) are filled in first, as at run time,
 // so the model and the converter get the same plain string.
 //   node audit/llm/build-input.js
@@ -14,7 +14,7 @@ const crypto = require('node:crypto');
 const corpus = require('../corpus/android-locators.json');
 const { CASES } = require('../spec/cases');
 const { decodeEntry } = require('../corpus/convert');
-const { convertXpathToUiSelector, STATUS } = require('../legacy');
+const { attempt } = require('../../lib/converter');
 
 const TOTAL = 680; // the iOS comparison had 678
 const SEED = 'llm-compare-1';
@@ -29,9 +29,9 @@ const sha = s => crypto.createHash('sha256').update(s).digest('hex');
 const rnd = (...parts) => parseInt(sha(parts.join('|')).slice(0, 8), 16) / 2 ** 32;
 
 function convert(xpath) {
-  const r = convertXpathToUiSelector(xpath);
-  if (r.status !== STATUS.SUCCESS) return { outcome: 'skip', reason: r.reason };
-  return { outcome: r.warning ? 'close' : 'exact', uiselector: r.locator, ...(r.warning ? { warning: r.warning } : {}) };
+  const r = attempt(xpath);
+  if (r.status === 'exact' || r.status === 'close') return { outcome: r.status, uiselector: r.locator, ...(r.warnings.length ? { warning: r.warnings.join('; ') } : {}) };
+  return { outcome: 'unsupported', reason: r.reason.message };
 }
 
 // a runtime value by its place in the XPath: a class name, a position, an index, a resource id part, or a string value

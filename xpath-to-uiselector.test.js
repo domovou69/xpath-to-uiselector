@@ -455,7 +455,7 @@ console.log('— SPEC CHECK —');
     ['a duplicate id', [...real, { ...real[1] }], /A02 .*duplicate id/],
     ['an unknown ref', [...real, { id: 'Z02', xpath: '//x', expect: 'exact', uiselector: 'new UiSelector()', refs: ['SEL-99'] }], /Z02 .*unknown ref SEL-99/],
     ['a close case without a warning', [...real, { id: 'Z03', xpath: '//x', expect: 'close', uiselector: 'new UiSelector()', refs: ['SEL-01'] }], /Z03 .*without a warning/],
-    ['a skip case without a reason', [...real, { id: 'Z04', xpath: '//x', expect: 'skip', refs: ['SEL-01'] }], /Z04 .*without a reason/],
+    ['an unsupported case without a reason', [...real, { id: 'Z04', xpath: '//x', expect: 'unsupported', refs: ['SEL-01'] }], /Z04 .*without a reason/],
     ['an unclosed literal', [...real, { id: 'Z05', xpath: '//x', expect: 'exact', uiselector: 'new UiSelector().text("a\\")', refs: ['SEL-01'] }], /Z05 .*never closed/],
   ];
   for (const [label, cases, want] of mutations) {
@@ -1103,7 +1103,7 @@ console.log('— CORPUS —');
 console.log('— CAPABILITIES —');
 {
   const { possibleConversions, newCapabilities } = require('./audit/capabilities');
-  const cases = [{ id: 'A01', expect: 'skip', xpath: '//a', reason: 'r' }, { id: 'A02', expect: 'exact', xpath: '//b' }];
+  const cases = [{ id: 'A01', expect: 'unsupported', xpath: '//a', reason: 'r' }, { id: 'A02', expect: 'exact', xpath: '//b' }];
   const pair = (outcome, n) => ({ xpath: { n }, probe: { uiselector: 'u', outcome } });
   const found = (runs, decided = {}) => newCapabilities(runs, cases, ['s1', 's2'], decided).map(f => f.id).join();
   const equal = { 'A01|s1': pair('EQUAL', 0), 'A01|s2': pair('EQUAL', 2), 'A02|s1': pair('EQUAL', 1), 'A02|s2': pair('EQUAL', 1) };

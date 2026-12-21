@@ -55,7 +55,9 @@ function finals(run) {
 
 const COLS = ['Correct', 'Close', 'Wrong', 'Skip', 'Missed'];
 const POINTS = { Correct: 1, Close: 0.5, Wrong: -1, Skip: 0, Missed: 0 };
-const convCol = c => ({ exact: 'Correct', close: 'Close', skip: 'Skip' })[c.converter.outcome];
+// key.json was recorded with the word `skip` for what the contract calls `unsupported`
+const isUnsupported = c => ['skip', 'unsupported'].includes(c.converter.outcome);
+const convCol = c => (isUnsupported(c) ? 'Skip' : { exact: 'Correct', close: 'Close' }[c.converter.outcome]);
 const RANK = { Wrong: 0, Skip: 1, Missed: 1, Close: 2, Correct: 3 };
 function column(v, c) {
   if (v === 'same' || v === 'VACUOUS') return convCol(c);
@@ -63,7 +65,7 @@ function column(v, c) {
   if (v === 'DRIFT') return 'Close';
   if (['WRONG', 'WRONG-LB', 'INVALID'].includes(v)) return 'Wrong';
   if (v === 'right skip') return 'Skip';
-  return c.converter.outcome === 'skip' ? 'Skip' : 'Missed';  // missed, missing
+  return isUnsupported(c) ? 'Skip' : 'Missed';  // missed, missing
 }
 const total = cols => COLS.reduce((a, k) => a + POINTS[k] * cols[k], 0);
 

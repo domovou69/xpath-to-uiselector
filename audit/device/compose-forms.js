@@ -4,7 +4,7 @@
 // converter returns, so a wrong conversion shows as a difference on the device.
 'use strict';
 
-const { convertXpathToUiSelector, STATUS } = require('../legacy');
+const { convert } = require('../../lib/converter');
 
 const FORMS = [
   ['KR01', '@resource-id (35.5 % of the literals)', '//*[@resource-id="item_text"]'],
@@ -17,9 +17,10 @@ const FORMS = [
 // case-shaped objects for run.js: the expected class is the converter's own (a warning = close)
 function composeForms() {
   return FORMS.map(([id, form, xpath]) => {
-    const r = convertXpathToUiSelector(xpath);
-    if (r.status !== STATUS.SUCCESS) throw new Error(`${id} ${xpath}: the converter skips it (${r.reason})`);
-    return { id, form, xpath, expect: r.warning ? 'close' : 'exact', uiselector: r.locator, warning: r.warning, screen: 'compose' };
+    const r = convert(xpath);
+    if (r.status !== 'exact' && r.status !== 'close') throw new Error(`${id} ${xpath}: the converter does not convert it (${r.reason.message})`);
+    const warning = r.warnings.join('; ') || undefined;
+    return { id, form, xpath, expect: r.status, uiselector: r.locator, warning, screen: 'compose' };
   });
 }
 

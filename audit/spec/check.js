@@ -6,7 +6,7 @@
 //   - a case cites an id that does not exist;
 //   - case ids repeat or do not look like A01;
 //   - an exact/close case has no UiSelector, or one the server's parser would
-//     reject (lib/uiselector.js); a close case has no warning; a skip no reason;
+//     reject (lib/uiselector.js); a close case has no warning; an unsupported case no reason;
 //   - an exact/close S case has a mutant (audit/device/mutants.js) with no result on the current S screens in the
 //     newest mutant run (audit/device/results/s-mutants*.json), a survivor has no decision (equivalent or deferred,
 //     DECISIONS in mutants.js), or a decision names a mutant that is not a survivor.
@@ -87,11 +87,11 @@ function check() {
       const parsed = typeof c.uiselector === 'string' ? parseUiSelector(c.uiselector) : { ok: false, error: 'missing' };
       if (!parsed.ok) problems.push(`${where}: uiselector ${parsed.error}`);
       if (c.expect === 'close' && !c.warning) problems.push(`${where}: close case without a warning`);
-    } else if (c.expect === 'skip') {
-      if (!c.reason) problems.push(`${where}: skip case without a reason`);
-      if (c.uiselector) problems.push(`${where}: skip case with a uiselector`);
+    } else if (c.expect === 'unsupported') {
+      if (!c.reason) problems.push(`${where}: unsupported case without a reason`);
+      if (c.uiselector) problems.push(`${where}: unsupported case with a uiselector`);
     } else {
-      problems.push(`${where}: expect must be exact, close or skip`);
+      problems.push(`${where}: expect must be exact, close or unsupported`);
     }
   }
 
@@ -104,7 +104,7 @@ function check() {
   const count = kind => CASES.filter(c => c.expect === kind).length;
   return {
     problems,
-    summary: `${CASES.length} S cases (${count('exact')} exact, ${count('close')} close, ${count('skip')} skip) and ${K_CASES.length} K cases (Compose), ${ids.size} reference rows, all cited; ${mutants} S mutants, each run on the current screens`,
+    summary: `${CASES.length} S cases (${count('exact')} exact, ${count('close')} close, ${count('unsupported')} unsupported) and ${K_CASES.length} K cases (Compose), ${ids.size} reference rows, all cited; ${mutants} S mutants, each run on the current screens`,
   };
 }
 

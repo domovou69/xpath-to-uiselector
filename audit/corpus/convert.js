@@ -10,7 +10,7 @@
 const { writeFileSync } = require('fs');
 const { join } = require('path');
 const corpus = require('./android-locators.json');
-const { convertXpathToUiSelector, STATUS } = require('../legacy');
+const { attempt } = require('../../lib/converter');
 const { literalKind, decodeLiteral, decrementHoles } = require('../../lib/literal');
 const { rewriteStrategy } = require('../../lib/strategy');
 
@@ -32,10 +32,10 @@ function convertEntry(e, loose = false) {
   if (!decoded) return { outcome: 'skip', reason: 'the string literal has an escape this tool does not read' };
   const keys = new Set(decoded.placeholders.keys());
   const decrement = decrementHoles(decoded.placeholders, decoded.kind, decoded.free);
-  const res = convertXpathToUiSelector(decoded.value, { placeholders: keys, decrement, loose });
-  if (res.status !== STATUS.SUCCESS) return { outcome: res.status === STATUS.SKIPPED_IOS ? 'ios' : 'skip', reason: res.reason, hint: res.hint };
-  const warnings = res.warning ? res.warning.split('; ') : [];
-  return { outcome: warnings.length ? 'close' : 'exact', warnings, xpath: decoded.value, uiselector: res.locator, placeholders: decoded.placeholders, decrement };
+  // one side at a time (`loose` on or off), as the tables below count them
+  const res = attempt(decoded.value, { placeholders: keys, decrement, loose });
+  if (res.status === 'unsupported' || res.status === 'ignored') return { outcome: res.status === 'ignored' ? 'ios' : 'skip', reason: res.reason.message, hint: res.hint };
+  return { outcome: res.status, warnings: res.warnings, xpath: decoded.value, uiselector: res.locator, placeholders: decoded.placeholders, decrement };
 }
 
 // What the scanner does with the call around a converted literal.
