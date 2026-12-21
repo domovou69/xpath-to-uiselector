@@ -24,7 +24,7 @@ converts first; you review only what it cannot convert exactly.
 
 ## STEP 1: Run the deterministic engine
 
-Always run `scripts/convert.js` (Node ≥ 20) before writing any `UiSelector` yourself. It is read-only and prints one
+Always run `scripts/convert.js` (Node ≥ 24) before writing any `UiSelector` yourself. It is read-only and prints one
 JSON report on stdout.
 
 | Input | Command |

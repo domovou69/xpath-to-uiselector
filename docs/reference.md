@@ -16,7 +16,7 @@ npx xpath-to-uiselector ./tests --json     # the report as JSON, on stdout
 npm install -g xpath-to-uiselector         # then: xpath-to-uiselector ./tests
 ```
 
-Node.js 20 or newer, no dependencies. The path is one folder or one file. Without `--write` nothing is written.
+Node.js 24 or newer, no dependencies. The path is one folder or one file. Without `--write` nothing is written.
 
 | Flag | Effect |
 | --- | --- |
