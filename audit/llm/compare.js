@@ -44,6 +44,8 @@ function parse(s) {
   return r2.ok ? { canon: canon(r2.selector), forgiven: true } : { error: r.error };
 }
 
+// key.json was recorded with the word `skip` for what the contract calls `unsupported`
+const wordOf = o => (o === 'skip' ? 'unsupported' : o);
 const out = new Map();
 for (const e of rec.output) if (e && e.id && !out.has(e.id)) out.set(e.id, e);
 const cases = {};
@@ -52,12 +54,12 @@ for (const [id, k] of Object.entries(key)) {
   const llm = !e ? null : typeof e.uiselector === 'string' ? { uiselector: e.uiselector } : e.skip ? { skip: true, reason: e.reason || '' } : null;
   let category;
   if (!llm) category = 'missing';
-  else if (llm.skip) category = conv.outcome === 'skip' ? 'agree-skip' : 'conv-only';
+  else if (llm.skip) category = wordOf(conv.outcome) === 'unsupported' ? 'agree-skip' : 'conv-only';
   else {
     const p = parse(llm.uiselector);
     if (p.forgiven) llm.forgiven = true;
     if (p.error) { category = 'unparsed'; llm.parseError = p.error; }
-    else if (conv.outcome === 'skip') category = 'llm-only';
+    else if (wordOf(conv.outcome) === 'unsupported') category = 'llm-only';
     else category = p.canon === canon(parseUiSelector(conv.uiselector).selector) ? 'agree' : 'diff';
   }
   cases[id] = { group: k.group, ref: k.ref, xpath: k.xpath, converter: conv, llm, category };
@@ -81,7 +83,7 @@ for (const g of ['S', 'R', 'all']) {
   L.push(`| ${g} | ${CATS.map(c => t[c]).join(' | ')} | ${t.diff + t['llm-only'] + t['conv-only'] + t.unparsed} |`);
 }
 L.push('', 'By the converter outcome (rows) × category:', `| Converter | ${CATS.join(' | ')} |`, `|${' --- |'.repeat(CATS.length + 1)}`);
-for (const o of ['exact', 'close', 'skip']) L.push(`| ${o} | ${CATS.map(c => rows.filter(r => r.converter.outcome === o && r.category === c).length).join(' | ')} |`);
+for (const o of ['exact', 'close', 'skip']) L.push(`| ${o} | ${CATS.map(c => rows.filter(r => wordOf(r.converter.outcome) === (o === 'skip' ? 'unsupported' : o) && r.category === c).length).join(' | ')} |`);
 console.log(L.join('\n'));
 if (mode === 'details') for (const [id, c] of Object.entries(cases)) if (!c.category.startsWith('agree')) {
   console.log(`\n${id} ${c.group}:${c.ref} ${c.category}\n  xpath ${c.xpath}\n  conv  ${c.converter.uiselector || 'SKIP: ' + c.converter.reason}\n  llm   ${c.llm ? c.llm.uiselector || 'SKIP: ' + c.llm.reason : '—'}`);

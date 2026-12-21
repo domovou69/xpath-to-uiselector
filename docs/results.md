@@ -7,7 +7,7 @@ files (S, R, C, DRIFT, …): [how-it-works.md](how-it-works.md).
 
 | | |
 | --- | --- |
-| Edge cases, written from the server and androidx sources | 184 of 184 correct (136 converted as expected, 48 correctly skipped; 6 of them in loose mode), 0 wrong, 0 missed (`npm run spec:score`) |
+| Edge cases, written from the server and androidx sources | 183 of 183 correct (136 converted as expected, 47 correctly unsupported; 5 of them scored on the loose side), 0 wrong, 0 missed (`npm run spec:score`) |
 | Real-world locators, 20 open-source projects | 1170 converted XPaths (96 forms) on random and matrix screens: **0 wrong**; score 96.4 of 100, where a close match counts half. 8 more that the screen builder cannot read: 5 (unions with `@id` / `@label`, `normalize-space()`) ran on a hand-made screen with 0 wrong, one `matches()` and two class unions are covered by edge cases |
 | Conversion rate | 73.3 % of 1645 Android XPath literals (exact 63.8 %); most skips have no exact `UiSelector` at all, and 344 of the 440 skips come with a rewrite hint |
 | Jetpack Compose | 16 edge cases (series K) and 5 real-world forms on a Compose screen: 21 of 21 the same elements in the same order, 3 of them empty by design (K02 a tag without `testTagsAsResourceId`, K14 a row that is not composed, K12 a `Button` class node with no `TextView` below it); no converter change ([k-summary.md](../audit/device/results/k-summary.md), rules in [reference.md](reference.md#jetpack-compose)). Compose cases have their own series because the S cases are written for View screens and find nothing on a Compose one |

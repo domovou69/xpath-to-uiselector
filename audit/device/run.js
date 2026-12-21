@@ -263,7 +263,7 @@ function known(r) {
 function verdict(c, runs) {
   const rs = SCREENS.map(sc => runs[`${c.id}|${sc.name}`]).filter(Boolean);
   if (!rs.length) return 'not run';
-  if (c.expect === 'skip') {
+  if (c.expect === 'unsupported') {
     const outs = rs.map(r => r.outcome === 'XPATH_ERROR' ? 'error' : `${r.xpath.n}`);
     const probe = rs.filter(r => r.probe).map(r => r.probe.outcome);
     return `xpath ${outs.join('/')}${probe.length ? `; probe ${[...new Set(probe)].join(', ')}` : ''}`;
@@ -298,7 +298,7 @@ function summary(doc) {
     });
     const v = verdict(c, doc.runs);
     { const k = v.split(/[ ,]/)[0]; by[k] = (by[k] || 0) + 1; }
-    lines.push(`| ${c.id} | ${c.expect} | ${cells.join(' | ')} | ${v} |${mut.lines.length ? ` ${c.expect === 'skip' ? '' : mut.cell(c.id)} |` : ''}`);
+    lines.push(`| ${c.id} | ${c.expect} | ${cells.join(' | ')} | ${v} |${mut.lines.length ? ` ${c.expect === 'unsupported' ? '' : mut.cell(c.id)} |` : ''}`);
   }
   if (mut.lines.length) lines.push('', ...mut.lines);
   lines.splice(lines.findIndex(l => l.startsWith('| Case')), 0, `Verdicts: ${Object.entries(by).map(([k, v]) => `${k} ${v}`).join(', ')}.`, '');
@@ -335,7 +335,7 @@ function summary(doc) {
         out.runs[`${c.id}|${sc.name}`] = { case: c.id, screen: sc.name, expect: c.expect, ...r };
         save();
         done++;
-        if (r.outcome !== 'EQUAL' && r.outcome !== 'XPATH_ONLY' && c.expect !== 'skip') console.log(`  ${c.id} ${r.outcome}`);
+        if (r.outcome !== 'EQUAL' && r.outcome !== 'XPATH_ONLY' && c.expect !== 'unsupported') console.log(`  ${c.id} ${r.outcome}`);
         if (done % 20 === 0) console.log(`  ${done}/${total}`);
       }
     }

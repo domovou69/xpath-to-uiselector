@@ -25,7 +25,7 @@ function possibleConversions(md = fs.readFileSync(ISSUES, 'utf8')) {
 // `runs`: the pairs of a device run (`<case>|<screen>`). A case is judged only when every screen ran, the probe
 // agreed on all of them and the XPath found something on at least one.
 function newCapabilities(runs, cases, screens, decided = JSON.parse(fs.readFileSync(DECIDED, 'utf8')).decided) {
-  return cases.filter(c => c.expect === 'skip' && !decided[c.id]).flatMap(c => {
+  return cases.filter(c => c.expect === 'unsupported' && !decided[c.id]).flatMap(c => {
     const rs = screens.map(sc => runs[`${c.id}|${sc}`]).filter(Boolean);
     const agrees = rs.length === screens.length && rs.every(r => r.probe?.outcome === 'EQUAL') && rs.some(r => r.xpath.n > 0);
     return agrees ? [{ id: c.id, xpath: c.xpath, reason: c.reason, probe: rs[0].probe.uiselector }] : [];
