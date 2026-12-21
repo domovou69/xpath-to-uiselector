@@ -68,15 +68,14 @@ From the strategy call recorded with each literal (PLAN.md section 2).
 
 ## With --loose
 
-Loose mode adds wider forms, each with a warning (lib/converter.js). Literals whose outcome changes:
+A literal with no other UiSelector can have a wider, loose form: `convert()` returns it as close (lib/converter.js). The
+tables above count such a literal as a skip; `--loose` writes it.
 
 | Change | Unique | Share of all | Occurrences |
 | --- | --- | --- | --- |
-| exact → close: case-insensitive textContains / textStartsWith | 76 | 4.6 % | 132 |
 | skip → close: direct child → childSelector | 58 | 3.5 % | 182 |
-| close → close: case-insensitive textContains / textStartsWith | 16 | 1.0 % | 39 |
 
-With --loose: 973 exact (59.1 %), 290 close (17.6 %), 382 skip (23.2 %).
+With --loose: 1049 exact (63.8 %), 214 close (13.0 %), 382 skip (23.2 %).
 
 ## By language
 

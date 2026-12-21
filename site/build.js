@@ -6,7 +6,7 @@ const { parsePlan, renderPlan } = require('./plan');
 
 const ROOT = path.join(__dirname, '..');
 const OUT = path.join(ROOT, '_site');
-const MODULES = ['status', 'xpath', 'regex', 'uiselector', 'converter'];
+const MODULES = ['xpath', 'regex', 'uiselector', 'converter'];
 
 function bundle() {
   const defs = MODULES.map(name => {
@@ -27,7 +27,7 @@ function load(id) {
   }
   return cache[id].exports;
 }
-root.XpathToUiSelector = { convertXpathToUiSelector: load('./converter').convertXpathToUiSelector, STATUS: load('./status') };
+root.XpathToUiSelector = { convert: load('./converter').convert };
 })(typeof globalThis !== 'undefined' ? globalThis : window);
 `;
 }

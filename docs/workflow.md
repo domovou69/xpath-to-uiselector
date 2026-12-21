@@ -125,12 +125,13 @@ after them), `traps` (near misses that kill the S mutants no other screen tells 
 | --- | --- | --- |
 | Attributes and class steps | `//A[@text="x"]`, `@resource-id`, `@content-desc`, `@class` | exact |
 | Booleans, `[@text]`, `[@index]` | `[@enabled="true"]`, existence tests | exact (some are dropped as always true) |
-| Functions | `contains`, `starts-with`, `ends-with`, `matches`, `translate`, `lower-case` | exact as `*Matches`; wider forms with `--loose` |
+| Functions | `contains`, `starts-with`, `ends-with`, `matches`, `translate`, `lower-case` | exact as `*Matches` |
 | Positions | `(//A)[n]`, `(//A//B)[1]` | exact; deeper positions are skipped |
-| Descendant paths | `//A//B` | close (`childSelector`: the first element agrees) |
-| Class patterns, unions, `self::` | `contains(@class,"Button")`, `//A \| //B` | close on Appium 4 (`classNameMatches`); skipped with `--appium3` |
+| Descendant paths | `//A//B` | close (`childSelector`: the first element agrees, so exact in `findElement`) |
+| Direct child | `//A/B` | close (`childSelector`, a loose form: also finds deeper elements) |
+| Class patterns, unions, `self::` | `contains(@class,"Button")`, `//A \| //B` | close on Appium 4 (`classNameMatches`), exact in `findElement`; unsupported with `--appium3` |
 | Runtime values | `${x}`, `%s`, f-strings | close, with a warning |
-| Not expressible | direct child `/`, axes, siblings, `bounds`, `hint`, web and iOS XPaths | skipped, with the reason and a hint |
+| Not expressible | axes, siblings, `bounds`, `hint`, web XPaths | unsupported, with the reason and a hint |
 
 The full list is in [reference.md](reference.md). A form moves from skipped to converted in one way only: its probe
 on the emulator agrees with the XPath, the maintainer decides to implement it, and its S case changes from `skip` to

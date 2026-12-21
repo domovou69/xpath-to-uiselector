@@ -13,11 +13,10 @@ converts first; you review only what it cannot convert exactly.
 - Output **only** `new UiSelector()…` locators, used with the client's UiAutomator strategy
   (`AppiumBy.androidUIAutomator`, `AppiumBy.ANDROID_UIAUTOMATOR`, `android=` in WebdriverIO, …).
 - Never emit `textContains`, `textStartsWith`, `descriptionContains`, `descriptionStartsWith`: they are
-  case-insensitive, XPath is not. The engine uses `…Matches` instead. Only when the user asks for loose mode
-  (case-insensitive, simpler locators) run the engine with `--loose`: it emits them, and `childSelector` for a
-  direct child `//A/B`, each with a warning.
+  case-insensitive, XPath is not. The engine uses `…Matches` instead. It writes them only inside a loose form of a direct
+  child path (`//A/B`), as `close` with a warning.
 - The engine targets Appium 4. Check which Appium the project runs (`package.json`, the driver version, the cloud
-  image). On **Appium 3** (UiAutomator2 server 10.x) run it with `--appium3`: it then skips the class patterns that
+  image). On **Appium 3** (UiAutomator2 server 10.x) run it with `--appium3`: it then does not convert the class patterns that
   need `classNameMatches`, whose `findElements` returns only some of the matches there. If you cannot tell, ask.
 - iOS locators, web / WebView XPaths and non-XPath strategies (`id`, `accessibility id`) are out of scope: list
   them as untouched. The engine cannot tell a web XPath from an Android one; if a locator looks like HTML
@@ -25,7 +24,7 @@ converts first; you review only what it cannot convert exactly.
 
 ## STEP 1: Run the deterministic engine
 
-Always run `scripts/convert.js` (Node ≥ 20) before writing any `UiSelector` yourself. It is read-only and prints one
+Always run `scripts/convert.js` (Node ≥ 24) before writing any `UiSelector` yourself. It is read-only and prints one
 JSON report on stdout.
 
 | Input | Command |
@@ -37,9 +36,11 @@ JSON report on stdout.
 Prefer `--file` over arguments whenever a locator holds a quote or backslash: shell quoting changes locators
 silently.
 
-The report has `engine` (where the engine was found), `summary`, and `results[]` with `input`, `status`, and
-`uiselector`, `written` (the rewritten source literal, `--scan` only), `strategy`, `reason`, `hint` (a manual
-rewrite for the skip, and how the nearest UiSelector form differs), `warning`, `file` when present.
+The report has `engine` (where the engine was found), `summary`, `errors` (files not read) and `results[]`. Each result has
+`status`, for `exact` and `close` also `locator` (the UiSelector) and `warnings`, for the others `reason` (`code`,
+`message`) and often `hint` (a manual rewrite, and how the nearest UiSelector form differs). A pasted locator has `input`
+and `findElement` (true: the first element is right, so in a `findElement` call it is exact). With `--scan`: `file`, `line`,
+`xpath`, and either `edit` (what the CLI would write) or `blocked` (`code`, `message`: why the file is left alone).
 
 Exit code 3 means the engine was not found. Go to **Fallback** below.
 
@@ -47,20 +48,22 @@ Exit code 3 means the engine was not found. Go to **Fallback** below.
 
 | Status | What to do |
 |---|---|
-| `success`, no `warning` | Use `uiselector` **exactly as returned**. Do not reformat, reorder or "simplify" it (`textMatches("(?s).*Total.*")` is deliberate, not a long `textContains`). |
-| `success` with `warning` | Use it, but list it under edge cases with the warning in plain words: `childSelector` returns at most one match per container with `findElements`; `classNameMatches` is correct on Appium 4, while on Appium 3 `findElements` loses matches (rerun with `--appium3`); `android.view.View` also matches nodes without a class name; `lower-case()` → `(?i)` differs for `İ`/`ß`; a runtime value with `"` or `\` breaks the locator. |
-| `skipped_unknown_strategy`, `skipped_xpath_strategy` | Converted but not written: there is no strategy call the engine can switch (a constant, a `String.format` result, Selenium `@FindBy`, `findElementByXPath`). Give the `uiselector` and the strategy change together (see the playbook). |
-| `skipped_no_change` | Already a valid `UiSelector`. |
-| `skipped_ios`, `skipped_not_xpath` | Out of scope: list as untouched. |
-| `skipped_unsupported_logic`, `skipped_validation_failed` | Go to STEP 3. |
+| `exact` | Use `locator` **exactly as returned**. Do not reformat, reorder or "simplify" it (`textMatches("(?s).*Total.*")` is deliberate, not a long `textContains`). |
+| `close` | List it under edge cases with the warning in plain words, and use it when the user accepts the difference: `childSelector` returns at most one match per container with `findElements`; for a direct child `//A/B` it also finds deeper descendants; `classNameMatches` is correct on Appium 4, while on Appium 3 `findElements` loses matches (rerun with `--appium3`); `android.view.View` also matches nodes without a class name; `lower-case()` → `(?i)` differs for `İ`/`ß`; a runtime value with `"` or `\` breaks the locator. |
+| `ignored` | `already-converted`: a valid `UiSelector`. `other-platform`, `not-xpath`: out of scope, list as untouched. |
+| `unsupported` | Go to STEP 3. |
+
+With `--scan`, look at `blocked.code` too: `needs-loose` is a close locator that `--loose` writes; `no-call` (a constant, a
+`String.format` result), `call-not-supported` (Selenium `@FindBy`, `findElementByXPath`), `client-not-supported` and
+`string-not-writable` are left to you: give the `locator` and the strategy change together (see the playbook).
 
 In the audit the engine produced no wrong `UiSelector` on 1170 real XPaths run on an emulator, and its checks
-caught 99.5 % of deliberately wrong ones. It converted 73 % of real Android XPath literals; most of the rest have no
-exact `UiSelector` at all (direct child `//A/B`, sibling positions, absolute `/hierarchy/…` paths, attributes with
-no criterion). A skip means no exact `UiSelector` exists or none has been proven on a device. Do not override it
+caught 99.5 % of deliberately wrong ones. It converted 77 % of real Android XPath literals (64 % exact); most of the rest have no
+`UiSelector` at all (sibling positions, absolute `/hierarchy/…` paths, attributes with
+no criterion). `unsupported` means no `UiSelector` exists or none has been proven on a device. Do not override it
 with one of your own and present that as a conversion.
 
-## STEP 3: Expert review of skipped locators
+## STEP 3: Expert review of unsupported locators
 
 For each locator from STEP 2 that needs review:
 
@@ -82,10 +85,11 @@ guess the hierarchy.
 `convert.js` never writes files. When the user asks to apply:
 
 - **Folder or files:** run the main CLI from the engine root printed in the report:
-  `node <engine.root>/xpath-to-uiselector.js <dir>` (preview), then add `--write` after the user agrees. Recommend
+  `node <engine.root>/xpath-to-uiselector.js <dir>` (preview), then add `--write` after the user agrees. It writes the
+  exact locators; add `--loose` only when the user wants the close ones written too. Recommend
   a clean git working tree so `git diff` is the undo. The CLI rewrites the strategy call together with the string;
-  it leaves `skipped_unknown_strategy` / `skipped_xpath_strategy` locators alone, so edit those by hand.
-- **A few locators:** edit them directly with the `uiselector` from the report, and switch the strategy in the same
+  it leaves every `blocked` locator alone, so edit those by hand.
+- **A few locators:** edit them directly with the `locator` from the report, and switch the strategy in the same
   edit. Escape the quotes for the source language (`\"` in Java, Kotlin, C#; none inside single-quoted Python/JS).
 - Never apply STEP 3 candidates without the user's explicit agreement.
 
@@ -115,8 +119,8 @@ Structure the answer exactly like this:
 | # | Original XPath | UiSelector | Note |
 |---|---|---|---|
 
-One row per `success` result, with `file` in the note for `--scan`. A `warning` goes in the note in plain words.
-Rows for `skipped_unknown_strategy` / `skipped_xpath_strategy` go here too, noted "not written: change the strategy".
+One row per `exact` or `close` result, with `file` and `line` in the note for `--scan`. A warning goes in the note in plain
+words. `blocked` rows go here too, noted "not written" with the reason.
 
 ### Requires refactoring / Edge-cases
 

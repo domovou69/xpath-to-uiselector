@@ -28,9 +28,8 @@ issue when a new driver or server release changes a file the rules cite.
 | TypeScript | 199 | 53.3 % | 18.6 % | 28.1 % |
 | JavaScript | 87 | 29.9 % | 4.6 % | 65.5 % |
 
-With `--loose` ([Loose mode](reference.md#loose-mode)), 76.8 % convert: 76 exact literals become close
-(case-insensitive `textContains` / `textStartsWith`), and 58 skipped direct-child paths become `childSelector` (close).
-The default results above do not change.
+With [loose forms](reference.md#loose-forms), 76.8 % convert: 58 direct-child paths counted as a skip above become
+`childSelector` (close). `--write` changes the exact locators, `--loose` the close ones too.
 
 Top skip reasons: no direct-child criterion (6.7 % of all literals), absolute `/hierarchy/…` paths (4.7 %), web or
 iOS attributes such as `@label` and `@id` (4.7 %). Full list: [convert-summary.md](../audit/corpus/convert-summary.md).

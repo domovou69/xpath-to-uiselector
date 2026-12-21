@@ -12,8 +12,7 @@
 // S = 100 × (CORRECT + CORRECT-SKIP + 0.5 × DRIFT) / cases. Exit 1 on any WRONG
 // or GAP: the expected UiSelectors were proven on the device (stage 3).
 const { CASES, K_CASES } = require('./cases');
-const { convertXpathToUiSelector } = require('../../lib/converter');
-const STATUS = require('../../lib/status');
+const { convertXpathToUiSelector, STATUS } = require('../legacy');
 
 function verdict(c, res) {
   const converted = res.status === STATUS.SUCCESS;

@@ -89,7 +89,7 @@ warning: a runtime value with `"` or a trailing `\` breaks the `UiSelector` (sec
 | Page Factory | `@AndroidFindBy(xpath = …)` | `@AndroidFindBy(uiAutomator = …)` |
 | Python | `(AppiumBy.XPATH, …)`, `find_element(By.XPATH, …)` | `(AppiumBy.ANDROID_UIAUTOMATOR, …)` |
 | Ruby, C# | `find_element(:xpath, …)`, `MobileBy.XPath(…)` | `:uiautomator`, `MobileBy.AndroidUIAutomator(…)` |
-| Data files, unknown calls, Selenium 3 `*_by_xpath` | any | unchanged; reported with the `UiSelector` (`skipped_unknown_strategy`) |
+| Data files, unknown calls, Selenium 3 `*_by_xpath` | any | unchanged; reported with the `UiSelector` (`no-call`) |
 
 Order of languages follows the real-world corpus (stage 2, [`frequencies.md`](audit/corpus/frequencies.md)), project-weighted:
 Java 30 % (6 projects), Python 25 % (5), TypeScript 20 % (4), JavaScript and Kotlin 10 % (2 each), C# 5 % (1).

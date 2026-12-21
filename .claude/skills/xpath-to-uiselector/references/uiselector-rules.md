@@ -35,7 +35,7 @@ Android 16 emulator with `findElements`: same elements, same order (the same res
 | `@text='Say "hi"'`, `@text="C:\T"` | `textMatches("Say \x22hi\x22")`, `textMatches("C:\x5cT")` |
 
 Never emit `textContains` / `textStartsWith` / `descriptionContains` / `descriptionStartsWith`: they lower-case both
-sides. Loose mode (`--loose`, only on the user's request) emits them as close forms with a warning.
+sides. The engine writes them only in a loose form of a direct child path `//A/B`, as `close` with a warning.
 
 ## Close (converted with a warning)
 
@@ -53,7 +53,7 @@ sides. Loose mode (`--loose`, only on the user's request) emits them as close fo
 
 | XPath | Why |
 |---|---|
-| `//A/B` | No direct-child criterion (`childSelector` searches all descendants) |
+| `//A/B` | No direct-child criterion (`childSelector` searches all descendants): the engine gives `A.childSelector(B)` as `close` |
 | `//X[2]`, `//X[@a="v"][1]`, `last()`, `position()<3` | No position among siblings; `instance` counts across the whole screen |
 | `/hierarchy/android.widget.FrameLayout/…` | Absolute path from the page source root (copied from Appium Inspector) |
 | `[.//B]` | No has-descendant filter |

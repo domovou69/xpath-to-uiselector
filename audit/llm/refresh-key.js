@@ -5,8 +5,7 @@
 
 const fs = require('node:fs');
 const path = require('node:path');
-const { convertXpathToUiSelector } = require('../../lib/converter');
-const STATUS = require('../../lib/status');
+const { convertXpathToUiSelector, STATUS } = require('../legacy');
 
 function convert(xpath) {
   const r = convertXpathToUiSelector(xpath);

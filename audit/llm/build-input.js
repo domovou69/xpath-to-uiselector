@@ -14,8 +14,7 @@ const crypto = require('node:crypto');
 const corpus = require('../corpus/android-locators.json');
 const { CASES } = require('../spec/cases');
 const { decodeEntry } = require('../corpus/convert');
-const { convertXpathToUiSelector } = require('../../lib/converter');
-const STATUS = require('../../lib/status');
+const { convertXpathToUiSelector, STATUS } = require('../legacy');
 
 const TOTAL = 680; // the iOS comparison had 678
 const SEED = 'llm-compare-1';

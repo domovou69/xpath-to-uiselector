@@ -3,18 +3,18 @@
 (function (root) {
   'use strict';
 
-  // kind: exact (no warning), close (converted with a warning), skip (no UiSelector)
-  // opts: converter options, e.g. { loose: true, appium3: true }
-  function convertLines(text, convert, STATUS, opts) {
+  // kind: the status of convert(): exact, close (with warnings), unsupported (no UiSelector) or ignored (an iOS locator)
+  // opts: converter options, e.g. { appium3: true }
+  function convertLines(text, convert, opts) {
     return String(text).split(/\r?\n/).map(l => l.trim()).filter(Boolean).map(xpath => {
       const r = convert(xpath, opts);
-      const ok = r.status === STATUS.SUCCESS;
       return {
         xpath,
-        kind: !ok ? 'skip' : r.warning ? 'close' : 'exact',
-        locator: ok ? r.locator : null,
-        warning: r.warning || null,
-        reason: ok ? null : r.reason || r.status,
+        kind: r.status,
+        locator: r.locator || null,
+        findElement: r.findElement ?? null,
+        warnings: r.warnings || [],
+        reason: r.reason ? r.reason.message : null,
         hint: r.hint || null,
       };
     });
@@ -22,8 +22,8 @@
 
   const EXAMPLES = [
     { label: 'exact', text: '(//android.widget.TextView[@content-desc="price"])[2]\n//*[@content-desc="Cart" and contains(@text, "USD")]' },
-    { label: 'close', text: '//android.widget.ListView//android.widget.TextView[@text="Total"]\n//android.view.View[@text="x"]' },
-    { label: 'skip', text: '//android.widget.ListView/android.widget.TextView[1]\n//android.widget.Button/following-sibling::android.widget.Button' },
+    { label: 'close', text: '//android.widget.ListView//android.widget.TextView[@text="Total"]\n//android.widget.ListView/android.widget.TextView' },
+    { label: 'unsupported', text: '//android.widget.ListView/android.widget.TextView[1]\n//android.widget.Button/following-sibling::android.widget.Button' },
   ];
 
   const api = { convertLines, EXAMPLES };
@@ -38,7 +38,6 @@
     if (text != null) e.textContent = text;
     return e;
   };
-  const LABEL = { exact: 'exact', close: 'close', skip: 'skipped' };
 
   function copy(text, btn) {
     const done = () => { btn.textContent = 'Copied'; setTimeout(() => { btn.textContent = 'Copy'; }, 1200); };
@@ -54,7 +53,7 @@
   function card(r) {
     const c = el('article', 'card ' + r.kind);
     const head = el('div', 'head');
-    head.append(el('span', 'badge ' + r.kind, LABEL[r.kind]), el('code', 'xp', r.xpath));
+    head.append(el('span', 'badge ' + r.kind, r.kind), el('code', 'xp', r.xpath));
     c.append(head);
     if (r.locator) {
       const row = el('div', 'out');
@@ -64,24 +63,23 @@
       row.append(el('code', 'ui', r.locator), btn);
       c.append(row);
     }
-    if (r.warning) c.append(el('p', 'note', 'Warning: ' + r.warning));
-    if (r.reason) c.append(el('p', 'note', 'Skipped: ' + r.reason));
+    for (const w of r.warnings) c.append(el('p', 'note', 'Warning: ' + w));
+    if (r.kind === 'close' && r.findElement) c.append(el('p', 'note', 'findElement: the same element as the XPath, so it is exact there'));
+    if (r.reason) c.append(el('p', 'note', 'Not converted: ' + r.reason));
     if (r.hint) c.append(el('p', 'note hint', 'Hint: ' + r.hint));
     return c;
   }
 
   function render() {
-    const { convertXpathToUiSelector, STATUS } = root.XpathToUiSelector;
-    const results = convertLines($('input').value, convertXpathToUiSelector, STATUS, { loose: $('loose').checked, appium3: $('appium3').checked });
+    const results = convertLines($('input').value, root.XpathToUiSelector.convert, { appium3: $('appium3').checked });
     const out = $('results');
     out.replaceChildren(...results.map(card));
     $('summary').textContent = results.length
-      ? ['exact', 'close', 'skip'].map(k => results.filter(r => r.kind === k).length + ' ' + LABEL[k]).join(' · ')
+      ? ['exact', 'close', 'unsupported', 'ignored'].map(k => results.filter(r => r.kind === k).length + ' ' + k).join(' · ')
       : 'Enter one XPath per line.';
   }
 
   $('input').addEventListener('input', render);
-  $('loose').addEventListener('change', render);
   $('appium3').addEventListener('change', render);
   const ex = $('examples');
   EXAMPLES.forEach(e => {

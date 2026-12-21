@@ -15,7 +15,10 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const scanner = require('../../lib/scanner');
-const STATUS = require('../../lib/status');
+
+// Only the locators and the calls around them are needed, so nothing is converted; the call goes into the reason.
+const NOT_CONVERTED = (x, o) => ({ status: 'unsupported', reason: { code: 'no-equivalent', message: o.marker || 'no call' } });
+const recordsOf = (file) => scanner.scanPath(file, { convert: NOT_CONVERTED }).records;
 
 const LANG = {
   '.java': 'Java', '.kt': 'Kotlin', '.kts': 'Kotlin', '.py': 'Python', '.cs': 'C#',
@@ -137,7 +140,7 @@ function makeAnonymizer(salt) {
 // Kinds and forms.
 
 function kindOf(rec) {
-  if (rec.status === STATUS.SKIPPED_IOS) return 'xpath-ios';
+  if (rec.status === 'ignored') return 'xpath-ios';
   const structure = rec.source.replace(/\\?(["'])(?:(?!\1)[^\\]|\\.)*?\\?\1/g, '""');
   if (/(^|\/)(input|div|span|a|button|img|li|ul|label|form|h[1-6])(\[|\/|$)|@aria-|@href|@placeholder/.test(structure)) return 'xpath-web';
   if (/\$\{|\$[A-Za-z_]|\{[A-Za-z_]?\w*\}|%[sdf]/.test(rec.source)) return 'xpath-dynamic';
@@ -218,10 +221,9 @@ function buildContexts(cacheDir, pins, anon) {
   fs.mkdirSync(dir, { recursive: true });
   for (const c of CONTEXTS) {
     const file = path.join(cacheDir, c.project.replace('/', '__'), c.path);
-    const records = [];
-    scanner.processFile(file, { dryRun: true, quiet: true, convert: () => ({ status: STATUS.SKIPPED_NO_CHANGE }) }, records, scanner.makeStats());
+    const records = recordsOf(file);
     let content = fs.readFileSync(file, 'utf8');
-    for (const old of new Set(records.map((r) => r.old))) content = content.split(old).join(anon.xpath(old));
+    for (const old of new Set(records.map((r) => r.xpath))) content = content.split(old).join(anon.xpath(old));
     if (c.strings) content = content.replace(c.strings, (m, v) => m.replace(v, v.startsWith('//') ? anon.xpath(v) : anon.text(v)));
     if (c.lines) {
       const all = content.split('\n');
@@ -264,23 +266,20 @@ function main() {
     const root = path.join(cacheDir, repo.replace('/', '__'));
     if (!fs.existsSync(root)) continue;
     for (const file of walk(root)) {
-      const records = [];
-      scanner.processFile(file, {
-        dryRun: true, quiet: true, rootDir: root, convert: () => ({ status: STATUS.SKIPPED_NO_CHANGE }),
-      }, records, scanner.makeStats());
+      const records = recordsOf(file);
       if (!records.length) continue;
       const content = fs.readFileSync(file, 'utf8');
       const ext = path.extname(file).toLowerCase();
       for (const r of records) {
-        anon.register(r.old);
+        anon.register(r.xpath);
         raw.push({
           project: repo,
-          file: r.file,
+          file: path.relative(root, file).replace(/\\/g, '/'),
           lang: LANG[ext] || ext.slice(1),
-          quote: ["'", '"', '`'].find((q) => content.includes(q + r.old + q)) || '"',
-          source: r.old,
+          quote: ["'", '"', '`'].find((q) => content.includes(q + r.xpath + q)) || '"',
+          source: r.xpath,
           status: r.status,
-          strategy: r.status === STATUS.SKIPPED_XPATH_STRATEGY ? r.reason.replace(/^xpath strategy: /, '').trim().replace(/\s*=$/, ' =') : null,
+          strategy: r.reason.code === 'no-equivalent' && r.reason.message !== 'no call' ? r.reason.message.trim().replace(/\s*=$/, ' =') : null,
         });
       }
     }
