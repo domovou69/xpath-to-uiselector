@@ -2,7 +2,7 @@
 
 Releases before 2.0.0 are described in the [GitHub releases](https://github.com/domovou69/xpath-to-uiselector/releases).
 
-## 3.0.0 (not released)
+## 3.0.0
 
 The result format, the flags and the function names are now the same as in xpath-to-class-chain and
 xpath-to-android-class-chain. The `UiSelector`s themselves did not change.
