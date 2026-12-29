@@ -26,6 +26,17 @@ xpath-to-android-class-chain. The `UiSelector`s themselves did not change.
 - The status depends on the call: `//A//B` and class patterns are exact in `findElement`, `$()`, a single-element expected
   condition and `@AndroidFindBy` on one element, because there the first element is the XPath's.
 
+### Fixed
+
+2.x changed these and reported success, and the test then failed at runtime. Now they are reported and left as they are:
+
+- a string that is only a part of the call's argument: `"//…" if a else "//…"`, `"//…" || other`, `"//…" ?? other`,
+  `String.format("//…", a) + "/…"`, and in JS/TS `By.xpath(a ? '//…' : '//…')`, `{ xpath: custom || '//…' }`;
+- a JS/TS constant that is passed to an XPath call, `By.xpath(X)`, `{ xpath: X }`, `findElement('xpath', X)`, in the same
+  file or another one of the folder;
+- a JS/TS base path that is joined in another file of the folder, `LIST + '/…'`;
+- `%s` and `{}` that would change places: `"//*[@text='{}' and @class='{}']".format(a, b)`.
+
 ## 2.0.0
 
 ### Breaking

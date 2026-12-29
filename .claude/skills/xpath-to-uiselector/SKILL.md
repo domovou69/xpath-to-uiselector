@@ -58,7 +58,8 @@ files in `errors` to the user; 3 the engine was not found or is older than 3.0: 
 | `unsupported` | Go to STEP 3. |
 
 With `--scan`, look at `blocked.code` too: `needs-loose` is a close locator that `--loose` writes; `no-call` (a constant, a
-data file), `call-not-supported` (Selenium `@FindBy`, `findElementByXPath`), `client-not-supported` and
+data file, a JS/TS constant passed to `By.xpath` or joined with more text), `call-not-supported` (Selenium `@FindBy`,
+`findElementByXPath`, a string that is only a part of the argument), `client-not-supported` and
 `string-not-writable` are left to you: give the `locator` and the strategy change together (see the playbook).
 
 In the audit the engine produced no wrong `UiSelector` on 1170 real XPaths run on an emulator, and its checks
