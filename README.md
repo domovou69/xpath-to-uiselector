@@ -14,11 +14,8 @@ Converts Appium XPath locators in your Android tests to UiAutomator2 `UiSelector
 - appium-uiautomator2-driver 10.1.0 / UiAutomator2 server 11.5.0
 - Android 16 emulator (API 36), default driver settings
 
-These are the versions of the Sauce Labs image `appium4-2026-11`, the stack the default targets. **On Appium 3**
-(driver 8.7.0, server 10.6.6, image `appium3-2026-10`) add `--appium3`, see [Appium 3](#appium-3); every other
-conversion gave the same results there ([comparison](audit/device/results/compare-appium4.md)). A quarterly [upstream watch](audit/upstream/README.md)
-opens an issue when the next Sauce Labs image brings a driver or server that changes a file the conversion rules
-depend on. Full environment: [docs/environment.md](docs/environment.md).
+**On Appium 3** add `--appium3`, see [Appium 3](#appium-3). A quarterly [upstream watch](audit/upstream/README.md)
+follows the Sauce Labs Appium image. Full environment: [docs/environment.md](docs/environment.md).
 
 ## Try it
 
@@ -89,8 +86,9 @@ reported, with their `UiSelector`.
 Google plans to [deprecate and remove](https://developer.android.com/training/testing/other-components/ui-automator-legacy#ui-automator)
 `UiSelector`. No date is set; UiAutomator 2.4.1, bundled with UiAutomator2 server 11.5.0, still ships it. Appium's answer
 ([appium-uiautomator2-driver#812](https://github.com/appium/appium-uiautomator2-driver/issues/812), closed) is two new
-strategies: `-android class chain` (driver 10.1.0+) and `-android predicate string` (10.2.0+). This converter does not
-write them yet. XPath locators are not affected.
+strategies: `-android class chain` (driver 10.1.0+) and `-android predicate string` (10.2.0+). For class chain use
+[xpath-to-android-class-chain](https://github.com/domovou69/xpath-to-android-class-chain); this converter does not write
+either strategy. XPath locators are not affected.
 
 ## Documentation
 
