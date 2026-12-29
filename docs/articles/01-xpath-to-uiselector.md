@@ -24,6 +24,8 @@ npx xpath-to-uiselector ./tests          # preview the diff
 npx xpath-to-uiselector ./tests --write  # apply it
 ```
 
+> **Update, December 2026:** in version 3.0.0, `--write` changes only exact locators; add `--loose` to change the close ones too. `--exact` is removed. `--loose` no longer widens an exact result: `textContains` / `textStartsWith` now appear only in direct child paths (`//A/B`) that have no other form. Node.js 24 or newer is required. The numbers in this post were measured with 2.x.
+
 Or paste your XPaths into the [online converter](https://domovou69.github.io/xpath-to-uiselector/).
 
 ---
@@ -109,7 +111,7 @@ The server accepts all of these: no syntax error, just other elements (or none).
 Every XPath ends up in one of three groups:
 
 - **Exact:** the `UiSelector` finds the same elements in the same order.
-- **Close:** the same first element, but not always the same list, for example `//A//B` → `childSelector`. It comes with a warning, and `--exact` leaves these alone.
+- **Close:** the same first element, but not always the same list, for example `//A//B` → `childSelector`. It comes with a warning, and `--write` changes it only with `--loose`.
 - **Skip:** there is no exact `UiSelector`. Most skips come with a hint on how to rewrite the locator by hand.
 
 **The default is strict:** a converted locator finds the same elements as your XPath, so `contains(@text,"Total")` becomes the case-sensitive `textMatches("(?s).*Total.*")`. If you prefer simpler, more tolerant locators, `--loose` writes `textContains` / `textStartsWith` (they ignore case) and turns a direct child `//A/B` into `childSelector`. Each loose form is marked close with a warning. On the real locators, `--loose` converts 77 % instead of 73 %.
@@ -231,7 +233,7 @@ So converting today is a bet that `UiSelector` stays until Appium moves on; no d
 1. **The converter first.** It is free, offline, takes under a second for 680 locators, gives the same answer every time and made no wrong `UiSelector`.
 2. **A model only for what the converter skips**, with [the rules](https://github.com/domovou69/xpath-to-uiselector/blob/main/audit/llm/rules.md) in the prompt. With the rules, Sonnet 5.5 at `medium` scored the same as Opus for half the cost. Most skips have no exact `UiSelector` at all, so expect an explanation rather than a conversion.
 3. **Never paste a model's `UiSelector` into a test without running it** on the screen it is meant for. Without the rules, about one in twelve was wrong, and none of them looked wrong.
-4. **Pick the strictness you want.** By default the converter writes exact conversions and close ones with a warning (`//A//B` → `childSelector`); `--exact` writes only the exact ones. `--loose` adds simpler, case-insensitive forms, also as close with a warning. That is roughly how Claude converts without rules (55 of its 65 `textContains` answers are the same as `--loose`), except that the converter tells you the locator became wider.
+4. **Pick the strictness you want.** By default `--write` writes only the exact conversions; `--loose` also writes the close ones (`//A//B` → `childSelector`), with a warning. In 2.x, `--loose` also wrote `textContains` for `contains()`, which is roughly how Claude converts without rules (55 of its 65 `textContains` answers were the same), except that the converter told you the locator became wider.
 
 If you use Claude Code, the repository has a [skill](https://github.com/domovou69/xpath-to-uiselector/tree/main/.claude/skills/xpath-to-uiselector) that does exactly that: it runs the converter, then reviews each skipped locator and suggests a rewrite, marked as unverified.
 
