@@ -107,9 +107,20 @@ Left as they are, with the `UiSelector` in the report: strings with no strategy 
 (`no-call`, e.g. a constant or a `String.format` result), data files, and calls whose client has no
 UiAutomator strategy (`call-not-supported`, `client-not-supported` for PHP): Selenium `@FindBy(xpath = …)`, `How.XPATH`,
 `findElementByXPath(…)`, `find_element_by_xpath(…)`, CodeceptJS `{ xpath: … }`, selenium-webdriver `By.xpath`,
-appium_lib `xpath(…)`, PHP `WebDriverBy::xpath`. A JS/TS string whose name the same file joins with other text
-(`LIST + '…'`, `` `${LIST}…` ``) is a base path, not a whole selector, and is left alone too
-(`no-call`); a join in another file is not seen.
+appium_lib `xpath(…)`, PHP `WebDriverBy::xpath`.
+
+The string must also be the whole locator. Left alone too:
+
+- a string that is only a part of the call's argument, in any language: `"//…" if a else "//…"`, `"//…" || other`,
+  `"//…" ?? other`, `By.xpath(a ? '//…' : '//…')`, `{ xpath: custom || '//…' }` (`call-not-supported`). Formatting is
+  fine: `"//…" % name`, `"//…".format(name)`, `String.format("//…", name)`. With more text after it,
+  `String.format("//…", name) + "/…"`, it is `unsupported` (`unreadable-string`);
+- a JS/TS constant that is passed to an XPath call: `By.xpath(X)`, `{ xpath: X }`, `findElement('xpath', L.save)` (`no-call`);
+- a JS/TS constant that is joined with other text, `LIST + '/…'`, `` `${LIST}/…` ``: a base path, not a whole selector
+  (`no-call`).
+
+Constants are looked up by name in all JS/TS files of the scanned folder, so scan the folder, not one file. Two constants
+with the same name are not told apart: if one of them is passed to `By.xpath`, both are left alone.
 
 ### The status depends on the call
 
@@ -127,7 +138,8 @@ from an element (`row.findElement(…)`). `call` in the report is the search the
 
 The scanner reads the literal as the language does (backslash escapes, Python raw strings, C# verbatim `@"…"`,
 JSON) and writes the `UiSelector` back with the same quotes and escapes. If the result cannot be written in that
-kind of literal, the file is left alone (`string-not-writable`).
+kind of literal, the file is left alone (`string-not-writable`). The same goes for `%s` and `{}` when the `UiSelector` needs
+them in another order (`className` comes before `text`), because each takes the next argument; `%1$s` and `{0}` can move.
 
 Runtime parts are kept: `String.format` `%s` / `%d` / `%1$s`, `{0}` / `{name}` (C#, Python `format`, f-strings),
 `${x}` / `$x` (JS, Kotlin, Groovy), `#{x}` (Ruby), and concatenation `"…" + x + "…"` when the pieces join inside
@@ -380,10 +392,10 @@ the JSON Schema.
 
 | `blocked` | Why the file is left alone |
 | --- | --- |
-| `no-call` | no XPath call around the string: a constant, a data file, a JS/TS base path joined with other text |
-| `call-not-supported` | the call has no UiAutomator form, such as `@FindBy(xpath = …)` or `findElementByXPath` |
+| `no-call` | no XPath call around the string: a constant, a data file, a JS/TS constant that is passed to an XPath call or joined with other text |
+| `call-not-supported` | the call has no UiAutomator form, such as `@FindBy(xpath = …)` or `findElementByXPath`, or the string is only a part of its argument (`"//…" if a else "//…"`) |
 | `client-not-supported` | PHP calls are not rewritten |
-| `string-not-writable` | the `UiSelector` cannot be written in this kind of string |
+| `string-not-writable` | the `UiSelector` cannot be written in this kind of string, or needs `%s` / `{}` in another order |
 | `needs-loose` | the locator is close and `--loose` is off; nothing else is in the way |
 
 ## Library

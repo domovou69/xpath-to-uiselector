@@ -37,6 +37,9 @@ or keeps the XPath. Code samples are illustrative: write them in the language an
 | `unreadable-string` (joined with a value outside the literals), `a runtime position in this kind of string literal` | Move the runtime part into a string value, or build the `UiSelector` in code (`"new UiSelector().….instance(" + (i - 1) + ")"`). |
 | `not a valid XPath` | Show the error and the likely fix; the XPath already fails at runtime. |
 | `no-call` (a constant, a data file) | Use the `locator` where the string is passed and switch that call to the UiAutomator strategy. |
+| `no-call`: the JS/TS constant is passed to an XPath call, or joined with more text | Change the constant and every place that uses it in one edit: the strategy of the call, or the whole joined path. |
+| `call-not-supported`: the string is only a part of the argument (`a ? '…' : '…'`, `custom \|\| '…'`) | Convert every value the argument can have, then change the strategy; if one of them has no `UiSelector`, keep XPath for all. |
+| `string-not-writable`: the format arguments change places | Number them (`%1$s`, `{0}`), or put the arguments in the new order. |
 | `call-not-supported` (Selenium `@FindBy`, `findElementByXPath`) | Switch to `@AndroidFindBy(uiAutomator = "…")` or `AppiumBy.androidUIAutomator("…")`; quote the `UiSelector` for the language. |
 
 ## Strategy per client

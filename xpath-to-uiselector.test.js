@@ -855,6 +855,136 @@ console.log('— SCANNER: runtime values —');
 }
 
 // =====================================================================
+// SCANNER: the string is not the whole locator — with the real converter. The files are written and read back.
+// [file, source, expected]: a string is the file after --write --loose; a list is the outcome of each record, 'edit' or a
+// code, and the file stays as it was when nothing in it is 'edit'.
+// =====================================================================
+console.log('— SCANNER: a part of the locator —');
+{
+  const A = `//*[@text='a']`, B = `//*[@text='b']`;
+  const S = `new UiSelector().text("a")`, SQ = S.replace(/"/g, '\\"');
+  const PART = 'call-not-supported', JOINED = 'unreadable-string', ORDER = 'string-not-writable', NAME = 'no-call';
+  // The files of a folder after `--write`, and the outcome of each record
+  const writeAll = (files, loose = true) => {
+    const root = makeTempRoot('uisel-part-');
+    try {
+      for (const [name, text] of Object.entries(files)) writeFileSync(join(root, name), text);
+      const report = scanPath(root, { write: true, loose });
+      return {
+        problems: checkReport(report),
+        after: Object.fromEntries(Object.keys(files).map(name => [name, readFileSync(join(root, name), 'utf8')])),
+        outcomes: report.records.map(r => (r.edit ? 'edit' : r.blocked?.code ?? r.reason.code)),
+      };
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  };
+  const find = 'd.find_element(AppiumBy.XPATH, ';
+  const PARTS = [
+    // the string is the first part of the argument
+    ['a.py', `${find}"${A}" if new else "${B}")`, [PART, NAME]],
+    ['a.py', `${find}\n    "${A}"\n    if new\n    else other)`, [PART]],
+    ['a.py', `${find}"${A}" or other)`, [PART]],
+    ['a.py', `${find}"//*[@text='%s']" % a if new else other)`, [PART]],
+    ['a.rb', `d.find_element(:xpath, "${A}" || other)`, [PART]],
+    ['A.cs', `d.FindElement(MobileBy.XPath("${A}" ?? other));`, [PART]],
+    ['a.ts', `d.findElement('xpath', "${A}" || other);`, [PART]],
+    ['A.java', `d.findElement(AppiumBy.xpath("${A}".concat("/b")));`, [PART]],
+    // ... or is joined with more text after a format call
+    ['A.java', `d.findElement(AppiumBy.xpath(String.format("//*[@text='%s']", a) + "/android.widget.TextView"));`, [JOINED]],
+    ['A.cs', `d.FindElement(MobileBy.XPath(string.Format("//*[@text='{0}']", a) + tail));`, [JOINED]],
+    ['a.py', `${find}"//*[@text='%s']" % a + "/android.widget.TextView")`, [JOINED]],
+    ['a.py', `${find}"//*[@text='{}']".format(f(a, ")")) + tail)`, [JOINED]],
+    ['a.py', `${find}"${A}"\n    "/android.widget.TextView")`, [JOINED]],
+    // the whole argument
+    ['a.py', `${find}"//*[@text='%s']" % name)`, `d.find_element(AppiumBy.ANDROID_UIAUTOMATOR, "${SQ.replace('"a', '"%s')}" % name)`],
+    ['a.py', `${find}"//*[@text='%s']" % (f(name, "x"),))`, ['edit']],
+    ['a.py', `${find}"//*[@text='%s']" % "OK")`, ['edit']],
+    ['a.py', `${find}"//*[@text='{}']".format(name))`, ['edit']],
+    ['a.py', `${find}"${A}")  # or "x"\n`, ['edit']],
+    ['a.py', `${find}"${A}",  # the a\n)`, ['edit']],
+    ['a.py', `LOC = AppiumBy.XPATH, "${A}"\nif x:\n    pass\n`, ['edit']],
+    ['a.py', `d.find_element(\n    by=AppiumBy.XPATH,\n    value="${A}" if new else other)`, [PART]],
+    ['a.rb', `d.find_element(:xpath, "//*[@text='%s']" % name)`, ['edit']],
+    ['a.rb', `find_element :xpath, '//*[@text="a"]' if visible\n`, `find_element :uiautomator, '${S}' if visible\n`],
+    ['a.rb', `find_element :xpath, '//*[@text="a"]' rescue nil\n`, `find_element :uiautomator, '${S}' rescue nil\n`],
+    ['a.rb', `find_element :xpath, '//*[@text="a"]'\nif visible\nend\n`, ['edit']],
+    ['A.java', `d.findElement(AppiumBy.xpath(String.format("//*[@text='%s']", a)));`, `d.findElement(AppiumBy.androidUIAutomator(String.format("${SQ.replace('"a', '"%s')}", a)));`],
+    ['A.kt', `d.findElement(AppiumBy.xpath("//*[@text='%s']".format(a)))`, ['edit']],
+
+    // a JS/TS string deeper inside an XPath call
+    ['a.ts', `By.xpath(a ? "${A}" : "${B}")`, [PART, PART]],
+    ['a.ts', `By.xpath(custom || "${A}")`, [PART]],
+    ['a.ts', `By.xpath(custom ?? "${A}")`, [PART]],
+    ['a.ts', `By.xpath(/* the 'a' */ custom ?? // or\n "${A}")`, [PART]],
+    ['a.ts', `const l = { xpath: a ? "${A}" : "${B}" };`, [PART, PART]],
+    ['a.ts', `d.findElement('xpath', custom || "${A}")`, [PART]],
+    ['a.ts', `By.xpath(pick(a, "${A}"))`, [PART]],
+    ['a.ts', `const l = { using: 'xpath', value: "${A}" };`, [PART]],
+    // not inside one
+    ['a.ts', `$(a ? "${A}" : "${B}")`, `$(a ? "android=${SQ}" : "android=${SQ.replace('\\"a', '\\"b')}")`],
+    ['a.ts', `$(custom || "${A}")`, ['edit']],
+    ['a.ts', `it('xpath', async () => { await $("${A}").click(); });`, ['edit']],
+    ['a.ts', `it('xpath', () => $("${A}"));`, ['edit']],
+    ['a.ts', `d.findElement('xpath', x); $("${A}");`, ['edit']],
+    ['a.ts', `f({ xpath: x, css: y }, "${A}");`, ['edit']],
+
+    // a JS/TS constant that is used as an XPath
+    ['a.ts', `const X = "${A}";\nd.findElement(By.xpath(X));`, [NAME]],
+    ['a.ts', `const X: string = "${A}";\nconst l = { xpath: X };`, [NAME]],
+    ['a.ts', `const L = { save: "${A}", 'x': 1 };\nd.findElement('xpath', L.save);`, [NAME]],
+    ['a.ts', `const L = { 'save': "${A}" };\nd.findElement('xpath', a ? b : L.save);`, [NAME]],
+    ['a.ts', `const X = a ? "${A}" : "${B}";\nBy.xpath(X);`, [NAME, NAME]],
+    ['a.ts', `const X = (n: number): string => "${A}";\nBy.xpath(X(1));`, [NAME]],
+    ['a.ts', `const X = ["${A}", "${B}"];\nBy.xpath(X[0]);`, [NAME, NAME]],
+    ['a.ts', `class P {\n  get save() {\n    log();\n    return "${A}";\n  }\n  tap() { return By.xpath(this.save); }\n}`, [NAME]],
+    ['a.ts', `enum L { SAVE = "${A}" }\nconst l = { using: 'xpath', value: L.SAVE };`, [NAME]],
+    ['a.ts', `const xpath = "${A}";\nI.click({ xpath });`, [NAME]],
+    ['a.ts', `const X = "${A}";\nBy.xpath(\`(\${X})[2]\`);`, [NAME]],
+    // a constant used whole, and names that only look alike
+    ['a.ts', `const X = "${A}";\nawait $(X).click();`, `const X = "android=${SQ}";\nawait $(X).click();`],
+    ['a.ts', `const X = "${A}";\nconst XY = 1;\nBy.xpath(XY);`, ['edit']],
+    ['a.ts', `const X = "${A}";\nit('xpath', async () => { await $(X); });`, ['edit']],
+
+    // %s and {} take the next argument, so they cannot change places
+    ['a.py', `${find}"//*[@text='{}' and @class='{}']".format(a, b))`, [ORDER]],
+    ['a.py', `${find}"//*[@text='%s' and @class='%s']" % (a, b))`, [ORDER]],
+    ['A.java', `d.findElement(AppiumBy.xpath(String.format("//*[@text='%s' and @class='%s']", a, b)));`, [ORDER]],
+    ['A.java', `d.findElement(AppiumBy.xpath(String.format("//*[@class='%s' and @text='%s']", a, b)));`, ['edit']],
+    ['A.java', `d.findElement(AppiumBy.xpath(String.format("//*[@text='%1$s' and @class='%2$s']", a, b)));`,
+      `d.findElement(AppiumBy.androidUIAutomator(String.format("new UiSelector().className(\\"%2$s\\").text(\\"%1$s\\")", a, b)));`],
+    ['a.py', `${find}"//*[@text='{0}' and @class='{1}']".format(a, b))`, ['edit']],
+    ['a.py', `${find}f"//*[@text='{a}' and @class='{b}']")`, ['edit']],
+  ];
+  for (const [name, source, want] of PARTS) {
+    const { after, outcomes, problems } = writeAll({ [name]: source });
+    const text = after[name];
+    const good = typeof want === 'string' ? text === want
+      : outcomes.join() === want.join() && (text !== source) === want.includes('edit');
+    check(good && !problems.length, `part (${name}) ${source}`, { want, outcomes, text, problems });
+  }
+
+  // The use is in another file of the folder. [the file with the constant, the file that uses it, is the constant changed]
+  const DECLARED = `export const LIST = "${A}";\nexport const L = { save: "${B}" };\n`;
+  for (const [use, list, save] of [
+    ['d.findElement(By.xpath(LIST));', false, true],
+    ['const l = { xpath: LIST };', false, true],
+    [`d.findElement('xpath', L.save);`, true, false],
+    [`$(LIST + '//android.widget.TextView');`, false, true],
+    ['$(`${LIST}/android.widget.TextView`);', false, true],
+    ['$(`(${L.save})[2]`);', true, false],
+    ['$(LIST + row(1));', false, true],
+    ['$(LIST); $(L.save); console.log("tap " + LIST);', true, true],
+  ]) {
+    for (const [a, b] of [['a.ts', 'b.js'], ['b.ts', 'a.js']]) { // read before and after
+      const { after } = writeAll({ [a]: DECLARED, [b]: use }, false);
+      const [first, second] = after[a].split('\n').map(line => line.includes('android='));
+      check(first === list && second === save, `constant used in another file: ${use}`, after);
+    }
+  }
+}
+
+// =====================================================================
 // SCANNER: refusals — inputs the scanner must decline to touch.
 // =====================================================================
 console.log('— SCANNER: refusals —');
@@ -1037,12 +1167,14 @@ console.log('— REGEX SAFETY —');
   const script = `
     const { scanText } = require(${JSON.stringify(join(__dirname, 'lib', 'scanner'))});
     scanText('const l = "//android.widget.Button' + '\\\\'.repeat(200), '.js');
+    // names in use: brackets and templates that never close
+    for (const s of ['\${x ', 'x(', 'By.xpath(', 'x + ', 'x.', '} ', ', ']) scanText('const x = "//*[@text=1]";' + s.repeat(10000), '.js');
   `;
   try {
     execFileSync(process.execPath, ['-e', script], { timeout: budgetMs, stdio: 'pipe' });
     ok();
   } catch (e) {
-    fail(`REGEX SAFETY scanner (200 backslashes): ${e.killed || e.signal ? `did not finish within ${budgetMs}ms` : e.message}`);
+    fail(`REGEX SAFETY scanner: ${e.killed || e.signal ? `did not finish within ${budgetMs}ms` : e.message}`);
   }
 }
 
