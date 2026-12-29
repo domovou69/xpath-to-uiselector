@@ -9,6 +9,7 @@ xpath-to-android-class-chain. The `UiSelector`s themselves did not change.
 
 ### Breaking
 
+- Node.js 24 or newer is required (2.0.0: 20).
 - `--write` changes only **exact** locators. `--loose` also changes close ones (2.x wrote both by default; `--exact` is
   removed). A close locator that is not written is reported with its `UiSelector` and the code `needs-loose`.
 - `--loose` no longer replaces an exact locator with a wider one: `contains(@text,"Total")` stays `textMatches(…)`. A direct
