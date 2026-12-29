@@ -906,6 +906,11 @@ console.log('— SCANNER: a part of the locator —');
     ['a.py', `${find}"${A}",  # the a\n)`, ['edit']],
     ['a.py', `LOC = AppiumBy.XPATH, "${A}"\nif x:\n    pass\n`, ['edit']],
     ['a.py', `by, value = AppiumBy.XPATH, "${A}"\nd.find_element(by, value)\n`, ['edit']],
+    ['a.py', `d.find_element(\n    by=AppiumBy.XPATH,\n    value="${A}"\n    "/android.widget.TextView")`, [JOINED]],
+    ['a.py', `d.find_element(\n    by=AppiumBy.XPATH,\n    value="${A}"\n    if new\n    else other)`, [PART]],
+    ['a.py', `L["save-btn"] = AppiumBy.XPATH, "${A}"\nx = 1\n`, ['edit']],
+    ['a.py', `by = AppiumBy.XPATH, "${A}"\nd.find_element(*by)\n`, ['edit']],
+    ['a.py', `def save(self): return AppiumBy.XPATH, "${A}"\n\ndef b(self): pass\n`, ['edit']],
     ['a.py', `L["a"] = AppiumBy.XPATH, "${A}"\nx = 1\n`, ['edit']],
     ['a.rb', `LOC = { xpath: "${A}".freeze }`, ['edit']],
     ['a.rb', `LOC = [:xpath, "${A}".strip.freeze]`, ['edit']],
@@ -956,6 +961,7 @@ console.log('— SCANNER: a part of the locator —');
     ['a.ts', `const X = [\n${`  "${A}",\n`.repeat(1100)}];`, [...Array(1000).fill('edit'), ...Array(100).fill(NAME)]], // too far to tell
     // a constant used whole, and names that only look alike
     ['a.ts', `const X = "${A}";\nawait $(X).click();`, `const X = "android=${SQ}";\nawait $(X).click();`],
+    ['a.ts', `const X = "${A}";\nconsole.log('rows: ' + $$(X).length);`, ['edit']],
     ['a.ts', `const X = "${A}";\nconst XY = 1;\nBy.xpath(XY);`, ['edit']],
     ['a.ts', `const X = "${A}";\nit('xpath', async () => { await $(X); });`, ['edit']],
 
@@ -989,6 +995,7 @@ console.log('— SCANNER: a part of the locator —');
     ['$(LIST + row(1));', false, true],
     [`$(L['save'] + '/android.widget.TextView');`, true, false],
     [`By.xpath(L['save']);`, true, false],
+    ['const y = top + LIST.height;', true, true],
     ['$(LIST); $(L.save); console.log("tap " + LIST);', true, true],
   ]) {
     for (const [a, b] of [['a.ts', 'b.js'], ['b.ts', 'a.js']]) { // read before and after
