@@ -11,8 +11,9 @@
 // Statuses and codes are those of contract/README.md: exact, close, unsupported, ignored. A scanned locator also has
 // `edit` (what --write would save) or `blocked` (why the file is left alone).
 //
-// Exit codes: 0 report printed, 2 bad usage, 3 engine not found (the skill then
-// falls back to the rules in references/uiselector-rules.md).
+// Exit codes, 0-2 as in contract/README.md: 0 done, 1 wrong arguments, 2 some files could not be read (the report is still
+// printed, with `errors`), 3 engine not found or older than 3.0 (the skill then falls back to the
+// rules in references/uiselector-rules.md).
 const { existsSync, readFileSync } = require('fs');
 const { dirname, join, resolve } = require('path');
 
@@ -88,22 +89,22 @@ function main(argv) {
     if (a === '--appium3') { APPIUM3 = true; continue; }
     if (a === '--file') {
       const f = args.shift();
-      if (!f) { console.error(USAGE); return 2; }
-      lines.push(...readFileSync(f, 'utf8').split(/\r?\n/));
+      if (!f) { console.error(USAGE); return 1; }
+      try { lines.push(...readFileSync(f, 'utf8').split(/\r?\n/)); } catch (e) { console.error(`Cannot read ${f}: ${e.code || e.message}`); return 1; }
     } else if (a === '--stdin') {
       lines.push(...readFileSync(0, 'utf8').split(/\r?\n/));
     } else if (a === '--scan') {
       scanTarget = args.shift();
-      if (!scanTarget) { console.error(USAGE); return 2; }
+      if (!scanTarget) { console.error(USAGE); return 1; }
     } else if (a.startsWith('--')) {
       console.error(`Unknown flag: ${a}\n${USAGE}`);
-      return 2;
+      return 1;
     } else {
       lines.push(a);
     }
   }
   const inputs = lines.map(unquote).filter(Boolean);
-  if (!inputs.length && !scanTarget) { console.error(USAGE); return 2; }
+  if (!inputs.length && !scanTarget) { console.error(USAGE); return 1; }
 
   const engine = findEngine();
   if (!engine) {
@@ -117,7 +118,7 @@ function main(argv) {
   const errors = [];
   if (scanTarget) {
     const target = resolve(scanTarget);
-    if (!existsSync(target)) { console.error(`Not found: ${target}`); return 2; }
+    if (!existsSync(target)) { console.error(`Not found: ${target}`); return 1; }
     const report = lib.scanPath(target, { loose: LOOSE, appium3: APPIUM3 });
     results.push(...report.records);
     errors.push(...report.errors);
@@ -129,7 +130,7 @@ function main(argv) {
     edits: n(r => r.edit), blocked: n(r => r.blocked),
   };
   console.log(JSON.stringify({ engine: { source: engine.source, version: engine.version, root: engine.root }, summary, results, errors }, null, 2));
-  return 0;
+  return errors.length ? 2 : 0;
 }
 
 process.exitCode = main(process.argv.slice(2));

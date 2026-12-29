@@ -42,7 +42,11 @@ The report has `engine` (where the engine was found), `summary`, `errors` (files
 and `findElement` (true: the first element is right, so in a `findElement` call it is exact). With `--scan`: `file`, `line`,
 `xpath`, and either `edit` (what the CLI would write) or `blocked` (`code`, `message`: why the file is left alone).
 
-Exit code 3 means the engine was not found. Go to **Fallback** below.
+Add `--loose` to a `--scan` only when the user wants the close locators written too: they then have `edit` instead of
+`blocked`.
+
+Exit codes: 0 done; 1 wrong arguments; 2 some files could not be read: the report is complete for the rest, name the
+files in `errors` to the user; 3 the engine was not found or is older than 3.0: go to **Fallback** below.
 
 ## STEP 2: Inspect each result
 
@@ -54,7 +58,7 @@ Exit code 3 means the engine was not found. Go to **Fallback** below.
 | `unsupported` | Go to STEP 3. |
 
 With `--scan`, look at `blocked.code` too: `needs-loose` is a close locator that `--loose` writes; `no-call` (a constant, a
-`String.format` result), `call-not-supported` (Selenium `@FindBy`, `findElementByXPath`), `client-not-supported` and
+data file), `call-not-supported` (Selenium `@FindBy`, `findElementByXPath`), `client-not-supported` and
 `string-not-writable` are left to you: give the `locator` and the strategy change together (see the playbook).
 
 In the audit the engine produced no wrong `UiSelector` on 1170 real XPaths run on an emulator, and its checks

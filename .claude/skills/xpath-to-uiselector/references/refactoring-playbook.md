@@ -34,9 +34,9 @@ or keeps the XPath. Code samples are illustrative: write them in the language an
 | an attribute without a UiSelector criterion (`bounds`, `hint`, …) | Drop the attribute if the rest of the locator is unique (confirm on the page source); read the attribute in test code after the lookup; or keep the XPath. |
 | alias attribute (`@name`, `@resourceId`) | The XPath matches nothing as written: `@name` → `@text` or `@content-desc`, `@resourceId` → `@resource-id`. Fix the XPath, then run the engine again. |
 | `text()` | Replace `text()` with `@text` and run the engine again. |
-| `a runtime value outside a string literal`, `a runtime position in this kind of string literal` | Move the runtime part into a string value, or build the `UiSelector` in code (`"new UiSelector().….instance(" + (i - 1) + ")"`). |
+| `unreadable-string` (joined with a value outside the literals), `a runtime position in this kind of string literal` | Move the runtime part into a string value, or build the `UiSelector` in code (`"new UiSelector().….instance(" + (i - 1) + ")"`). |
 | `not a valid XPath` | Show the error and the likely fix; the XPath already fails at runtime. |
-| `no-call` (constant, `String.format`) | Use the `locator` where the string is passed and switch that call to the UiAutomator strategy. |
+| `no-call` (a constant, a data file) | Use the `locator` where the string is passed and switch that call to the UiAutomator strategy. |
 | `call-not-supported` (Selenium `@FindBy`, `findElementByXPath`) | Switch to `@AndroidFindBy(uiAutomator = "…")` or `AppiumBy.androidUIAutomator("…")`; quote the `UiSelector` for the language. |
 
 ## Strategy per client
