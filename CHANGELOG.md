@@ -2,13 +2,14 @@
 
 Releases before 2.0.0 are described in the [GitHub releases](https://github.com/domovou69/xpath-to-uiselector/releases).
 
-## 3.0.0 (not released)
+## 3.0.0
 
 The result format, the flags and the function names are now the same as in xpath-to-class-chain and
 xpath-to-android-class-chain. The `UiSelector`s themselves did not change.
 
 ### Breaking
 
+- Node.js 24 or newer is required (2.0.0: 20).
 - `--write` changes only **exact** locators. `--loose` also changes close ones (2.x wrote both by default; `--exact` is
   removed). A close locator that is not written is reported with its `UiSelector` and the code `needs-loose`.
 - `--loose` no longer replaces an exact locator with a wider one: `contains(@text,"Total")` stays `textMatches(…)`. A direct
